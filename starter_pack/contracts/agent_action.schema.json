@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "action",
+    "status",
+    "approval_state",
+    "trace_id"
+  ],
+  "properties": {
+    "action": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "approval_state": {
+      "enum": [
+        "not_required",
+        "pending_approval",
+        "approved",
+        "denied"
+      ]
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

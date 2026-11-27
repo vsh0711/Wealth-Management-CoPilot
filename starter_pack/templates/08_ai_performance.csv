@@ -1,0 +1,1 @@
+case_id,dataset_cohort,model_version,retriever_version,route_correct,answer_correct,groundedness_0_1,citation_correct,abstention_correct,p50_ms,p95_ms,actual_tokens,estimated_tokens,total_cost_usd,error_type,notes

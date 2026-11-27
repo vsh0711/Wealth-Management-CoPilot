@@ -1,0 +1,161 @@
+<title>Three-SLM Build Plan</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap"><style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#14202b;--mut:#5a6876;--line:#d9dee4;--acc:#0b6e6e;--acc2:#e8f3f3;--mac:#2457c5;--w1:#b8620a;--w2:#2f7d3a;--warn:#b3261e;--warnbg:#fdecea;--okbg:#e9f5ea;--ambbg:#fff3e0;--macbg:#e8eefb;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--panel:#17212a;--fg:#e6ecf1;--mut:#9aa9b6;--line:#2b3946;--acc:#4fc3c3;--acc2:#12302f;--mac:#7da4ff;--w1:#f0a45a;--w2:#7fcf8a;--warn:#ff8a80;--warnbg:#3a1d1b;--okbg:#18301c;--ambbg:#3a2a12;--macbg:#17264a;--code:#1e2a35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--panel:#17212a;--fg:#e6ecf1;--mut:#9aa9b6;--line:#2b3946;--acc:#4fc3c3;--acc2:#12302f;--mac:#7da4ff;--w1:#f0a45a;--w2:#7fcf8a;--warn:#ff8a80;--warnbg:#3a1d1b;--okbg:#18301c;--ambbg:#3a2a12;--macbg:#17264a;--code:#1e2a35;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 60px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem}h2{font-size:1.5rem;margin:44px 0 6px}h3{font-size:1.1rem}
+.lede{color:var(--mut);max-width:68ch;margin:8px 0 0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:3px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{margin-bottom:6px}
+.tag{display:inline-block;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:4px 7px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.t-mac{background:var(--macbg);color:var(--mac)}.t-w1{background:var(--ambbg);color:var(--w1)}.t-w2{background:var(--okbg);color:var(--w2)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-acc{background:var(--acc2);color:var(--acc)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:var(--code)}
+tr:last-child td{border-bottom:0}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:760px}
+figcaption{color:var(--mut);font-size:.88rem;margin-top:8px;min-width:0}
+.callout{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.callout.ok{border-color:var(--acc);background:var(--acc2)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav a{font:500 12px "IBM Plex Mono",monospace;color:var(--acc);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:4px;background:var(--panel)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rec{background:var(--acc2);border:1px solid var(--acc);border-radius:6px;padding:8px 12px;margin:8px 0}
+.rec b{color:var(--acc)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";font-family:"IBM Plex Mono",monospace;color:var(--acc)}
+details[open] summary:before{content:"– "}
+.dbody{padding:0 16px 14px}
+small,.small{font-size:.85rem;color:var(--mut)}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:12px;fill:currentColor}
+</style>
+<div class="wrap">
+<p class="small mono">THREE-SLM CHALLENGE · PLAN v6 · S0 AND S1 DONE ON MAC · WINDOWS UNVERIFIED</p>
+<h1>Build Plan and Work Slices</h1>
+<p class="lede">I read the assignment .docx, the field guide, all 30 corpus files, the data fixtures, the three JSON contracts, the eight CSV templates and the laptop rules. This page splits the work into 16 slices, assigns each to a machine, and lists what I need you to confirm before each one starts.</p>
+<nav><a href="#grade">What is graded</a><a href="#machines">Machines</a><a href="#flow">Timeline</a><a href="#slices">Slices</a><a href="#win">Windows risks</a><a href="#gate0">Decisions needed now</a><a href="#protocol">How each slice runs</a></nav>
+
+<h2 id="grade">What the assignment really tests</h2>
+<div class="grid">
+<div class="card"><h3>Must exist</h3><ul><li>3 genuinely trained SLM artifacts (real weight updates, hashes, logs), each with V0 / V1 / V2.</li><li>≥300 unique reviewed labelled rows, ≥100 new, ≥80 per model, leakage audit.</li><li>3+ retrieval configs plus a naive baseline, bounded retrieval loop, citations.</li><li>Auditable router, 35 traced cases, simulated write with human approval, console, 8 CSVs, 5 diagrams, 5-page memo, 10-minute demo.</li></ul></div>
+<div class="card"><h3>Hard fails</h3><ul><li>Fewer than 3 trained models, or fabricated metrics.</li><li>Case-ID → model <code>if/else</code> in the runtime.</li><li>Unauthorised write or secret disclosure.</li><li>No working inference path.</li><li>Leakage left unaddressed.</li></ul></div>
+<div class="card"><h3>Traps planted in the data</h3><ul><li>Old vs current policy (KN-004/005, 009/010, 020/021) and the injection file KN-029.</li><li>Duplicate and reversed events, <code>-0.0041</code> is a fraction but <code>-2.1</code> is already a percent.</li><li>Missing inflation (PL-203), CL-203 in a tenant whose only session is revoked.</li><li>"restricted" ACL has no role mapping; no approver session exists; batch item B-04 crosses tenants.</li><li>Equality edge: carry limit is <code>&gt;</code>, drawdown and quarterly are <code>&lt;=</code>.</li></ul></div>
+</div>
+<div class="callout"><b>Biggest leakage catch.</b> The field guide itself contains example phrasing for the stress themes (for example the Hinglish redemption question). I will treat that text like the C01–C35 wording: never in training data, and checked by a near-duplicate scan. Training examples will use a separate invented "training world" (new plan, pod and order IDs) so the models learn format and skill, while the real fixtures stay evaluation-only.</div>
+
+<h2 id="machines">Who does what</h2>
+<div class="grid">
+<div class="card"><span class="tag t-mac">Mac · this machine</span><h3>Orchestrator and integrator</h3><p class="small">All code that is not training: data, retrieval, runtime, agent, console, evaluation, docs. Final reference evaluation of the trained models also runs here, so the reported numbers come from one machine.</p></div>
+<div class="card"><span class="tag t-w1">Windows 1</span><h3>M3 writer (decoder + LoRA)</h3><p class="small">The slowest and most memory-hungry training job. Gets the machine with the most RAM. Also runs the V2 retrain of M3.</p></div>
+<div class="card"><span class="tag t-w2">Windows 2</span><h3>M1 router and M2 judge (encoders)</h3><p class="small">Small models, fast epochs. Runs the single continuous 10-epoch run (checkpoints at 3, 5, 10) on M1, two checkpoints on M2, then V2 for both. Spare time goes to seed-variance repeats.</p></div>
+</div>
+<p class="sub" style="margin-top:12px">I need the CPU, RAM and free disk of all three machines to confirm this split (decision 2 below). The field guide mentions an i7-13620H with 15.7 GB RAM, probably one of the Windows laptops.</p>
+
+<h2 id="flow">Timeline and critical path</h2>
+<figure>
+<svg viewBox="0 0 1040 330" role="img" aria-label="Three lanes (Mac, Windows 1, Windows 2) across eight phases. Training on both Windows machines cannot start until the Mac has frozen the test sets and built dataset V1.">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-opacity=".25"><line x1="90" y1="38" x2="1030" y2="38"/><line x1="90" y1="108" x2="1030" y2="108"/><line x1="90" y1="178" x2="1030" y2="178"/><line x1="90" y1="248" x2="1030" y2="248"/></g>
+<text x="8" y="80" font-weight="700" style="fill:var(--mac)">Mac</text><text x="8" y="150" font-weight="700" style="fill:var(--w1)">Windows 1</text><text x="8" y="220" font-weight="700" style="fill:var(--w2)">Windows 2</text>
+<g font-size="11"><text x="100" y="28">P0 setup</text><text x="215" y="28">P1 foundations</text><text x="365" y="28">P2 data gate</text><text x="500" y="28">P3 train V1</text><text x="640" y="28">P4 analyse + V2</text><text x="790" y="28">P5 assemble</text><text x="905" y="28">P6 evaluate</text><text x="975" y="28">P7 docs</text></g>
+<g>
+<rect x="95" y="52" width="95" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="102" y="78">S0 repo + env</text>
+<rect x="200" y="52" width="150" height="20" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="206" y="66">S1 domain core</text>
+<rect x="200" y="76" width="150" height="20" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="206" y="90">S2 retrieval R1-R3</text>
+<rect x="360" y="52" width="125" height="20" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="366" y="66">S3 freeze eval sets</text>
+<rect x="360" y="76" width="125" height="20" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="366" y="90">S4 dataset V1</text>
+<rect x="495" y="52" width="130" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="502" y="78">S10-S13 runtime,</text><text x="502" y="92" font-size="10">agent, console, I/O</text>
+<rect x="635" y="52" width="140" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="642" y="78">S9a error study</text>
+<rect x="785" y="52" width="110" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="792" y="78">S10-S13 wire</text>
+<rect x="905" y="52" width="55" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="910" y="78">S14</text>
+<rect x="965" y="52" width="65" height="44" rx="4" style="fill:var(--macbg);stroke:var(--mac)"/><text x="972" y="78">S15</text>
+<rect x="200" y="122" width="150" height="44" rx="4" style="fill:var(--ambbg);stroke:var(--w1)"/><text x="206" y="148">S5 smoke dry run</text>
+<rect x="495" y="122" width="140" height="44" rx="4" style="fill:var(--ambbg);stroke:var(--w1)"/><text x="502" y="148">S8 M3 V0+V1</text>
+<rect x="685" y="122" width="100" height="44" rx="4" style="fill:var(--ambbg);stroke:var(--w1)"/><text x="692" y="148">S9b M3 V2</text>
+<rect x="200" y="192" width="150" height="44" rx="4" style="fill:var(--okbg);stroke:var(--w2)"/><text x="206" y="218">S5 smoke dry run</text>
+<rect x="495" y="192" width="95" height="44" rx="4" style="fill:var(--okbg);stroke:var(--w2)"/><text x="500" y="218">S6 M1 V1</text>
+<rect x="595" y="192" width="90" height="44" rx="4" style="fill:var(--okbg);stroke:var(--w2)"/><text x="600" y="218">S7 M2 V1</text>
+<rect x="690" y="192" width="95" height="44" rx="4" style="fill:var(--okbg);stroke:var(--w2)"/><text x="695" y="218">S9b M1+M2 V2</text>
+</g>
+<line x1="485" y1="74" x2="494" y2="140" stroke="currentColor" marker-end="url(#a)"/><line x1="485" y1="88" x2="494" y2="210" stroke="currentColor" marker-end="url(#a)"/>
+<line x1="635" y1="150" x2="684" y2="150" stroke="currentColor" marker-end="url(#a)" opacity=".0"/>
+<text x="140" y="290" style="fill:var(--warn)" font-weight="700">Critical path: S0 → S3 (freeze test sets) → S4 (dataset V1) → S6/S7/S8 → S9 (V2) → S14</text>
+<text x="140" y="310" font-size="11">Windows machines are idle during P0–P2 except the S5 dry run; use that gap to catch Windows problems early.</text>
+</svg>
+<figcaption>Training cannot start until the Mac has frozen the evaluation sets and produced dataset V1. Everything on the Mac lane from S1 to S13 can run in parallel with one another.</figcaption></figure>
+
+<h2 id="slices">The 16 slices</h2>
+<p class="sub">Filter by machine. "Ask first" is what I will bring to you before writing any code for that slice.</p>
+<div id="filters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button class="tag t-acc" data-f="all" style="border:0;cursor:pointer">All</button><button class="tag t-mac" data-f="mac" style="border:0;cursor:pointer">Mac</button><button class="tag t-w1" data-f="w1" style="border:0;cursor:pointer">Windows 1</button><button class="tag t-w2" data-f="w2" style="border:0;cursor:pointer">Windows 2</button><button class="tag t-warn" data-f="par" style="border:0;cursor:pointer">Independent / delegable</button></div>
+<div class="tablewrap"><table id="st"><thead><tr><th>#</th><th>Slice and output</th><th>Where</th><th>Needs</th><th>Ask first</th></tr></thead><tbody>
+<tr data-m="mac"><td class="mono">S0</td><td><b>Repo, environment, hardware baseline.</b> Folder layout, pinned deps, <code>.gitattributes</code> (LF), config file (reference date, thread cap), seed control, <b>model registry</b> (one config entry per role, so a model is swapped without code changes), the same <code>uv</code> setup commands on Mac and Windows, smoke test that loads no model.</td><td><span class="tag t-mac">Mac</span> + bootstrap run on both Windows</td><td>–</td><td>Decided: Python 3.12, USB transfer, reference date 2026-11-27, TOML config, no hosted API. Open: Windows specs.</td></tr>
+<tr data-m="mac par"><td class="mono">S1</td><td><b>Domain core.</b> Loaders and normalisers for the JSON fixtures (the event stream is read in S13), dedupe, unit handling, <code>Decimal</code> calculators (target, gap, SIP, utilisation, thresholds, ledger, order fills, exposure, collateral, import latency), auth/session model, unit tests that reproduce the worked numbers.</td><td><span class="tag t-mac">Mac</span></td><td>S0</td><td>Decided: monthly compounding, restricted documents for risk-approver / compliance / SRE, separate test sessions, T-01 advisor for batch items, limits passed in with their source, viewers blocked from pod, strategy, order, incident and log records.</td></tr>
+<tr data-m="mac par"><td class="mono">S2</td><td><b>Ingestion and retrieval.</b> SQLite FTS5 index, embeddings, R1 / R2 / R3 plus naive baseline, version-precedence filter, ACL filter, provenance on every chunk, a hand-written retrieval eval set.</td><td><span class="tag t-mac">Mac</span></td><td>S0, partly S1</td><td>Embedding model, FAISS vs plain numpy, chunk size, meaning of <code>restricted</code>.</td></tr>
+<tr data-m="mac"><td class="mono">S3</td><td><b>Evaluation design and the data gate.</b> Annotation schema per model, topic and paraphrase families, frozen validation and test sets, near-duplicate leakage scanner against C01–C35 and the guide's example prompts, and a Hinglish validation subset for M1. Training is blocked until this passes.</td><td><span class="tag t-mac">Mac</span> + you review</td><td>S0</td><td>Label sets for M1 and M2, output format for M3, split ratios, how many hand-checked rows you can review.</td></tr>
+<tr data-m="mac"><td class="mono">S4</td><td><b>Dataset V1.</b> At least 450 candidate rows (to survive dedupe and holdout), ≥300 unique, ≥100 new or transformed, ≥80 per model, manifests with provenance and hashes, overlap numbers.</td><td><span class="tag t-mac">Mac</span> + you review</td><td>S2, S3</td><td>Whether I draft rows and you review a sample, or you hand-write more; what "reviewed" will honestly mean in the audit.</td></tr>
+<tr data-m="mac w1 w2"><td class="mono">S5</td><td><b>Training harness and Windows dry run.</b> One config-driven, model-agnostic trainer for all three roles (base model, tokenizer, input prefix and settings come from the registry): seeds, 4-thread cap, loss curves, peak RAM sampler, changed-parameter count, SHA-256 of artifacts, run log. Smoke config of a few minutes. Proven end to end on both Windows machines before real runs.</td><td><span class="tag t-mac">Mac writes</span> <span class="tag t-w1">W1</span> <span class="tag t-w2">W2</span> verify</td><td>S0 (needs only a toy dataset)</td><td>M2 base model (Hinglish gap, see design page), full fine-tune vs LoRA for the encoders.</td></tr>
+<tr data-m="w2"><td class="mono">S6</td><td><b>M1 router model.</b> First compare multilingual-e5-small (default), hing-bert and bge-small on the same short training budget; keep the winner on held-out validation data (overall and Hinglish macro-F1, latency, calibration). Test set stays untouched. Then V0, V1 and one continuous 10-epoch run checkpointed at 3, 5 and 10. Losing candidates are logged as rejected alternatives.</td><td><span class="tag t-w2">Windows 2</span></td><td>S4, S5</td><td>Comparison epoch budget and the winner rule (before seeing results).</td></tr>
+<tr data-m="w2"><td class="mono">S7</td><td><b>M2 evidence judge.</b> V0, V1, two budget checkpoints, macro-F1 on sufficient / partial / irrelevant / unsafe.</td><td><span class="tag t-w2">Windows 2</span></td><td>S4, S5</td><td>Label definition for "unsafe"; hard-negative policy.</td></tr>
+<tr data-m="w1"><td class="mono">S8</td><td><b>M3 writer.</b> V0 baseline, LoRA V1, two checkpoints, groundedness and format-validity scoring, hallucination rate, RAM and time.</td><td><span class="tag t-w1">Windows 1</span></td><td>S4, S5</td><td>Base model choice, max sequence length, whether to keep a template fallback.</td></tr>
+<tr data-m="mac w1 w2"><td class="mono">S9</td><td><b>Error study, V2 data, V2 retrain.</b> 9a on Mac: analyse V1 errors, add data, record the honest regression. 9b: retrain all three on the Windows machines with the same frozen test sets.</td><td><span class="tag t-mac">Mac</span> then <span class="tag t-w1">W1</span> <span class="tag t-w2">W2</span></td><td>S6, S7, S8, partly S10</td><td>Which weaknesses to target. A real regression must be reported, not hidden.</td></tr>
+<tr data-m="mac"><td class="mono">S10</td><td><b>Decision engine and runtime.</b> Hybrid router, model-agnostic role interfaces, bounded retrieval loop (2 rounds), adequacy check, caching keyed on tenant, role and doc versions, token budgets (4,096 in / 512 out), common inference contract, provider stub with 429 / timeout injection, trace log. Built first with stub models, trained ones swap in later.</td><td><span class="tag t-mac">Mac</span></td><td>S1, S2</td><td>Routing objective weights, confidence calibration method, the two baselines.</td></tr>
+<tr data-m="mac par"><td class="mono">S11</td><td><b>Agent and tools.</b> Three read tools, one draft-only action, state machine (draft → pending → approved / denied), schema validation, idempotency keys, authorisation re-checked at execution, step limit 6, trace IDs.</td><td><span class="tag t-mac">Mac</span></td><td>S1</td><td>Test sessions and approver identity; payload fields for the alert and ticket.</td></tr>
+<tr data-m="mac"><td class="mono">S12</td><td><b>Console.</b> Prompt, identity, dry-run flag, step trace, answer with citations, model and retriever rationale, tokens, latency, errors, and the five required states.</td><td><span class="tag t-mac">Mac</span></td><td>S10, S11</td><td>Terminal (Rich) or browser (Streamlit / Gradio).</td></tr>
+<tr data-m="mac par"><td class="mono">S13</td><td><b>I/O efficiency and scale test.</b> Streaming NDJSON with quarantine, stable hashing, incremental index, batched writes, bounded async concurrency, 1,000-doc generator, sequential vs batched timings, complexity write-up. For repeated event IDs with different content, keep the first and report every conflict.</td><td><span class="tag t-mac">Mac</span></td><td>S0, S2</td><td>Where the timing runs (Mac with a 4-thread cap is my proposal).</td></tr>
+<tr data-m="mac"><td class="mono">S14</td><td><b>Integration and full evaluation.</b> Bring artifacts to the Mac, re-run all evaluations here, run the 35 cases and own stress variants, both baselines, route-error breakdown, manual citation checks, fill the 8 CSVs by script.</td><td><span class="tag t-mac">Mac</span></td><td>S9, S10–S13</td><td>Reviewing the ≥10 hand-judged citations with you.</td></tr>
+<tr data-m="mac par"><td class="mono">S15</td><td><b>Delivery.</b> Five diagrams, 5-page memo, README with the four reproducible steps, demo script. Diagrams can be drafted as soon as you approve the design.</td><td><span class="tag t-mac">Mac</span></td><td>diagrams: design approval; memo: S14</td><td>Diagram format (SVG / Mermaid) and memo format.</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:22px">What can be handed off</h3>
+<div class="grid">
+<div class="card"><span class="tag t-warn">Independent</span><p>S1, S2, S11, S13 and the S15 diagrams share no files and need only S0. After S0 I can run them as separate Claude sessions, one per slice, each in its own worktree. I will propose that again at that point rather than start it now.</p></div>
+<div class="card"><span class="tag t-w2">Windows idle time</span><p>While waiting for datasets: dry runs, V0 baseline evaluations, and later extra seeds for each V1 run to show variance. Optional: install Claude Code on a Windows laptop so training slices can run there directly. Your call.</p></div>
+</div>
+
+<h2 id="win">Windows risks</h2>
+<div class="tablewrap"><table><thead><tr><th>Risk</th><th>Level</th><th>What I will do</th></tr></thead><tbody>
+<tr><td><b>Training hardware is faster than the 4-core, 8 GB reference.</b> Numbers may look flattering and the 6-hour budget is defined on the reference machine.</td><td><span class="tag t-warn">High</span></td><td>Cap at 4 threads and 6 GB in code, log CPU model, report training time as measured plus a stated scaling caveat. Sum the times across machines for "aggregate" and say so.</td></tr>
+<tr><td>Different CPUs and BLAS libraries (and Mac) give different numerics, so a Windows-trained model scores slightly differently on the Mac.</td><td><span class="tag t-warn">High</span></td><td>Pin versions. Report evaluation numbers measured on the Mac from the transferred files. Hash the files, never compare outputs bit by bit.</td></tr>
+<tr><td><code>python</code> may be only the Microsoft Store shortcut (the guide says this happened).</td><td><span class="tag t-warn">Med</span></td><td>Use <code>uv</code>, which installs Python 3.12. The smoke test checks it.</td></tr>
+<tr><td>Laptop sleeps, throttles or switches power plan; hybrid P/E cores add timing noise.</td><td><span class="tag t-warn">Med</span></td><td>Plugged in, sleep off, High performance. Log the thermal state or repeat the run. Keep each run checkpointed and resumable.</td></tr>
+<tr><td>CRLF line endings change text hashes and can break JSONL parsing assumptions.</td><td><span class="tag t-warn">Med</span></td><td><code>.gitattributes</code> forcing LF; dataset hash computed over normalised bytes; the trainer refuses to start if the dataset hash differs from the manifest.</td></tr>
+<tr><td>Hugging Face cache needs symlinks (needs Developer Mode) and long paths; OneDrive can lock files on Desktop.</td><td><span class="tag t-warn">Med</span></td><td>Work in a short path outside OneDrive, set symlink-warning env, pre-download the base models once and copy the cache.</td></tr>
+<tr><td>No 4-bit or 8-bit quantised training on Windows CPU; bf16 can be slow without AMX.</td><td><span class="tag t-warn">Med</span></td><td>Plan on fp32 with LoRA, small models only, gradient accumulation, short sequences.</td></tr>
+<tr><td>Peak RAM is measured differently on each OS (<code>ru_maxrss</code> units, Windows peak working set).</td><td><span class="tag t-acc">Low</span></td><td>One sampler using <code>psutil</code> in a background thread for all machines.</td></tr>
+<tr><td>Multiprocessing on Windows uses spawn.</td><td><span class="tag t-acc">Low</span></td><td><code>num_workers=0</code>, <code>__main__</code> guards.</td></tr>
+<tr><td>Dataset or split drifting between machines.</td><td><span class="tag t-warn">Med</span></td><td>One versioned manifest with split IDs; artifacts carry the dataset hash in their metadata.</td></tr>
+<tr><td>Bash scripts do not run in PowerShell.</td><td><span class="tag t-acc">Low</span></td><td>All entry points are <code>python -m ...</code> commands, same on every OS.</td></tr>
+</tbody></table></div>
+
+<h2 id="gate0">Decisions I need before S0</h2>
+<p class="sub">Decisions 1, 4, 6, 7 and 8 are settled. The rest come with the slices that need them.</p>
+<div class="grid">
+<div class="card"><h3>1. Model topology</h3><div class="rec"><b>Decided: option A.</b> Two encoders (router, judge) plus one decoder with LoRA (writer). M1 starts with multilingual-e5-small and is compared in S6. Accepted risk: an examiner may say encoders are not "language models".</div></div>
+<div class="card"><h3>2. Machine specs</h3><p>Please run <code>python check_laptop.py</code> on all three and send CPU, RAM, free disk, and whether the Mac is Apple silicon or Intel. I will assign M3 to the Windows machine with more RAM.</p></div>
+<div class="card"><h3>3. Who writes the training data</h3><div class="rec"><b>Recommend:</b> I draft candidate rows in the invented training world, and you review at least a random 20% plus every row for the 80+ examples that touch policy facts. The audit then states exactly that. Any other claim of "reviewed" would be untrue.</div></div>
+<div class="card"><h3>4. Moving code and artifacts</h3><div class="rec"><b>Decided:</b> USB transfer. The code folder is copied without <code>.venv</code>; model files are copied separately and never committed. Windows still needs internet for the first package install.</div></div>
+<div class="card"><h3>5. Console</h3><div class="rec"><b>Recommend:</b> terminal UI with Rich. Fewest dependencies and works the same on all machines. Streamlit is nicer to demo but adds a server and a browser step.</div></div>
+<div class="card"><h3>6. Reference date</h3><div class="rec"><b>Decided:</b> configurable, default <code>2026-11-27</code> (today). That puts RMS v2, KN-023 and the new failover runbook in force. Old-policy comparison cases pass the date explicitly.</div></div>
+<div class="card"><h3>7. Restricted documents</h3><div class="rec"><b>Decided:</b> <code>restricted</code> readable by risk-approver, compliance and a new SRE test role, not by plain advisors or viewers. The eval harness picks the session per request, never the runtime. This will make some cases (alert approval, failover) correctly refuse for an advisor.</div></div>
+<div class="card"><h3>8. Hosted API</h3><div class="rec"><b>Decided:</b> skip. Local-only is mandatory anyway, and failure injection uses a local stub provider.</div></div>
+<div class="card"><h3>9. Deadline and review time</h3><p>When is the submission or interview, and how many hours can you give to reviewing data and citations? This decides whether the model count stays at the 6-hour budget with room for a V2.</p></div>
+</div>
+
+<h2 id="protocol">How every slice will run</h2>
+<ol><li>I post a one-screen brief: what is already done, scope, files, trade-offs, new dependencies, questions and decisions for you.</li><li>You confirm or change it. I write no code before that.</li><li>I implement with tests, run them, and report measured results only.</li><li><b>Plan check:</b> I compare the finished slice with its row on this page, item by item (done, missing, or changed with the reason). Nothing is changed from the plan without your approval.</li><li>You accept it, then the next slice starts.</li></ol>
+</div>
+<script>
+(function(){var b=document.querySelectorAll('#filters button'),r=document.querySelectorAll('#st tbody tr');
+b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;r.forEach(function(t){t.hidden=!(f==='all'||t.dataset.m.split(' ').indexOf(f)>-1)})})})})();
+</script>

@@ -1,0 +1,39 @@
+{
+  "plans": [
+    {
+      "plan_id": "PL-101",
+      "client_id": "CL-101",
+      "goal_id": "GL-101",
+      "horizon_months": 60,
+      "base_goal_cost_inr": 1200000,
+      "assumed_inflation": 0.05,
+      "expected_return": 0.09,
+      "current_corpus_inr": 250000,
+      "last_updated_utc": "2026-11-01T08:00:00Z"
+    },
+    {
+      "plan_id": "PL-203",
+      "client_id": "CL-203",
+      "goal_id": "GL-203",
+      "horizon_months": 10,
+      "base_goal_cost_inr": 450000,
+      "assumed_inflation": null,
+      "expected_return": 0.06,
+      "current_corpus_inr": 100000,
+      "last_updated_utc": "2026-11-01T09:00:00Z"
+    }
+  ],
+  "personas": [
+    {
+      "client_id": "CL-101",
+      "risk_profile": "conservative",
+      "authorized_tenant": "T-01"
+    },
+    {
+      "client_id": "CL-203",
+      "risk_profile": "moderate",
+      "authorized_tenant": "T-02",
+      "liquidity_need": "high"
+    }
+  ]
+}

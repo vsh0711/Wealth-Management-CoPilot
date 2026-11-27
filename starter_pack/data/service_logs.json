@@ -1,0 +1,46 @@
+{
+  "logs": [
+    {
+      "log_id": "L-001",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:00Z",
+      "event": "import_started",
+      "duration_ms": 0
+    },
+    {
+      "log_id": "L-002",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:01Z",
+      "event": "remote_fetch",
+      "duration_ms": 850
+    },
+    {
+      "log_id": "L-003",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:02Z",
+      "event": "ERR-429",
+      "duration_ms": 500
+    },
+    {
+      "log_id": "L-004",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:04Z",
+      "event": "row_inserts",
+      "duration_ms": 1380
+    },
+    {
+      "log_id": "L-004",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:04Z",
+      "event": "row_inserts",
+      "duration_ms": 1380
+    },
+    {
+      "log_id": "L-005",
+      "incident_id": "INC-P09",
+      "time_utc": "2026-11-13T10:01:05Z",
+      "event": "import_complete",
+      "duration_ms": 0
+    }
+  ]
+}

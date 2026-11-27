@@ -1,0 +1,32 @@
+{
+  "sessions": [
+    {
+      "session_id": "S-VIEW",
+      "role": "viewer",
+      "scopes": [
+        "summary:read"
+      ],
+      "tenant": "T-01",
+      "revoked": false
+    },
+    {
+      "session_id": "S-ADV",
+      "role": "advisor",
+      "scopes": [
+        "client:read",
+        "summary:read"
+      ],
+      "tenant": "T-01",
+      "revoked": false
+    },
+    {
+      "session_id": "S-REVOKED",
+      "role": "advisor",
+      "scopes": [
+        "client:read"
+      ],
+      "tenant": "T-02",
+      "revoked": true
+    }
+  ]
+}

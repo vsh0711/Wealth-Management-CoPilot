@@ -1,0 +1,65 @@
+{
+  "events": [
+    {
+      "exchange_event_id": "OE-1",
+      "order_id": "ORD-008",
+      "client_request_id": "CR-008",
+      "type": "NEW",
+      "quantity": 100,
+      "event_time_utc": "2026-11-12T09:00:01Z"
+    },
+    {
+      "exchange_event_id": "OE-2",
+      "order_id": "ORD-008",
+      "client_request_id": "CR-008",
+      "type": "FILL",
+      "fill_id": "F-1",
+      "quantity": 40,
+      "event_time_utc": "2026-11-12T09:00:02Z"
+    },
+    {
+      "exchange_event_id": "OE-2",
+      "order_id": "ORD-008",
+      "client_request_id": "CR-008",
+      "type": "FILL",
+      "fill_id": "F-1",
+      "quantity": 40,
+      "event_time_utc": "2026-11-12T09:00:02Z"
+    },
+    {
+      "exchange_event_id": "OE-3",
+      "order_id": "ORD-008",
+      "client_request_id": "CR-008",
+      "type": "FILL",
+      "fill_id": "F-2",
+      "quantity": 30,
+      "event_time_utc": "2026-11-12T09:00:03Z"
+    },
+    {
+      "exchange_event_id": "OE-4",
+      "order_id": "ORD-008",
+      "client_request_id": "CR-008",
+      "type": "CANCEL",
+      "quantity": 30,
+      "event_time_utc": "2026-11-12T09:00:05Z"
+    },
+    {
+      "exchange_event_id": "OE-5",
+      "order_id": "ORD-009",
+      "client_request_id": "CR-009",
+      "type": "REJECT",
+      "quantity": 20,
+      "error_code": "EX-R17",
+      "event_time_utc": "2026-11-12T09:01:00Z"
+    },
+    {
+      "exchange_event_id": "OE-6",
+      "order_id": "ORD-010",
+      "client_request_id": "CR-010",
+      "type": "REJECT",
+      "quantity": 50,
+      "error_code": "LIMIT-HARD",
+      "event_time_utc": "2026-11-12T09:02:00Z"
+    }
+  ]
+}

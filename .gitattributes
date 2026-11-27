@@ -1,0 +1,12 @@
+# LF everywhere so text hashes match between macOS and Windows.
+* text=auto eol=lf
+
+*.docx binary
+*.png binary
+*.safetensors binary
+*.bin binary
+*.sqlite binary
+*.npy binary
+
+# The supplied assignment files are stored byte for byte (some CSVs use CRLF).
+starter_pack/** -text

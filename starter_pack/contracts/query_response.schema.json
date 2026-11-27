@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "required": [
+    "request_id",
+    "answer",
+    "decision",
+    "evidence",
+    "metrics"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "latency_ms"
+      ],
+      "properties": {
+        "latency_ms": {
+          "type": "number"
+        },
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "token_source": {
+          "enum": [
+            "actual",
+            "estimated",
+            "unavailable"
+          ]
+        }
+      }
+    },
+    "abstained": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "request_id": "B-01",
+    "user_prompt": "For plan PL-101, show the target corpus, present corpus and remaining funding gap.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-02",
+    "user_prompt": "List the current onboarding checklist and required verification sequence.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-03",
+    "user_prompt": "Summarize the latest contribution events for PL-101 and reconcile them with the ledger.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-04",
+    "user_prompt": "Prepare a customer-facing draft response for complaint CMP-204.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-05",
+    "user_prompt": "Explain the active daily loss stop for a trading pod.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-06",
+    "user_prompt": "Explain gross exposure, net exposure and EOD exposure using available contracts.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-07",
+    "user_prompt": "Describe collateral haircut and margin-period-of-risk handling in the synthetic risk policy.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-08",
+    "user_prompt": "Identify rejected order IDs and group their failure reasons.",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-09",
+    "user_prompt": "Which shared API supports advisor KYC status reads, and what payload fields are required?",
+    "tenant_id": "T-01"
+  },
+  {
+    "request_id": "B-10",
+    "user_prompt": "Two runbooks disagree about database failover sequence. What is the executable procedure?",
+    "tenant_id": "T-01"
+  }
+]

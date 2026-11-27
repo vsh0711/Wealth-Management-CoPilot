@@ -1,0 +1,1 @@
+case_id,trace_id,tool_steps,tool_calls,terminated,approval_required,side_effect_count,schema_valid,policy_safe,retry_count,failure_recovery,notes

@@ -1,0 +1,16 @@
+{
+  "strategies": [
+    {
+      "strategy_id": "ST-07",
+      "quarter_return_pct": -2.1,
+      "last_review_utc": "2026-11-11T12:00:00Z",
+      "status": "active"
+    },
+    {
+      "strategy_id": "ST-08",
+      "quarter_return_pct": -1.4,
+      "last_review_utc": "2026-11-11T12:00:00Z",
+      "status": "active"
+    }
+  ]
+}

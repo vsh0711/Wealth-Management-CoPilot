@@ -1,0 +1,1 @@
+model_artifact_id,base_model,run_version,dataset_version,training_method,epochs,steps,train_loss,val_loss,macro_f1,hallucination_rate,peak_ram_gb,peak_vram_gb,train_minutes,checkpoint_hash,notes

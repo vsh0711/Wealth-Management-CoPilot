@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "required": [
+    "request_id",
+    "user_prompt",
+    "actor"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "user_prompt": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "role",
+        "tenant_id"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        }
+      }
+    },
+    "max_total_tokens": {
+      "type": "integer",
+      "minimum": 128
+    },
+    "dry_run": {
+      "type": "boolean"
+    }
+  }
+}

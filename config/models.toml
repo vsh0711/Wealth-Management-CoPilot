@@ -1,0 +1,48 @@
+# Model registry. Code asks for a role (router, judge, writer), never a model name.
+# To swap a model, change the role's entry under [active].
+# A swapped model must be retrained, recalibrated and re-evaluated.
+
+[active]
+router = "e5-small"
+judge = "msmarco-minilm"
+writer = "smollm2-360m"
+
+# --- router: compared in slice S6 ---
+[models.e5-small]
+role = "router"
+hf_id = "intfloat/multilingual-e5-small"
+loader = "encoder_classifier"
+licence = "mit"
+input_prefix = "query: "
+
+[models.hing-bert]
+role = "router"
+hf_id = "l3cube-pune/hing-bert"
+loader = "encoder_classifier"
+licence = "cc-by-4.0"
+
+[models.bge-small]
+role = "router"
+hf_id = "BAAI/bge-small-en-v1.5"
+loader = "encoder_classifier"
+licence = "mit"
+
+# --- judge: base model still open, decided in slice S5 ---
+[models.msmarco-minilm]
+role = "judge"
+hf_id = "cross-encoder/ms-marco-MiniLM-L6-v2"
+loader = "cross_encoder"
+licence = "apache-2.0"
+
+[models.mmarco-minilm]
+role = "judge"
+hf_id = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+loader = "cross_encoder"
+licence = "apache-2.0"
+
+# --- writer ---
+[models.smollm2-360m]
+role = "writer"
+hf_id = "HuggingFaceTB/SmolLM2-360M-Instruct"
+loader = "causal_lm_lora"
+licence = "apache-2.0"

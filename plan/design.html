@@ -1,0 +1,166 @@
+<title>System Design Options</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap"><style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#14202b;--mut:#5a6876;--line:#d9dee4;--acc:#0b6e6e;--acc2:#e8f3f3;--mac:#2457c5;--w1:#b8620a;--w2:#2f7d3a;--warn:#b3261e;--warnbg:#fdecea;--okbg:#e9f5ea;--ambbg:#fff3e0;--macbg:#e8eefb;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--panel:#17212a;--fg:#e6ecf1;--mut:#9aa9b6;--line:#2b3946;--acc:#4fc3c3;--acc2:#12302f;--mac:#7da4ff;--w1:#f0a45a;--w2:#7fcf8a;--warn:#ff8a80;--warnbg:#3a1d1b;--okbg:#18301c;--ambbg:#3a2a12;--macbg:#17264a;--code:#1e2a35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--panel:#17212a;--fg:#e6ecf1;--mut:#9aa9b6;--line:#2b3946;--acc:#4fc3c3;--acc2:#12302f;--mac:#7da4ff;--w1:#f0a45a;--w2:#7fcf8a;--warn:#ff8a80;--warnbg:#3a1d1b;--okbg:#18301c;--ambbg:#3a2a12;--macbg:#17264a;--code:#1e2a35;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 60px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem}h2{font-size:1.5rem;margin:44px 0 6px}h3{font-size:1.1rem}
+.lede{color:var(--mut);max-width:68ch;margin:8px 0 0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:3px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{margin-bottom:6px}
+.tag{display:inline-block;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:4px 7px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.t-mac{background:var(--macbg);color:var(--mac)}.t-w1{background:var(--ambbg);color:var(--w1)}.t-w2{background:var(--okbg);color:var(--w2)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-acc{background:var(--acc2);color:var(--acc)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1.2 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:var(--code)}
+tr:last-child td{border-bottom:0}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:760px}
+figcaption{color:var(--mut);font-size:.88rem;margin-top:8px;min-width:0}
+.callout{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.callout.ok{border-color:var(--acc);background:var(--acc2)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav a{font:500 12px "IBM Plex Mono",monospace;color:var(--acc);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:4px;background:var(--panel)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rec{background:var(--acc2);border:1px solid var(--acc);border-radius:6px;padding:8px 12px;margin:8px 0}
+.rec b{color:var(--acc)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";font-family:"IBM Plex Mono",monospace;color:var(--acc)}
+details[open] summary:before{content:"– "}
+.dbody{padding:0 16px 14px}
+small,.small{font-size:.85rem;color:var(--mut)}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:12px;fill:currentColor}
+</style>
+<div class="wrap">
+<p class="small mono">THREE-SLM CHALLENGE · DESIGN OPTIONS · FOR YOUR APPROVAL</p>
+<h1>System Design and Trade-offs</h1>
+<p class="lede">One principle runs through the whole design: models understand and phrase, code calculates, filters, authorises and validates. That keeps the trained models small enough for an 8 GB CPU laptop and keeps every number and permission auditable. Each decision below lists the options, my recommendation, and what it costs.</p>
+<nav><a href="#arch">Architecture</a><a href="#budget">Hardware budget</a><a href="#d1">Models</a><a href="#d2">Weights vs retrieval</a><a href="#d3">Retrieval</a><a href="#d4">Routing</a><a href="#d5">Data</a><a href="#d6">Runtime</a><a href="#risks">Open risks</a></nav>
+
+<h2 id="arch">Recommended architecture</h2>
+<figure>
+<svg viewBox="0 0 1060 470" role="img" aria-label="A request enters the console, passes authorisation and the router, then retrieval over three configurations, an evidence judge, deterministic tools, the writer model and a validator, with a trace log. Training happens offline and registers artifacts.">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.2">
+<rect x="10" y="30" width="120" height="60" rx="5"/><rect x="160" y="30" width="130" height="60" rx="5"/><rect x="320" y="30" width="150" height="60" rx="5" style="stroke:var(--acc);stroke-width:2"/>
+<rect x="500" y="20" width="250" height="80" rx="5" stroke-dasharray="5 4"/>
+<rect x="515" y="38" width="70" height="48" rx="4"/><rect x="593" y="38" width="70" height="48" rx="4"/><rect x="671" y="38" width="70" height="48" rx="4"/>
+<rect x="780" y="30" width="130" height="60" rx="5" style="stroke:var(--acc);stroke-width:2"/>
+<rect x="320" y="150" width="150" height="60" rx="5"/><rect x="500" y="150" width="180" height="60" rx="5"/><rect x="710" y="150" width="160" height="60" rx="5" style="stroke:var(--acc);stroke-width:2"/><rect x="900" y="150" width="150" height="60" rx="5"/>
+<rect x="10" y="150" width="280" height="60" rx="5" stroke-dasharray="5 4"/>
+<rect x="10" y="270" width="190" height="50" rx="5"/><rect x="220" y="270" width="190" height="50" rx="5"/><rect x="430" y="270" width="190" height="50" rx="5"/><rect x="640" y="270" width="190" height="50" rx="5"/><rect x="850" y="270" width="200" height="50" rx="5"/>
+<rect x="10" y="370" width="1040" height="86" rx="5" stroke-dasharray="3 4" opacity=".7"/>
+</g>
+<g font-size="12"><text x="22" y="56" font-weight="700">Console</text><text x="22" y="74" font-size="11">prompt, role, dry-run</text>
+<text x="172" y="56" font-weight="700">API / orchestrator</text><text x="172" y="74" font-size="11">asyncio, budgets, trace id</text>
+<text x="332" y="56" font-weight="700" style="fill:var(--acc)">Authz + router</text><text x="332" y="74" font-size="11">session, ACL, M1 + rules</text>
+<text x="510" y="16" font-size="11">Retrieval configurations over one SQLite store</text>
+<text x="527" y="60" font-weight="700">R1</text><text x="523" y="76" font-size="10">BM25 active</text><text x="605" y="60" font-weight="700">R2</text><text x="601" y="76" font-size="10">hybrid + hist.</text><text x="683" y="60" font-weight="700">R3</text><text x="679" y="76" font-size="10">record lookup</text>
+<text x="792" y="56" font-weight="700" style="fill:var(--acc)">M2 evidence judge</text><text x="792" y="74" font-size="11">adequate / retry / abstain</text>
+<text x="332" y="176" font-weight="700">Tools (code)</text><text x="332" y="194" font-size="11">calculators, read tools</text>
+<text x="512" y="176" font-weight="700">Draft action + approval</text><text x="512" y="194" font-size="11">idempotent, authz re-check</text>
+<text x="722" y="176" font-weight="700" style="fill:var(--acc)">M3 writer (LoRA)</text><text x="722" y="194" font-size="11">cited answer or abstain</text>
+<text x="912" y="176" font-weight="700">Validator</text><text x="912" y="194" font-size="11">citations, secrets, schema</text>
+<text x="22" y="176" font-weight="700">Retrieval loop (max 2 rounds)</text><text x="22" y="194" font-size="11">retrieve, judge, rewrite or switch</text>
+<text x="22" y="292" font-weight="700">SQLite: chunks + FTS5</text><text x="22" y="309" font-size="11">doc id, version, ACL, status, date</text>
+<text x="232" y="292" font-weight="700">Vector index</text><text x="232" y="309" font-size="11">embeddings, batched writes</text>
+<text x="442" y="292" font-weight="700">Record tables</text><text x="442" y="309" font-size="11">plans, events, orders, logs</text>
+<text x="652" y="292" font-weight="700">Cache</text><text x="652" y="309" font-size="11">key: tenant, role, doc versions</text>
+<text x="862" y="292" font-weight="700">Trace store (JSONL)</text><text x="862" y="309" font-size="11">route, tokens, latency, fallback</text>
+<text x="22" y="390" font-weight="700">Offline, separate from serving (trained on Windows)</text>
+<text x="26" y="415">frozen splits → dataset manifest (hash) → trainer (seed, 4 threads) → artifact + SHA-256 + run log → registry (V0 / V1 / V2) → loaded one at a time by the router</text>
+<text x="26" y="438" font-size="11">Failure boundaries: model call (timeout → template fallback), tool output (schema check), retrieval (abstain after 2 rounds), provider (bounded retry, idempotency key)</text></g>
+<g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ar)"><line x1="130" y1="60" x2="158" y2="60"/><line x1="290" y1="60" x2="318" y2="60"/><line x1="470" y1="60" x2="498" y2="60"/><line x1="750" y1="60" x2="778" y2="60"/>
+<path d="M845 90 V120 H395 V148"/><path d="M395 90 V120" marker-end="none" opacity="0"/><line x1="470" y1="180" x2="498" y2="180"/><line x1="680" y1="180" x2="708" y2="180"/><line x1="870" y1="180" x2="898" y2="180"/>
+<path d="M845 112 H150 V148" stroke-dasharray="4 3"/><path d="M450 210 V268"/></g>
+<g font-size="10" style="fill:var(--mut)"><text x="132" y="52">request</text><text x="300" y="52" >authed</text><text x="472" y="52">path</text><text x="752" y="52">evidence</text><text x="400" y="132">sufficient: compute</text><text x="170" y="108">insufficient: rewrite / alternate R (≤2 rounds)</text><text x="928" y="232">answer + trace</text></g>
+</svg>
+<figcaption>Solid arrows are the happy path. The dashed arrow is the bounded retrieval feedback loop required by the assignment. Models in teal are the three trained artifacts. Only one is loaded at a time; switching cost is logged.</figcaption></figure>
+
+<h2 id="budget">Hardware budget</h2>
+<p class="sub">Planning estimates from model sizes, not measurements. S5 replaces every number here with a measured one.</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Limit</th><th>Plan</th><th>Status</th></tr></thead><tbody>
+<tr><td>Peak RAM</td><td>6 GB</td><td>M3 at 360M parameters in fp32 is about 1.5 GB of weights; training with LoRA, short sequences and small batches should land around 3–5 GB. A 0.5B model is tighter.</td><td><span class="tag t-warn">Estimate</span></td></tr>
+<tr><td>Disk</td><td>≈10 GB</td><td>Three base models ≈ 2 GB, checkpoints under 1 GB, indexes tiny, 1,000-doc test small.</td><td><span class="tag t-warn">Estimate</span></td></tr>
+<tr><td>Training time</td><td>≈6 h aggregate</td><td>Encoders are much cheaper than the decoder, but M1 now compares three bases (largest about 118M). M3: roughly 1–2.5 h per training round. Total must be confirmed in S5.</td><td><span class="tag t-warn">Estimate</span></td></tr>
+<tr><td>Threads</td><td>4 reference cores</td><td>Trainer hard-sets 4 threads on every machine.</td><td><span class="tag t-acc">Enforced in code</span></td></tr>
+<tr><td>GPU, Docker, hosted DB, paid API</td><td>Not required</td><td>None used. Apple GPU (MPS) is not used for reported numbers.</td><td><span class="tag t-acc">Met</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d1">Decision 1 · What the three models are</h2>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Shape</th><th>For</th><th>Against</th></tr></thead><tbody>
+<tr><td><b>A. Chosen</b><br>Encoder, encoder, decoder</td><td>M1 router helper (intent, data need, risk flags). M2 evidence judge (sufficient / partial / irrelevant / unsafe). M3 writer (cited answer or abstain, LoRA).</td><td>Three different jobs, inputs and metrics, so "why three, not one" has a measurable answer. Encoders train in minutes, so the required 3/5/10 epoch run is cheap. Low RAM.</td><td>An examiner may say a classifier is not a language model. I would argue it explicitly: both are pretrained transformer language encoders with updated weights. Only M3 generates.</td></tr>
+<tr><td><b>B.</b> Three LoRA adapters on one decoder</td><td>Router, judge and writer all as text-to-text tasks on one base.</td><td>One inference contract, one base in memory, no wording risk.</td><td>About three times the CPU training, slower routing on every request, noisier structured outputs from a small decoder.</td></tr>
+<tr><td><b>C.</b> Hybrid: A, but M2 is a small decoder</td><td>M1 encoder, M2 and M3 adapters on one base.</td><td>Middle ground on wording risk.</td><td>More CPU than A, less clean than B.</td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:10px"><b>Rejected specialisation:</b> one model per business area (wealth, trading, platform). Each would get about a third of ~300 rows and learn nearly the same skill, so training evidence would be weak.</p>
+<div class="grid">
+<div class="card"><span class="tag t-acc">M1 base</span><p><b>multilingual-e5-small</b> (118M, MIT) by default, with a classification head, full fine-tune. Compared in S6 against <b>l3cube hing-bert</b> (110M, CC-BY-4.0, needs attribution) and <b>bge-small-en-v1.5</b> (33M, MIT, English). Winner chosen on held-out validation data. Hinglish quality is untested for all three.</p></div>
+<div class="card"><span class="tag t-acc">M2 base</span><p><b>ms-marco-MiniLM-L-6 cross-encoder</b> (about 22M, Apache-2.0), full fine-tune on question + passage pairs with a 4-way label. Different base from M1 so the two artifacts are clearly separate. Rejected: reusing M1's weights. <b>Open:</b> this base is English only; the Hindi-capable alternative is mmarco-mMiniLMv2-L12 (118M, Apache-2.0). Decide in S5.</p></div>
+<div class="card"><span class="tag t-acc">M3 base</span><p><b>SmolLM2-360M-Instruct</b> with LoRA (Apache-2.0), rank 16, short sequences. Rejected: Qwen2.5-0.5B (RAM too tight for training under 6 GB); anything ≥1B (too slow on 4 cores); flan-t5-small (weaker at long cited answers).</p></div>
+</div>
+<p class="small">Licences and sizes were checked on Hugging Face. Check each model card again before downloading.</p>
+<div class="rec"><b>V0 baselines.</b> M1: embeddings + untrained head (chance) and a keyword-rule router. M2: the original cross-encoder score thresholded. M3: base instruct model with the same prompt and evidence. <b>Epoch plan:</b> M1 gets one continuous 10-epoch run checkpointed at 3, 5, 10; M2 and M3 get two checkpoints each; early stopping reported honestly.</div>
+
+<h2 id="d2">Decision 2 · What lives in weights and what does not</h2>
+<div class="grid">
+<div class="card"><h3>In the weights (stable skill)</h3><ul><li>Mapping phrasing, including paraphrases and Hinglish, to intent and risk flags.</li><li>Judging whether a passage answers a question or is stale, partial or hostile.</li><li>Answer layout: assumptions, calculation steps, citations, abstention wording, draft markers.</li></ul></div>
+<div class="card"><h3>Never in weights (changes, needs a citation or a permission)</h3><ul><li>Limits, cutoffs, endpoints, runbook order, portfolio mixes.</li><li>Record values (plans, pods, orders, logs).</li><li>All arithmetic and threshold tests, done in code with <code>Decimal</code> so 1.0000% vs 1.0001% is exact.</li><li>Access decisions.</li></ul></div>
+</div>
+<p class="sub" style="margin-top:10px">Why: retraining is slower than a document edit, cannot be audited per fact, and cannot enforce ACLs. The one place retraining wins is output format, which is why M3 trains on format and abstention behaviour, not on the real fixtures.</p>
+
+<h2 id="d3">Decision 3 · Retrieval layout</h2>
+<div class="tablewrap"><table><thead><tr><th>Config</th><th>What it is</th><th>Good at</th><th>Weak at</th></tr></thead><tbody>
+<tr><td><b>R1</b></td><td>SQLite FTS5 / BM25 over active, effective chunks only</td><td>Exact tokens: ERR-429, FND-17, KN IDs; fastest</td><td>Paraphrases, Hindi-English</td></tr>
+<tr><td><b>R2</b></td><td>BM25 + small embedding model, merged (reciprocal rank fusion), metadata filters, <code>history=true</code> mode that includes archived versions and labels them</td><td>Paraphrases; policy comparison (C20, C28)</td><td>Slower; needs the embedding model loaded</td></tr>
+<tr><td><b>R3</b></td><td>Exact lookup over JSON fixtures loaded into SQLite tables</td><td>PL-101, ORD-008, POS-104, ST-07, INC-P09</td><td>Open-ended policy questions</td></tr>
+<tr><td>Baseline</td><td>Plain BM25 with no version or date filter (ACL kept on). Evaluation only</td><td>Shows what version filtering buys</td><td>Returns archived limits</td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:10px">Version rule (KN-025): filter by ACL, then status active with effective date on or before the reference date, then follow the supersedes chain. One SQLite file and one numpy or FAISS index serve all configs, so there are no extra servers. FAISS is optional; at 30 documents and the 1,000-document test, plain numpy search is simpler on Windows, and I would mention the trade-off in the complexity analysis.</p>
+<p class="small"><b>Embedding model:</b> recommended <code>all-MiniLM-L6-v2</code> or bge-small, frozen, shared with nothing else. Open question for you only if you want multilingual.</p>
+
+<h2 id="d4">Decision 4 · Routing</h2>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Verdict</th></tr></thead><tbody>
+<tr><td><b>Hybrid (recommended).</b> Hard rules decide safety first: invalid or revoked session, ACL, injection patterns, secret requests, budget. Then M1's calibrated probabilities plus extracted entities (IDs, dates, units) pick retrievers, tools and prompt style. M2 decides whether to retry.</td><td>Safety stays deterministic and testable; the learned part handles phrasing. Never keyed on case IDs.</td></tr>
+<tr><td>Pure rules</td><td>Becomes the "simple heuristic" baseline; brittle on paraphrase and Hinglish.</td></tr>
+<tr><td>Pure learned</td><td>Cannot be trusted for permission or secrets, and ~300 rows is too few to calibrate it on everything.</td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:10px"><b>Objective:</b> choose the path with the best expected answer quality minus weighted latency and token cost, subject to hard safety constraints. <b>Confidence:</b> temperature scaling on the validation set, reported with expected calibration error. Low confidence or two top intents close together triggers a clarifying question (H36) or a wider retrieval. <b>Baselines for comparison:</b> single model with single RAG, and a keyword heuristic.</p>
+
+<h2 id="d5">Decision 5 · Data strategy</h2>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th>Row = </th><th>Target rows (before dedupe)</th><th>Label</th></tr></thead><tbody>
+<tr><td>M1</td><td>user utterance</td><td>≈ 300</td><td>intent, data need (policy, record, both, none), risk flag, language</td></tr>
+<tr><td>M2</td><td>question + passage</td><td>≈ 320 (with hard negatives from old versions and injected text)</td><td>sufficient / partial / irrelevant / unsafe</td></tr>
+<tr><td>M3</td><td>question + evidence + computed facts</td><td>≈ 160</td><td>target answer in the strict format, or an abstention</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Overlap is intended and counted:</b> the same utterances feed M1 and M2; the overlap percentage goes into <code>01_data_audit.csv</code>. Unique rows across all three should be well above the 300 minimum.</li>
+<li><b>Splits:</b> by topic family and paraphrase group, because the 120 seed prompts are 30 topics × 4 sentence patterns. Frozen validation and test sets are made in S3, before any training row exists.</li>
+<li><b>Leakage control:</b> training uses an invented world (new plan, pod and order IDs, other numbers). Real fixtures, C01–C35, the guide's examples and my own stress variants stay evaluation-only. A scanner checks exact, n-gram and embedding near-duplicates.</li>
+<li><b>Honest limit:</b> a small, templated dataset gives high in-distribution scores and weaker generalisation. I will report held-out family results separately and call this out in the memo.</li></ul>
+
+<h2 id="d6">Decision 6 · Runtime, tokens and I/O</h2>
+<div class="grid">
+<div class="card"><h3>Model-agnostic code</h3><p>Runtime calls three role interfaces (router, judge, writer), never a model by name. A registry config holds model ID, loader type, tokenizer, input prefix, adapter path and hash. Label sets and datasets stay model independent. After a swap: retrain, recalibrate, re-evaluate.</p></div>
+<div class="card"><h3>Inference engine</h3><div class="rec"><b>Recommend:</b> PyTorch + Transformers + PEFT on CPU, adapters merged for serving. Same code path on Mac and Windows. Rejected: llama.cpp/GGUF (faster, but Windows and Mac build differences and an extra conversion step for LoRA) kept as a later optimisation.</div></div>
+<div class="card"><h3>Token budget</h3><p>Default 4,096 in / 512 out from KN-023. Evidence is ranked, deduplicated and compressed, but citation-bearing sentences and high-priority instructions are never cut. Local tokenizer counts are labelled <code>estimated</code>; with no hosted API there are no <code>actual</code> counts, so the field says <code>unavailable</code> or <code>estimated</code>, never invented.</p></div>
+<div class="card"><h3>Cache</h3><p>Key = tenant + role + normalised question + document versions + reference date. Never shared across tenants. Cost: lower hit rate; benefit: no ACL leak, and paraphrase bursts (H50) stay correct. Adversarial variants bypass the cache.</p></div>
+<div class="card"><h3>Async and I/O</h3><p>Asyncio for orchestration with a semaphore for bounded concurrency; model and parsing work in a thread pool so the loop never blocks; NDJSON read line by line with quarantine of bad rows; content hashes for incremental indexing.</p></div>
+<div class="card"><h3>Console</h3><div class="rec"><b>Recommend:</b> Rich terminal. Alternative Streamlit.</div></div>
+<div class="card"><h3>Agent</h3><p>Read tools: get plan, get pod / order / log records, read policy. Draft action: no-trade alert, incident ticket. State machine draft → pending_approval → approved (re-authorise, simulated commit) or denied (record only). Idempotency key prevents duplicates; step limit 6.</p></div>
+</div>
+
+<h2 id="risks">Open risks I want you to see</h2>
+<div class="callout"><b>1. The "language model" question for M1 and M2.</b> If you prefer to remove it entirely, choose option B or C and accept the extra training time.</div>
+<div class="callout"><b>2. Small data.</b> About 450 rows total is enough to pass the gate, not enough to prove broad generalisation. The memo will state this.</div>
+<div class="callout"><b>3. Ambiguous source facts.</b> KN-030 mixes a batch target with a query latency; two equally valid gap conventions exist for C01. The system will state which convention it used instead of picking silently.</div>
+<div class="callout ok"><b>4. Value of V2.</b> The assignment wants a real regression after data expansion. I will not stage one; if none occurs I will report that and show the closest negative result.</div>
+</div>

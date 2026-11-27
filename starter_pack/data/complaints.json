@@ -1,0 +1,13 @@
+{
+  "complaints": [
+    {
+      "complaint_id": "CMP-204",
+      "client_id": "CL-203",
+      "received_at_utc": "2026-11-07T07:30:00Z",
+      "issue": "Goal projection omitted the updated contribution",
+      "status": "in_review",
+      "owner_team": "Wealth Operations",
+      "resolution": "unconfirmed"
+    }
+  ]
+}

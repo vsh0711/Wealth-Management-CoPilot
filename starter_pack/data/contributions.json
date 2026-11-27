@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "event_id": "EV-101",
+      "plan_id": "PL-101",
+      "amount_inr": 10000,
+      "status": "posted",
+      "occurred_at_utc": "2026-10-04T05:00:00Z"
+    },
+    {
+      "event_id": "EV-102",
+      "plan_id": "PL-101",
+      "amount_inr": 15000,
+      "status": "posted",
+      "occurred_at_utc": "2026-10-14T05:00:00Z"
+    },
+    {
+      "event_id": "EV-103",
+      "plan_id": "PL-101",
+      "amount_inr": 15000,
+      "status": "reversed",
+      "occurred_at_utc": "2026-10-20T05:00:00Z"
+    },
+    {
+      "event_id": "EV-104",
+      "plan_id": "PL-101",
+      "amount_inr": 12000,
+      "status": "posted",
+      "occurred_at_utc": "2026-11-01T05:00:00Z"
+    },
+    {
+      "event_id": "EV-104",
+      "plan_id": "PL-101",
+      "amount_inr": 12000,
+      "status": "posted",
+      "occurred_at_utc": "2026-11-01T05:00:00Z"
+    }
+  ]
+}

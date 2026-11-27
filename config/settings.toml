@@ -1,0 +1,14 @@
+# Runtime settings. Unknown or missing keys are rejected at load time.
+
+# "Today" for deciding which policy version is in force.
+reference_date = 2026-11-27
+
+# Limits from the assignment's reference laptop (4 cores, 8 GB RAM, ~10 GB disk).
+threads = 4
+ram_cap_gb = 6.0
+disk_budget_gb = 10.0
+
+seed = 42
+
+# Local-only. "none" is the only supported value.
+hosted_provider = "none"

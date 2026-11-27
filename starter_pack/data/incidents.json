@@ -1,0 +1,20 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-T09",
+      "severity": "S2",
+      "summary": "Order event duplication during exchange reconnect",
+      "status": "investigation",
+      "related_order_ids": [
+        "ORD-008"
+      ]
+    },
+    {
+      "incident_id": "INC-P09",
+      "severity": "S2",
+      "summary": "Batch ingestion delays and elevated 429 responses",
+      "status": "open",
+      "owner": "Platform SRE"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "pods": [
+    {
+      "pod_id": "P-ALPHA",
+      "sod_capital_inr": 20000000,
+      "day_pnl_pct": -0.0041,
+      "overnight_notional_inr": 220000,
+      "status": "live"
+    },
+    {
+      "pod_id": "P-BETA",
+      "sod_capital_inr": 12000000,
+      "day_pnl_pct": -0.002,
+      "overnight_notional_inr": 90000,
+      "status": "live"
+    }
+  ],
+  "positions": [
+    {
+      "position_id": "POS-104",
+      "pod_id": "P-ALPHA",
+      "overnight_notional_inr": 220000,
+      "status": "live"
+    }
+  ]
+}

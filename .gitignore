@@ -1,0 +1,25 @@
+# environment and caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
+.claude/
+
+# model files move by USB, never through git
+models/
+artifacts/
+*.safetensors
+*.bin
+
+# generated locally
+reports/
+
+# assignment material kept out of the repository
+/AI_Engineer_Assignment.docx
+/PinSec_STUDY_GUIDE.html
+
+# working files used to assemble the planning pages
+plan/_*
