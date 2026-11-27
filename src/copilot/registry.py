@@ -15,8 +15,8 @@ LOADERS = ("encoder_classifier", "cross_encoder", "causal_lm_lora", EMBEDDER_LOA
 # The writer has to generate text. Router and judge may use any loader.
 GENERATIVE_LOADERS = ("causal_lm_lora",)
 
-REQUIRED_FIELDS = ("role", "hf_id", "loader", "licence")
-OPTIONAL_FIELDS = ("input_prefix", "passage_prefix", "revision")
+REQUIRED_FIELDS = ("role", "hf_id", "loader", "licence", "revision")
+OPTIONAL_FIELDS = ("input_prefix", "passage_prefix")
 
 
 @dataclass(frozen=True)
@@ -71,9 +71,9 @@ def _parse_model(key: str, raw: object) -> ModelSpec:
         raise ConfigError(f"model {key}: the writer needs a generative loader")
     if (raw["role"] == EMBEDDER_ROLE) != (raw["loader"] == EMBEDDER_LOADER):
         raise ConfigError(f"model {key}: {EMBEDDER_LOADER} is for embedders only, and required for them")
-    revision = raw.get("revision", "")
-    if raw["role"] == EMBEDDER_ROLE and not re.fullmatch(r"[0-9a-f]{40}", revision):
-        raise ConfigError(f"model {key}: an embedder needs a pinned 40-character revision")
+    revision = raw["revision"]
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ConfigError(f"model {key}: needs a pinned 40-character revision")
     return ModelSpec(key=key, **raw)
 
 

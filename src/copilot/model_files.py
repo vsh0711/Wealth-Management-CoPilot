@@ -14,11 +14,12 @@ from pathlib import Path
 
 from copilot import paths
 from copilot.config import ConfigError
-from copilot.registry import EMBEDDER_ROLE, ModelSpec, load_registry
+from copilot.registry import EMBEDDER_ROLE, ROLES, ModelSpec, load_registry
 
 WANTED = (
     "config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json",
-    "special_tokens_map.json", "vocab.txt", "sentencepiece.bpe.model",
+    "special_tokens_map.json", "vocab.txt", "sentencepiece.bpe.model", "vocab.json",
+    "merges.txt", "generation_config.json",
 )
 REQUIRED = ("config.json", "model.safetensors", "tokenizer.json")
 
@@ -32,7 +33,22 @@ def sha256(path: Path) -> str:
 
 
 def folder_for(spec: ModelSpec, root: Path = paths.MODELS_DIR) -> Path:
-    return root / spec.key
+    """The model's own folder, or another entry's folder holding the same files.
+
+    Two registry entries may use one base (a trained router and a frozen embedder), so the
+    files are stored once.
+    """
+    own = root / spec.key
+    if (own / "manifest.json").is_file():
+        return own
+    for manifest_file in sorted(root.glob("*/manifest.json")):
+        try:
+            manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if (manifest.get("hf_id"), manifest.get("revision")) == (spec.hf_id, spec.revision):
+            return manifest_file.parent
+    return own
 
 
 def write_manifest(spec: ModelSpec, folder: Path) -> dict:
@@ -73,6 +89,11 @@ def download(spec: ModelSpec, root: Path = paths.MODELS_DIR) -> Path:
     if not spec.revision:
         raise ConfigError(f"model {spec.key} has no pinned revision")
     folder = folder_for(spec, root)
+    if (folder / "manifest.json").is_file():
+        try:
+            return verify(spec, root)
+        except ConfigError:
+            pass  # damaged or incomplete: fetch again
     snapshot_download(spec.hf_id, revision=spec.revision, local_dir=folder,
                       allow_patterns=list(WANTED))
     write_manifest(spec, folder)
@@ -81,9 +102,16 @@ def download(spec: ModelSpec, root: Path = paths.MODELS_DIR) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--role", required=True, choices=[EMBEDDER_ROLE])
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--role", choices=[*ROLES, EMBEDDER_ROLE],
+                        help="every registered model for this role")
+    choice.add_argument("--model", help="one registry entry")
     args = parser.parse_args(argv)
-    for spec in load_registry().candidates(args.role):
+    registry = load_registry()
+    if args.model and args.model not in registry.models:
+        parser.error(f"unknown model {args.model}")
+    chosen = [registry.models[args.model]] if args.model else registry.candidates(args.role)
+    for spec in chosen:
         folder = download(spec)
         size = sum(f.stat().st_size for f in folder.glob("*") if f.is_file()) / 1e6
         print(f"{spec.key}: {spec.hf_id}@{spec.revision[:10]} -> {folder} ({size:.0f} MB)")

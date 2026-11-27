@@ -1,0 +1,54 @@
+# Training settings per role. Unknown or missing keys are rejected.
+# A checkpoint is saved after each epoch listed in `save_epochs`, and for the epoch with the
+# lowest validation loss. `patience` stops early after that many epochs without improvement
+# (0 never stops early; any early stop is recorded in the run log).
+
+[router]
+epochs = 10
+save_epochs = [3, 5, 10]      # the required 3 / 5 / 10 comparison from one continuous run
+batch_size = 16
+accumulate = 1
+learning_rate = 3e-5
+head_learning_rate = 1e-3     # the new classification heads learn faster than the base
+weight_decay = 0.01
+warmup_share = 0.1
+max_length = 64
+patience = 0
+
+[judge]
+epochs = 4
+save_epochs = [2, 4]
+batch_size = 16
+accumulate = 1
+learning_rate = 2e-5
+head_learning_rate = 1e-3
+weight_decay = 0.01
+warmup_share = 0.1
+max_length = 192
+patience = 0
+
+[writer]
+epochs = 4
+save_epochs = [2, 4]
+batch_size = 1
+accumulate = 8
+learning_rate = 2e-4
+head_learning_rate = 2e-4     # unused: the writer trains adapters only
+weight_decay = 0.0
+warmup_share = 0.1
+max_length = 640              # every training and validation row fits without cutting evidence
+patience = 0
+
+[writer.lora]
+rank = 16
+alpha = 32
+dropout = 0.05
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+# A smoke run proves the pipeline works and measures speed. It is not a real training run.
+[smoke]
+router = 64                   # training rows
+judge = 64
+writer = 16
+validation_rows = 16
+epochs = 1

@@ -2,7 +2,8 @@
 
 Local, CPU-only fintech operations copilot. All data is synthetic.
 
-Status: environment (S0), domain core (S1) and retrieval (S2). Training commands arrive with later slices.
+Status: environment (S0), domain core (S1), retrieval (S2), data (S3, S4) and the training harness
+(S5). No model has had a real training run yet.
 
 ## Retrieval
 
@@ -105,7 +106,48 @@ uv run python -m copilot.datasets.train --model writer
 Removed rows and the reasons are listed in `data/train/<model>_dropped.json`. The data audit is
 `data/train/01_data_audit.csv`. A set is marked approved only when `<model>_review.toml` exists.
 
+## Training
+
+Download the base models once (about 1.9 GB with the embedders; or copy `models/` by USB):
+
+```bash
+uv run python -m copilot.model_files --role router
+```
+
+```bash
+uv run python -m copilot.model_files --role judge
+```
+
+```bash
+uv run python -m copilot.model_files --role writer
+```
+
+A smoke run trains one epoch on a few rows. It proves the pipeline and estimates the full time:
+
+```bash
+uv run python -m copilot.training.run --role router --smoke
+```
+
+A real run, and how to continue one that stopped:
+
+```bash
+uv run python -m copilot.training.run --role router --run-id v1
+```
+
+```bash
+uv run python -m copilot.training.run --role router --run-id v1 --resume
+```
+
+Use `--role judge` or `--role writer` for the others, and `--model <name>` for another registered
+candidate. Output goes to `artifacts/runs/<model>/<run id>/`: `run.json` (data and file hashes,
+settings, seed, time, peak RAM, changed weights), `history.csv`, `loss.png` and the checkpoints.
+Training refuses unapproved or altered data, never reads the test split, and stops above the RAM
+limit. "Changed weights" includes changes made by weight decay. Smoke time estimates are rough:
+they come from a few rows and ignore slowdown from heat. A full router checkpoint is about
+0.5 GB, so watch the 10 GB disk budget.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
 - `config/models.toml`: which model fills each role. Change `[active]` to swap one.
+- `config/training.toml`: epochs, checkpoints, learning rates, length limits and smoke sizes.
