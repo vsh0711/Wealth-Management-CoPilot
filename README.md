@@ -71,6 +71,21 @@ Copy this folder into a short path outside OneDrive on the other machine.
 
 Model files are never committed; copy the `models/` folder separately.
 
+## Validation and test sets
+
+Source rows are in `data/heldout/source/`, labels in `config/labels.toml`, rules in
+`data/LABELING_GUIDE.md`. Build and check them (needs the embedding models):
+
+```bash
+uv run python -m copilot.datasets.build
+```
+
+After a person has approved the rows, add `--freeze`. To confirm nothing changed:
+
+```bash
+uv run python -m copilot.datasets.build --verify
+```
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.

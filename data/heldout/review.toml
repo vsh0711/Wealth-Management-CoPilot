@@ -1,0 +1,5 @@
+# Who reviewed the held-out rows. Copied into the manifest.
+approved_by = "user"
+approved_on = 2026-11-27
+scope = "The user approved freezing and asked for rewording and additional rows to fix listed weaknesses. Rows added or changed after that approval are listed in changes_since_review.md and were not individually reviewed."
+author = "All rows were drafted by the coding assistant; none were written by a person."

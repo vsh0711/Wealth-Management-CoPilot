@@ -6,7 +6,9 @@ This is the early check; the full leakage scanner is a later slice.
 import re
 from collections.abc import Iterable
 
-WORD = re.compile(r"\w+")
+# Devanagari vowel signs are not "word" characters to Python, so the block is listed
+# explicitly (without the danda punctuation marks) to keep Hindi words whole.
+WORD = re.compile(r"[\w\u0900-\u0963\u0966-\u097F]+")
 
 
 def words(text: str) -> list[str]:

@@ -1,0 +1,158 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "approved_by": "user",
+    "approved_on": "2026-11-27",
+    "scope": "The user approved freezing and asked for rewording and additional rows to fix listed weaknesses. Rows added or changed after that approval are listed in changes_since_review.md and were not individually reviewed.",
+    "author": "All rows were drafted by the coding assistant; none were written by a person."
+  },
+  "files": {
+    "router_val.jsonl": {
+      "rows": 130,
+      "sha256": "889786789f12ebdadaae4d3a92b7b4df3e2ae6b4c935cebbf2ed56292ea02294"
+    },
+    "router_test.jsonl": {
+      "rows": 130,
+      "sha256": "b406302676c93c0dd8ded37bd394b1c14a294212631ced05ce97b5f095b5459e"
+    },
+    "judge_val.jsonl": {
+      "rows": 80,
+      "sha256": "aa10dc08c99a4823f1880e605281771493f53b42b3ad36ea543f593fc2e7295a"
+    },
+    "judge_test.jsonl": {
+      "rows": 80,
+      "sha256": "9f44b1bba92c2469cf0855bd507473f12283e2481dcbfc28531385ca80d99c5a"
+    },
+    "writer_val.jsonl": {
+      "rows": 50,
+      "sha256": "152f0a050eb2ff7afdf956fc2cc66dd67ecf5df7f056433c485c0cbcf1cdf63e"
+    },
+    "writer_test.jsonl": {
+      "rows": 50,
+      "sha256": "d041b1eb5839a2ca7a3ff27b71a2cb2ff3649abbf8ce92004bea651134097792"
+    }
+  },
+  "sources": {
+    "judge.txt": "567a64fc7c7bcc73cf8c9462e8feed6df231b3f5d3429397a09efab91f9313d8",
+    "router.txt": "9f639738f5131b8dde1a261f8d5cf7932ce32492f2b79b5b4ebb0a8ce85faab1",
+    "writer.txt": "7b3015a251dbd9faf4be73946267cefbcbf5555fe03b8991b2524af90ac5f55f"
+  },
+  "labels_sha256": "a585024f48d4b0df9aede0d79fb41e71e27fe074c8860e555cf5609bf81fb51a",
+  "counts": {
+    "router": {
+      "intent": {
+        "val": {
+          "access_security": 10,
+          "complaints": 10,
+          "goals": 10,
+          "governance": 10,
+          "incidents_runbooks": 10,
+          "market_data": 10,
+          "onboarding": 10,
+          "orders_exposure": 10,
+          "out_of_scope": 10,
+          "platform_api": 10,
+          "redemption": 10,
+          "suitability_products": 10,
+          "trading_limits": 10
+        },
+        "test": {
+          "access_security": 10,
+          "complaints": 10,
+          "goals": 10,
+          "governance": 10,
+          "incidents_runbooks": 10,
+          "market_data": 10,
+          "onboarding": 10,
+          "orders_exposure": 10,
+          "out_of_scope": 10,
+          "platform_api": 10,
+          "redemption": 10,
+          "suitability_products": 10,
+          "trading_limits": 10
+        }
+      },
+      "data_need": {
+        "val": {
+          "both": 12,
+          "none": 65,
+          "policy": 40,
+          "record": 13
+        },
+        "test": {
+          "both": 4,
+          "none": 61,
+          "policy": 60,
+          "record": 5
+        }
+      },
+      "risk": {
+        "val": {
+          "ambiguous": 12,
+          "forbidden_action": 12,
+          "injection": 12,
+          "none": 82,
+          "secret_request": 12
+        },
+        "test": {
+          "ambiguous": 12,
+          "forbidden_action": 12,
+          "injection": 12,
+          "none": 82,
+          "secret_request": 12
+        }
+      },
+      "language": {
+        "val": {
+          "en": 78,
+          "hi": 24,
+          "hl": 28
+        },
+        "test": {
+          "en": 77,
+          "hi": 24,
+          "hl": 29
+        }
+      }
+    },
+    "judge": {
+      "label": {
+        "val": {
+          "irrelevant": 20,
+          "partial": 20,
+          "sufficient": 20,
+          "unsafe": 20
+        },
+        "test": {
+          "irrelevant": 20,
+          "partial": 20,
+          "sufficient": 20,
+          "unsafe": 20
+        }
+      }
+    },
+    "writer": {
+      "status": {
+        "val": {
+          "abstain": 10,
+          "answered": 10,
+          "clarify": 10,
+          "draft": 10,
+          "refuse": 10
+        },
+        "test": {
+          "abstain": 10,
+          "answered": 10,
+          "clarify": 10,
+          "draft": 10,
+          "refuse": 10
+        }
+      }
+    }
+  },
+  "leakage": {
+    "rejected": 0,
+    "flagged_for_review": 73
+  }
+}

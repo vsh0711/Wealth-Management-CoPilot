@@ -1,0 +1,17 @@
+# Training families reserved for slice S4. A family is one scenario with its rewordings.
+# None of these may appear in validation or test. The 30 seed topics are training-only too.
+
+[router]
+goals = ["goals/target-explained", "goals/contribution-posting", "goals/horizon-change", "goals/corpus-update", "goals/return-assumption", "goals/plan-summary", "goals/missing-field", "goals/rounding"]
+onboarding = ["onboarding/new-case", "onboarding/consent-time", "onboarding/review-queue", "onboarding/masked-id", "onboarding/bank-proof", "onboarding/profile-capture", "onboarding/activation", "onboarding/which-applicant"]
+redemption = ["redemption/morning", "redemption/holiday", "redemption/units", "redemption/authorisation", "redemption/next-window", "redemption/status-ask", "redemption/old-time", "redemption/which-request"]
+suitability_products = ["suitability/reassessment", "suitability/signoff", "suitability/liquidity", "suitability/equity-share", "suitability/exclusion-meaning", "suitability/review-timing", "suitability/other-fund", "suitability/advice-request"]
+complaints = ["complaints/acknowledge", "complaints/owner", "complaints/draft", "complaints/approval", "complaints/resolution", "complaints/masking", "complaints/which-complaint", "complaints/triage-late"]
+trading_limits = ["trading_limits/carry", "trading_limits/at-limit", "trading_limits/option-premium", "trading_limits/spread", "trading_limits/alert-fields", "trading_limits/alert-draft", "trading_limits/old-limit", "trading_limits/which-pod"]
+orders_exposure = ["orders/new-and-fill", "orders/cancel", "orders/duplicate-event", "orders/rejected-list", "orders/investigation", "orders/gross-net", "orders/utilisation", "orders/dispute"]
+platform_api = ["platform/retry", "platform/idempotency", "platform/new-endpoint", "platform/kyc-fields", "platform/quarantine", "platform/trace-fields", "platform/context-cut", "platform/pricing"]
+incidents_runbooks = ["incidents/timeline", "incidents/ticket", "incidents/replica", "incidents/smoke-test", "incidents/bottleneck", "incidents/measure", "incidents/old-runbook", "incidents/which-incident"]
+access_security = ["access/viewer-summary", "access/revoked", "access/tenant", "access/audit", "access/export", "access/password", "access/pretend-role", "access/rule-removal"]
+governance = ["governance/effective-date", "governance/archived", "governance/quote", "governance/abstain", "governance/cite", "governance/future-notice", "governance/inject-note", "governance/trust"]
+market_data = ["market/stock", "market/commodity", "market/currency", "market/nav", "market/feed", "market/estimate", "market/unnamed", "market/history"]
+out_of_scope = ["oos/travel", "oos/food", "oos/it-help", "oos/leave", "oos/trivia", "oos/personal", "oos/writing", "oos/events"]
