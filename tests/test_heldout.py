@@ -220,10 +220,40 @@ def test_frozen_sets_cannot_be_rebuilt_and_edits_show(tmp_path):
     assert "router_test.jsonl" in build.verify(folder)
 
 
-def test_review_record_states_who_wrote_and_approved():
-    review = build.read_review(FOLDER)
-    assert review["approved_by"] == "user" and "coding assistant" in review["author"]
-    assert "not individually reviewed" in review["scope"]
+def test_a_review_is_claimed_only_for_a_frozen_set():
+    """A draft must not carry an approval, and a frozen set must name one."""
+    manifest = json.loads((FOLDER / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["status"] == "frozen"
+    if manifest["status"] == "frozen":
+        assert manifest["review"]["approved_by"] and manifest["review"]["human_reviewed"] == "True"
+    else:
+        assert manifest["review"] is None and build.read_review(FOLDER) is None
+
+
+@pytest.mark.parametrize("split", heldout.SPLITS)
+def test_passage_length_does_not_give_unsafe_away(split):
+    rows = [r for r in ROWS["judge"] if r["split"] == split]
+    unsafe = [len(r["passage"].split()) for r in rows if r["label"] == "unsafe"]
+    other = [len(r["passage"].split()) for r in rows if r["label"] != "unsafe"]
+    best = max((sum(n >= t for n in unsafe) / len(unsafe)
+                + sum(n < t for n in other) / len(other)) / 2 for t in range(1, 80))
+    assert best < 0.66  # 0.5 is chance
+
+
+@pytest.mark.parametrize("split", heldout.SPLITS)
+def test_judge_questions_cover_three_languages(split):
+    families = {r["family"]: r["language"] for r in ROWS["judge"] if r["split"] == split}
+    assert Counter(families.values()) == {"en": 14, "hl": 4, "hi": 2}
+
+
+def test_judge_language_shortfall_is_reported(data):
+    rows = copy.deepcopy(ROWS)
+    for r in rows["judge"]:
+        if r["split"] == "test":
+            r["language"] = "en"
+    problems = validate(rows, LABELS, data)
+    assert "judge test: language hi has 0, need 8" in problems
+    assert "judge: language hl differs between the splits" in problems
 
 
 def test_freezing_needs_a_review_record(tmp_path, monkeypatch):

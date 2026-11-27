@@ -1,0 +1,6 @@
+# Who reviewed the held-out rows. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-27
+scope = "The user confirmed they reviewed the data, including the rows added or reworded to fix the listed weaknesses (listed in changes_since_review.md)."
+author = "All rows were drafted by the coding assistant."

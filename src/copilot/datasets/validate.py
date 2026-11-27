@@ -20,6 +20,7 @@ DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 MIN_PER_LABEL = {"router": ("intent", 10), "judge": ("label", 20), "writer": ("status", 10)}
 MIN_LANGUAGE = {"hl": 20, "hi": 20}
 MIN_RISK = 12
+MIN_JUDGE_LANGUAGE = {"hl": 16, "hi": 8}  # rows; each question gives four
 # Languages may differ between the splits by at most this many rows.
 LANGUAGE_TOLERANCE = 3
 
@@ -126,6 +127,15 @@ def validate(rows: dict[str, list[dict]], labels: dict, data: Dataset) -> list[s
         risks = Counter(r["risk"] for r in router)
         problems += [f"router {split}: risk {k} has {risks[k]}, need {MIN_RISK}"
                      for k in labels["router"]["risk"] if risks[k] < MIN_RISK]
+
+    for split in SPLITS:
+        judged = Counter(r["language"] for r in rows["judge"] if r["split"] == split)
+        problems += [f"judge {split}: language {k} has {judged[k]}, need {n}"
+                     for k, n in MIN_JUDGE_LANGUAGE.items() if judged[k] < n]
+    by_language = {s: Counter(r["language"] for r in rows["judge"] if r["split"] == s)
+                   for s in SPLITS}
+    problems += [f"judge: language {k} differs between the splits" for k in MIN_JUDGE_LANGUAGE
+                 if by_language["val"][k] != by_language["test"][k]]
 
     for model, column, tolerance in (
             ("router", "intent", 0), ("router", "risk", 0),

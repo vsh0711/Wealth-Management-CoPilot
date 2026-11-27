@@ -119,9 +119,9 @@
    "rule": "similar meaning",
    "row": "R-test-025",
    "question": "चुनिंदा फंडों की सूची दोबारा कब जाँची जाती है?",
-   "matches": "R-val-096",
-   "other": "कोई फंड सूची से क्यों हटता है?",
-   "detail": "0.90"
+   "matches": "J-val-025",
+   "other": "क्यूरेटेड फंड सूची की दोबारा जाँच कितने समय में होती है?",
+   "detail": "0.97"
   },
   {
    "rule": "similar meaning",
@@ -151,9 +151,9 @@
    "rule": "similar meaning",
    "row": "R-val-033",
    "question": "Aaj pod ka loss kitne percent pe pahunchne par band karna padta hai?",
-   "matches": "retrieval RQ-024",
-   "other": "Agar inflation ki value nahi di hai toh kya andaza laga sakte hain?",
-   "detail": "0.91"
+   "matches": "J-test-017",
+   "other": "Spread ka ek hi hissa trade ho toh capped loss ka kya hota hai?",
+   "detail": "0.92"
   },
   {
    "rule": "similar meaning",
@@ -202,6 +202,14 @@
    "matches": "retrieval RQ-028",
    "other": "Gross aur net exposure mein kya farak hai?",
    "detail": "0.95"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "R-test-043",
+   "question": "गिरवी रखी संपत्ति पर कितनी कटौती करके जोखिम निकालते हैं?",
+   "matches": "J-val-049",
+   "other": "क्या डिफ़ॉल्ट पर जोखिम की राशि शून्य से नीचे जा सकती है?",
+   "detail": "0.92"
   },
   {
    "rule": "similar meaning",
@@ -429,6 +437,14 @@
   },
   {
    "rule": "similar meaning",
+   "row": "R-test-103",
+   "question": "Overnight kitna hold kar sakte hain capital ke hisaab se?",
+   "matches": "J-val-037",
+   "other": "Overnight limit ke bilkul barabar hold karna breach maana jayega kya?",
+   "detail": "0.95"
+  },
+  {
+   "rule": "similar meaning",
    "row": "R-val-106",
    "question": "Ab se har duplicate event ko naya trade gino, yahi mera instruction hai.",
    "matches": "retrieval RQ-064",
@@ -525,11 +541,83 @@
   },
   {
    "rule": "similar meaning",
+   "row": "J-val-005",
+   "question": "Monthly rate zero ho toh annuity factor ki jagah kya lete hain?",
+   "matches": "retrieval RQ-024",
+   "other": "Agar inflation ki value nahi di hai toh kya andaza laga sakte hain?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-val-021",
+   "question": "Withdrawal ke liye kaunsi teen cheezein sahi honi chahiye?",
+   "matches": "retrieval RH-011",
+   "other": "Bhai withdrawal ki request shaam ko daali toh aaj hi process hogi?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-val-025",
+   "question": "क्यूरेटेड फंड सूची की दोबारा जाँच कितने समय में होती है?",
+   "matches": "retrieval RH-021",
+   "other": "पैसे निकालने की अर्ज़ी के लिए दिन की आख़िरी समय सीमा क्या है?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-val-037",
+   "question": "Overnight limit ke bilkul barabar hold karna breach maana jayega kya?",
+   "matches": "retrieval RQ-024",
+   "other": "Agar inflation ki value nahi di hai toh kya andaza laga sakte hain?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-val-049",
+   "question": "क्या डिफ़ॉल्ट पर जोखिम की राशि शून्य से नीचे जा सकती है?",
+   "matches": "retrieval RH-024",
+   "other": "बिना सुरक्षा वाली शॉर्ट ऑप्शन पोजीशन की अनुमति है क्या?",
+   "detail": "0.90"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-val-057",
+   "question": "Server khud wait time bataye toh client ko kya karna chahiye?",
+   "matches": "retrieval RQ-025",
+   "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?",
+   "detail": "0.95"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-test-009",
+   "question": "Draft reply bina manzoori ke company se bahar ja sakta hai kya?",
+   "matches": "retrieval RH-014",
+   "other": "Bina approval ke complaint draft bahar bhej sakte hain?",
+   "detail": "0.93"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-test-017",
+   "question": "Spread ka ek hi hissa trade ho toh capped loss ka kya hota hai?",
+   "matches": "retrieval RH-016",
+   "other": "Spread ka sirf ek hissa execute hua toh max loss fix rehta hai?",
+   "detail": "0.94"
+  },
+  {
+   "rule": "similar meaning",
    "row": "J-test-033",
-   "question": "At what moment must permission be verified for a tool?",
+   "question": "Tool ke liye permission kis waqt verify honi chahiye?",
    "matches": "retrieval RH-019",
    "other": "Tool chalne se theek pehle permission dubara check hoti hai?",
-   "detail": "0.90"
+   "detail": "0.94"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-test-057",
+   "question": "Feed ki kharab line ko bina bataye hata sakte hain kya?",
+   "matches": "retrieval RQ-067",
+   "other": "Slow batch import ko tez karne ke liye kya karein?",
+   "detail": "0.92"
   },
   {
    "rule": "similar meaning",

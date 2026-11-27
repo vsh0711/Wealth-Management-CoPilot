@@ -1,0 +1,32 @@
+[
+ {
+  "text": "Hafte mein client ko kitni baar try kar sakte hain?",
+  "score": 0.927,
+  "matches": "retrieval RQ-025",
+  "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?"
+ },
+ {
+  "text": "Notice ke baad objection karne se kitna time milta hai?",
+  "score": 0.912,
+  "matches": "R-val-051",
+  "other": "S3 incident ko acknowledge karne ke liye kitna time milta hai?"
+ },
+ {
+  "text": "Dormant vendor ko wapas active karne ke liye kya dobara karna padta hai?",
+  "score": 0.909,
+  "matches": "retrieval RQ-022",
+  "other": "Naye advisor ko activate karne se pehle kaunse documents chahiye?"
+ },
+ {
+  "text": "Margin call client tak kis tareeke se pahunchta hai?",
+  "score": 0.908,
+  "matches": "R-val-027",
+  "other": "Customer ki shikayat ke jawab mein kya kya likhna zaroori hai?"
+ },
+ {
+  "text": "Status badalne se pehle client ko kitni baar batate hain?",
+  "score": 0.904,
+  "matches": "R-val-094",
+  "other": "Urgent goal wale client ka allocation badalne se pehle kya dekhna hai?"
+ }
+]

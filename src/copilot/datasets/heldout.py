@@ -9,6 +9,7 @@ from copilot.config import read_toml
 from copilot.domain.dataset import Dataset, load_dataset
 from copilot.domain.errors import DataError
 from copilot.retrieval.documents import Document, load_corpus, split_sentences
+from copilot.retrieval.language import detect, load_words
 
 HELDOUT_DIR = paths.ROOT / "data" / "heldout"
 SOURCE_DIR = HELDOUT_DIR / "source"
@@ -92,6 +93,13 @@ def parse_router(path: Path) -> list[dict]:
     return rows
 
 
+def language_of(text: str) -> str:
+    """"hi" for Devanagari, "hl" for Hindi words in Latin letters, otherwise "en"."""
+    if re.search(r"[\u0900-\u097F]", text):
+        return "hi"
+    return "hl" if detect(text, load_words(), 2).hinglish else "en"
+
+
 def parse_judge(path: Path, corpus, data) -> list[dict]:
     rows = []
     for header, body in _blocks(path):
@@ -118,7 +126,8 @@ def parse_judge(path: Path, corpus, data) -> list[dict]:
                 passage, source = value, INVENTED
             rows.append({"model": "judge", "split": split, "family": family, "label": label,
                          "question": questions[0], "passage": passage,
-                         "passage_source": source})
+                         "passage_source": source,
+                         "language": language_of(questions[0])})
     return rows
 
 

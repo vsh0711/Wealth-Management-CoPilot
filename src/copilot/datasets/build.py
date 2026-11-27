@@ -176,7 +176,8 @@ def build(folder: Path = heldout.HELDOUT_DIR, source: Path | None = None, embedd
         [f"# Validation sample: {len(sample)} rows", "",
          *review_tables(rows, lambda r: r["id"] in sample)]) + "\n")
 
-    columns = {"router": ("intent", "data_need", "risk", "language"), "judge": ("label",),
+    columns = {"router": ("intent", "data_need", "risk", "language"),
+               "judge": ("label", "language"),
                "writer": ("status",)}
     manifest = {
         "status": "frozen" if freeze else "draft",

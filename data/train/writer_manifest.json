@@ -1,0 +1,63 @@
+{
+  "model": "writer",
+  "dataset_version": "v1",
+  "status": "approved",
+  "author": "examples and generator written by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-27",
+    "scope": "The user confirmed they reviewed and approved this set.",
+    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set.",
+    "author": "Written examples, invented documents and the generator were drafted by the coding assistant."
+  },
+  "rows": 372,
+  "candidates": 374,
+  "unique_rows": 372,
+  "generated_share": 0.226,
+  "dropped": {
+    "exact": 1,
+    "word run": 1
+  },
+  "hindi_pairs_for_review": 5,
+  "meaning_checked": true,
+  "multilingual_level": 0.9025,
+  "field_guide_checked": true,
+  "questions_shared_with_other_sets": 1,
+  "words_per_row": {
+    "median": 33,
+    "p90": 62,
+    "max": 118
+  },
+  "counts": {
+    "status": {
+      "abstain": 76,
+      "answered": 84,
+      "clarify": 70,
+      "draft": 74,
+      "refuse": 68
+    },
+    "language": {
+      "en": 320,
+      "hi": 5,
+      "hl": 47
+    },
+    "provenance": {
+      "generated": 84,
+      "written": 288
+    }
+  },
+  "heldout_manifest_sha256": "7ae93e180f80dd52e0c6826c02d3f3ee612569d97956d0de65ff794014299746",
+  "files": {
+    "writer_train.jsonl": "6771df962035fbb73ea3d2034e6fdb19e339c78faee1d0f06f50d07463baa68a"
+  },
+  "sources": {
+    "judge_a.txt": "439784d4a89d077f1d81bf30d3ab10c2535dad8cb6cfcb11545085213b68a8b7",
+    "judge_b.txt": "c5dab807e609be4d236d43aaf132645f4951dbaf45745969d1703cd2922119e4",
+    "judge_c.txt": "adfeedebb5ded8dc546bf3d334e500acc31da1baaa593100ebfb151028406540",
+    "judge_d.txt": "017effc0849e0eafded5427cde43925211d0f14561f8a92c796929a73f89e16d",
+    "writer_policies.txt": "f09170cfcd86ce9c8ba56a5b3604c57e95d24cd8455670a5c8df4f9be215dd2f",
+    "writer_written.txt": "5cdaa9bf4ee95e03f16a3b8f8fdb9397a9d01e1743142acc3fe8e97b17468791"
+  },
+  "dataset_hash": "6771df962035fbb73ea3d2034e6fdb19e339c78faee1d0f06f50d07463baa68a"
+}

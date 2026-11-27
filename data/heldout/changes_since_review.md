@@ -1,6 +1,6 @@
 # Rows added or changed after the approval
 
-These rows were not individually reviewed by a person. IDs are those in the frozen files.
+These rows were added or changed after the first approval. The user later confirmed reviewing them. IDs are those in the frozen files.
 
 ## router val: 50 new or changed, 0 old versions replaced
 

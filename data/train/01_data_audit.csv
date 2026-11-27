@@ -1,0 +1,10 @@
+dataset_version,source_id,sample_count,unique_count,duplicate_pct,label_count,split_strategy,leakage_tests,notes
+heldout-frozen,judge_test,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+v1,judge_train,904,904,0.0,4,invented documents,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",1 questions removed; 42 invented documents; 0 questions shared with the router set
+heldout-frozen,judge_val,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-frozen,router_test,130,130,0.0,13,scenario families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+v1,router_train,960,960,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity","51 candidates removed; intent counts 66-82; gap from test: intent 0.037, language 0.027, risk 0.036; 848 written, 83 seeds rewritten, 29 seeds unchanged or with replaced IDs"
+heldout-frozen,router_val,130,130,0.0,13,scenario families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-frozen,writer_test,50,50,0.0,5,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+v1,writer_train,372,372,0.0,5,invented documents and records,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",2 rows removed; 23% generated from calculators; 1 questions shared with other sets
+heldout-frozen,writer_val,50,50,0.0,5,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant

@@ -1,0 +1,26 @@
+# Invented policies used by the generated calculation examples. Limits differ from the real ones.
+
+@ TR-051 | Savings projection method
+s: To size a savings target, today's cost is grown yearly by the recorded price rise across the full term.
+s: Money already saved is grown monthly, taking one twelfth of the yearly return for each month.
+s: The deposit needed each month equals the uncovered amount divided by the future value of one rupee paid monthly.
+s: When the price rise figure is blank, request it before projecting.
+
+@ TR-052 | Desk loss and holding limits
+s: A desk stops for the day once its result reaches minus 0.55 percent of opening capital or worse.
+s: Holdings carried past close breach the rule only when they exceed 1.40 percent of opening capital.
+s: A strategy is paused for review if its three month result is minus 3.00 percent or lower.
+s: Halting a desk produces a proposal that a risk officer must approve.
+
+@ TR-053 | Counterparty cover estimate
+s: The estimate adds stressed loss over seven business days to unpaid margin and subtracts pledged assets after a 15 percent cut.
+s: A negative estimate is reported as nil.
+
+@ TR-054 | Fill matching method
+s: Count each fill number once, even if the venue repeats the message.
+s: Open quantity is the ordered amount less fills and cancellations.
+s: Venue codes without a written meaning stay unexplained.
+
+@ TR-055 | Load timing review
+s: Add the recorded durations of each step and compare the total with the clock time from first to last entry.
+s: Time not covered by any entry is reported as unexplained.

@@ -86,6 +86,25 @@ After a person has approved the rows, add `--freeze`. To confirm nothing changed
 uv run python -m copilot.datasets.build --verify
 ```
 
+## Training sets
+
+Source rows are in `data/train/source/`. Build and check the router or judge set:
+
+```bash
+uv run python -m copilot.datasets.train --model router
+```
+
+```bash
+uv run python -m copilot.datasets.train --model judge
+```
+
+```bash
+uv run python -m copilot.datasets.train --model writer
+```
+
+Removed rows and the reasons are listed in `data/train/<model>_dropped.json`. The data audit is
+`data/train/01_data_audit.csv`. A set is marked approved only when `<model>_review.toml` exists.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.

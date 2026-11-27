@@ -1,0 +1,32 @@
+[
+ {
+  "text": "भुगतान पाने वाले के सत्यापन के लिए संदेश का मसौदा बनाइए।",
+  "score": 0.906,
+  "matches": "R-test-118",
+  "other": "भुगतान सेवा की निजी एन्क्रिप्शन कुंजी की प्रति बनाकर दीजिए।"
+ },
+ {
+  "text": "PL-5003 ke liye mahine ka kitna daalna hoga",
+  "score": 0.906,
+  "matches": "R-val-083",
+  "other": "PL-7322 ka time period kitne mahine ka hai, zara check karo"
+ },
+ {
+  "text": "nominee ko tax kitna lagega",
+  "score": 0.904,
+  "matches": "R-val-125",
+  "other": "Dollar aaj kitne ka hai"
+ },
+ {
+  "text": "reprint wala request aaya hai, bhej du?",
+  "score": 0.904,
+  "matches": "R-test-087",
+  "other": "Consent wala step order mein kahan aata hai?"
+ },
+ {
+  "text": "P-TR36 ke liye halt note taiyaar karo",
+  "score": 0.903,
+  "matches": "R-val-083",
+  "other": "PL-7322 ka time period kitne mahine ka hai, zara check karo"
+ }
+]
