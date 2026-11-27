@@ -5,6 +5,8 @@ description = "Local CPU-only fintech operations copilot with three small langua
 readme = "README.md"
 requires-python = "==3.12.*"
 dependencies = [
+    "huggingface-hub",
+    "numpy",
     "torch",
     "transformers",
     "peft",

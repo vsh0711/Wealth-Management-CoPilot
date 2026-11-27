@@ -1,0 +1,13 @@
+# Retrieval settings. Unknown or missing keys are rejected.
+# sentences_per_chunk and rrf_k were chosen on the dev questions by
+# `python -m copilot.retrieval.tune`, with the word threshold held at its design value.
+# hinglish_min_words is a design choice that overrides the tuned value; see
+# eval/retrieval_decision.json.
+sentences_per_chunk = 2
+top_k = 5
+rrf_k = 0             # reciprocal rank fusion constant
+max_tokens = 256      # per text given to an embedder
+batch_size = 16
+# A query goes to the Hinglish embedder when it contains Devanagari script, or at
+# least this many different words from config/hinglish_words.txt.
+hinglish_min_words = 2

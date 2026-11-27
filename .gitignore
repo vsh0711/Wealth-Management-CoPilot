@@ -9,8 +9,8 @@ __pycache__/
 .claude/
 
 # model files move by USB, never through git
-models/
-artifacts/
+/models/
+/artifacts/
 *.safetensors
 *.bin
 
@@ -23,3 +23,6 @@ reports/
 
 # working files used to assemble the planning pages
 plan/_*
+
+# USB transfer files
+*.zip

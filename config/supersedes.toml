@@ -1,0 +1,8 @@
+# Replacement links that no document states in a "replaces" or "supersedes" sentence.
+# `evidence` must appear word for word in `evidence_doc`, or ingestion stops.
+
+[[link]]
+new = "KN-009"
+old = "KN-010"
+evidence_doc = "KN-010"
+evidence = "Do not apply after the v2 effective date of 2026-11-01."

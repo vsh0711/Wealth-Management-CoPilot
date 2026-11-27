@@ -125,7 +125,7 @@ svg text{font-family:"IBM Plex Sans",sans-serif;font-size:12px;fill:currentColor
 <tr><td>Baseline</td><td>Plain BM25 with no version or date filter (ACL kept on). Evaluation only</td><td>Shows what version filtering buys</td><td>Returns archived limits</td></tr>
 </tbody></table></div>
 <p class="sub" style="margin-top:10px">Version rule (KN-025): filter by ACL, then status active with effective date on or before the reference date, then follow the supersedes chain. One SQLite file and one numpy or FAISS index serve all configs, so there are no extra servers. FAISS is optional; at 30 documents and the 1,000-document test, plain numpy search is simpler on Windows, and I would mention the trade-off in the complexity analysis.</p>
-<p class="small"><b>Embedding model:</b> recommended <code>all-MiniLM-L6-v2</code> or bge-small, frozen, shared with nothing else. Open question for you only if you want multilingual.</p>
+<p class="small"><b>Embedding models (decided):</b> <code>all-MiniLM-L6-v2</code> by default and <code>multilingual-e5-small</code> for detected Hinglish and Hindi, both frozen and separate from the three trained models. Search uses numpy.</p>
 
 <h2 id="d4">Decision 4 · Routing</h2>
 <div class="tablewrap"><table><thead><tr><th>Option</th><th>Verdict</th></tr></thead><tbody>

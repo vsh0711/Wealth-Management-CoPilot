@@ -7,6 +7,12 @@ router = "e5-small"
 judge = "msmarco-minilm"
 writer = "smollm2-360m"
 
+# Frozen retrieval embedders (not among the three trained models).
+# Both slots may name the same entry to use one model for every language.
+[embedders]
+default = "minilm-embed"
+hinglish = "e5-embed"
+
 # --- router: compared in slice S6 ---
 [models.e5-small]
 role = "router"
@@ -46,3 +52,20 @@ role = "writer"
 hf_id = "HuggingFaceTB/SmolLM2-360M-Instruct"
 loader = "causal_lm_lora"
 licence = "apache-2.0"
+
+# --- embedders ---
+[models.minilm-embed]
+role = "embedder"
+hf_id = "sentence-transformers/all-MiniLM-L6-v2"
+revision = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+loader = "mean_pool_embedder"
+licence = "apache-2.0"
+
+[models.e5-embed]
+role = "embedder"
+hf_id = "intfloat/multilingual-e5-small"
+revision = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+loader = "mean_pool_embedder"
+licence = "mit"
+input_prefix = "query: "
+passage_prefix = "passage: "

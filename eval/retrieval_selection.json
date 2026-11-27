@@ -1,0 +1,50 @@
+{
+ "superseded_by": "eval/results/tuning.json",
+ "note": "First tuning round, kept as history. Labels and ranking changed afterwards.",
+ "decided_before_test_was_scored": true,
+ "question_set_sha256": "18511937d11aee715f630578a73da68ab83b1564f3231c32e53146e90f9f56c4",
+ "tuned_on": "dev",
+ "searched": {
+  "rrf_k": [
+   1,
+   10,
+   30,
+   60,
+   100
+  ],
+  "hinglish_min_words": [
+   1,
+   2,
+   3,
+   99
+  ]
+ },
+ "rule": "no forbidden or stale results; highest Recall@5; then highest MRR@10; then lower cost",
+ "chosen": {
+  "setup": "R2-routed",
+  "rrf_k": 1,
+  "hinglish_min_words": 99
+ },
+ "dev": {
+  "recall_at_5": 0.8966,
+  "mrr_at_10": 0.8118
+ },
+ "configured_before_tuning": {
+  "setup": "R2-routed",
+  "rrf_k": 60,
+  "hinglish_min_words": 2,
+  "dev": {
+   "recall_at_5": 0.8276,
+   "mrr_at_10": 0.7537
+  }
+ },
+ "scored_on_test": [
+  "configured settings (all configurations)",
+  "the three R2 setups at rrf_k=1, routed with hinglish_min_words=99"
+ ],
+ "caveats": [
+  "rrf_k=1 is at the edge of the searched range",
+  "hinglish_min_words=99 routes only Devanagari script, and dev holds one such question",
+  "29 answerable dev questions"
+ ]
+}

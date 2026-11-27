@@ -2,7 +2,41 @@
 
 Local, CPU-only fintech operations copilot. All data is synthetic.
 
-Status: environment (S0) and domain core (S1). Training and evaluation commands arrive with later slices.
+Status: environment (S0), domain core (S1) and retrieval (S2). Training commands arrive with later slices.
+
+## Retrieval
+
+Download the two frozen embedding models once (about 585 MB, from Hugging Face), then build the index:
+
+```bash
+uv run python -m copilot.model_files --role embedder
+```
+
+```bash
+uv run python -m copilot.retrieval.index
+```
+
+Measure speed and memory:
+
+```bash
+uv run python -m copilot.retrieval.benchmark
+```
+
+Choose settings on the dev half. The selection rule is written in `tune.py`; the command reports its choice and you put it in `config/retrieval.toml`:
+
+```bash
+uv run python -m copilot.retrieval.tune
+```
+
+Score a question set (`dev`, `test` or `holdout`). A set runs only when its file is marked approved:
+
+```bash
+uv run python -m copilot.retrieval.evaluate --split test
+```
+
+Results and lists of failed retrievals are written to `eval/results/`.
+
+To move the models to another machine, copy the `models/` folder; their hashes are checked on load.
 
 ## Set up (macOS and Windows)
 
@@ -29,13 +63,13 @@ Step 2 needs internet the first time. It downloads Python 3.12 (if absent) and t
 
 ## Copying to another machine by USB
 
-Copy this folder to the other machine, into a short path outside OneDrive.
+Copy this folder into a short path outside OneDrive on the other machine.
 
 - Leave out `.venv`, which only works on the machine that made it.
 - Also leave out `.pytest_cache`, `__pycache__` and `reports`.
 - Then follow the setup steps above on that machine.
 
-Model files are never committed; copy them separately.
+Model files are never committed; copy the `models/` folder separately.
 
 ## Configuration
 

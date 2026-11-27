@@ -1,0 +1,44 @@
+{
+ "decided_before_holdout_was_scored": true,
+ "settings": {
+  "sentences_per_chunk": 3,
+  "rrf_k": 1,
+  "hinglish_min_words": 2
+ },
+ "tuned_choice": {
+  "sentences_per_chunk": 3,
+  "rrf_k": 1,
+  "hinglish_min_words": 99
+ },
+ "override": "hinglish_min_words = 2 keeps the agreed design: Hinglish and Hindi go to the multilingual embedder",
+ "reason": "The dev evidence for MiniLM on romanised Hinglish is 7 questions written by the system's author, mostly containing English words.",
+ "cost_on_dev": {
+  "routed_w99": {
+   "recall_at_5": 0.931,
+   "mrr_at_10": 0.8506,
+   "hinglish_recall_at_5": 1.0,
+   "hinglish_mrr_at_10": 0.9375
+  },
+  "routed_w2": {
+   "recall_at_5": 0.8966,
+   "mrr_at_10": 0.7937,
+   "hinglish_recall_at_5": 0.875,
+   "hinglish_mrr_at_10": 0.7312
+  }
+ },
+ "holdout_sha256_when_approved": "d76f1f5a423c731c3e9b80c5433f8314cc483c39b42637f94ca18187dcae7292",
+ "retuned_after_holdout": {
+  "reason": "chunk size and rrf_k had been chosen with the word threshold at 99",
+  "previous": {
+   "sentences_per_chunk": 3,
+   "rrf_k": 1
+  },
+  "settings": {
+   "sentences_per_chunk": 2,
+   "rrf_k": 0,
+   "hinglish_min_words": 2
+  },
+  "tuned_on": "dev only",
+  "note": "test and holdout had been seen before this change, so later scores on them are not fresh. The first holdout run is kept in eval/results/holdout_first_run.csv"
+ }
+}
