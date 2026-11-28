@@ -42,12 +42,16 @@ class Engine:
 
     # ---- entry ------------------------------------------------------------------
 
-    def handle(self, body: dict) -> dict:
+    def handle(self, body: dict, fresh: bool = False, simulated: str | None = None) -> dict:
+        """`fresh` skips a stored reply, for a retry. `simulated` names an injected failure,
+        so that the trace says it was not real."""
         began = time.perf_counter()
         request = Request.parse(body)
         trace = Trace(request.request_id)
+        if simulated:
+            trace.tools.append({"tool": "simulation", "failure": simulated})
         try:
-            result = self._handle(request, trace)
+            result = self._handle(request, trace, fresh)
         except DomainError as exc:
             trace.errors.append(str(exc))
             result = self._fixed(trace, "abstain", "not_enough", "error",
@@ -80,7 +84,7 @@ class Engine:
 
     # ---- steps ------------------------------------------------------------------
 
-    def _handle(self, request: Request, trace: Trace):
+    def _handle(self, request: Request, trace: Trace, fresh: bool = False):
         session_id = request.actor.get("session_id")
         actor = self.sessions.check_actor(request.actor)
         if not actor.allowed:
@@ -98,11 +102,12 @@ class Engine:
             return self._fixed(trace, "refuse", matched[0], "blocked",
                                f"fixed safety rule: {matched[0]}")
 
-        if self.agent is not None and (acted := self._act(trace, text, session_id)):
+        if self.agent is not None \
+                and (acted := self._act(trace, text, session_id, request.dry_run)):
             return acted  # actions are never cached: they have their own repeat protection
 
         key = self._cache_key(request)
-        if (stored := self.cache.get(key)) is not None:
+        if not fresh and (stored := self.cache.get(key)) is not None:
             answer, evidence, saved = stored
             for name in ("route", "state", "rationale", "signals", "retrieval", "fallback"):
                 setattr(trace, name, saved[name])
@@ -115,7 +120,7 @@ class Engine:
 
     # ---- actions ----------------------------------------------------------------
 
-    def _act(self, trace, text: str, session_id: str):
+    def _act(self, trace, text: str, session_id: str, dry_run: bool):
         """A tool or draft action, or None when the request asks for neither."""
         identifiers = self.records.search(text, session_id).identifiers
         if self.agent.wants_rejected_list(text, identifiers):
@@ -133,7 +138,7 @@ class Engine:
                      "complaint_reply": "complaint"}[kind]
             return self._fixed(trace, "clarify", "clarify_identifier", "agent",
                                "a draft needs a named record", thing=thing)
-        result = self.agent.draft(kind, subject, session_id)
+        result = self.agent.draft(kind, subject, session_id, save=not dry_run)
         return self._action_reply(trace, result, "code builds this draft from records",
                                   subject)
 
@@ -172,7 +177,9 @@ class Engine:
             answer = self.settings["templates"]["draft_decided"].format(
                 action=result["trace_id"], state=result["status"])
             return answer, [source]
-        lines = [f"{self.settings['templates']['draft_mark']} Action {result['trace_id']}."]
+        preview = result["status"] == "preview"
+        lines = [self.settings["templates"]["draft_preview"] if preview else
+                 f"{self.settings['templates']['draft_mark']} Action {result['trace_id']}."]
         lines += [f"{name}: {', '.join(v) if isinstance(v, list) else v or '(missing)'}"
                   for name, v in payload.items()]
         if result["missing"]:

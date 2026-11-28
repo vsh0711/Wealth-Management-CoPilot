@@ -76,8 +76,11 @@ class Agent:
 
     # ---- drafting ---------------------------------------------------------------
 
-    def draft(self, kind: str, subject: str, session_id: str) -> dict:
-        """Run the tools and store a draft that waits for approval. Safe to repeat."""
+    def draft(self, kind: str, subject: str, session_id: str, save: bool = True) -> dict:
+        """Run the tools and store a draft that waits for approval. Safe to repeat.
+
+        With `save` off (a dry run) the draft is built and checked but nothing is stored.
+        """
         trace_id, steps = self.new_id(), Steps(self.settings["limits"]["steps"])
         try:
             read = steps.take("read", action=kind, subject=subject)
@@ -87,6 +90,10 @@ class Agent:
             if found := schema.problems(payload, schema.PAYLOADS[kind]):
                 raise ToolFailure("invalid_draft", "; ".join(found))
             check["status"] = "ok"
+            if not save:
+                self._still_allowed(session_id, tenant)
+                return self._result(kind, "preview", "not_required", trace_id, payload, steps,
+                                    missing=self._missing(kind, payload))
             write = steps.take("store_draft")
             # Permission again at the moment of writing: it may have been revoked.
             self._still_allowed(session_id, tenant)
@@ -262,8 +269,10 @@ class Agent:
                               f"the time is before {policy} took effect")
 
     def deny(self, trace_id: str, session_id: str) -> dict:
-        self._approver(trace_id, session_id)
-        return self._move(trace_id, DENIED, session_id)
+        payload = dict(self._approver(trace_id, session_id)["payload"])
+        if "approval_state" in payload:
+            payload["approval_state"] = DENIED
+        return self._move(trace_id, DENIED, session_id, payload)
 
     def commit(self, trace_id: str, session_id: str) -> dict:
         """Record an approved draft as committed. Repeating it changes nothing."""

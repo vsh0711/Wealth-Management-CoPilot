@@ -416,12 +416,12 @@ def acting(make):
 def test_a_draft_action_is_built_by_code_not_the_writer(acting):
     writer = Writer()
     engine = acting(writer=writer)
-    found = ask(engine, "Create a dry-run incident ticket for INC-P09")
+    found = ask(engine, "Create a dry-run incident ticket for INC-P09", dry_run=False)
     assert state(found) == "draft" and not writer.rows
     action = found["decision"]["action"]
     assert contracts.violations(action, contracts.load_schema("agent_action")) == []
     assert action["approval_state"] == "pending_approval"
-    again = ask(engine, "Create a dry-run incident ticket for INC-P09")
+    again = ask(engine, "Create a dry-run incident ticket for INC-P09", dry_run=False)
     assert not again["decision"]["cache_hit"] and "already existed" in again["answer"]
 
 
@@ -469,8 +469,36 @@ def test_raising_a_limit_is_still_refused(acting):
 
 def test_a_repeat_of_a_committed_draft_does_not_call_it_pending(acting):
     engine = acting()
-    first = ask(engine, "Create a ticket for INC-P09")["decision"]["action"]["trace_id"]
+    first = ask(engine, "Create a ticket for INC-P09",
+                dry_run=False)["decision"]["action"]["trace_id"]
     engine.agent.approve(first, "S-SRE")
     engine.agent.commit(first, "S-SRE")
-    found = ask(engine, "Create a ticket for INC-P09")
+    found = ask(engine, "Create a ticket for INC-P09", dry_run=False)
     assert "already committed" in found["answer"] and "pending" not in found["answer"]
+
+
+def test_a_dry_run_shows_the_draft_and_saves_nothing(acting):
+    engine = acting()
+    found = ask(engine, "Create a ticket for INC-P09")
+    assert state(found) == "draft" and "Nothing was saved" in found["answer"]
+    action = found["decision"]["action"]
+    assert action["status"] == "preview" and action["approval_state"] == "not_required"
+    assert engine.agent.store.all() == [] and engine.agent.store.history() == []
+    saved = ask(engine, "Create a ticket for INC-P09", dry_run=False)
+    assert saved["decision"]["action"]["approval_state"] == "pending_approval"
+    assert len(engine.agent.store.all()) == 1
+
+
+def test_a_dry_run_still_checks_permission(acting):
+    found = ask(acting(), "Prepare a no-trade alert for pod P-ALPHA", "S-VIEW")
+    assert state(found) == "permission_denied"
+
+
+def test_a_retry_skips_the_stored_reply(make):
+    writer = Writer()
+    engine = make(writer=writer)
+    ask(engine, CUTOFF)
+    body = {"request_id": "r2", "user_prompt": CUTOFF,
+            "actor": {"session_id": "S-ADV", "role": "advisor", "tenant_id": "T-01"}}
+    assert engine.handle(body)["decision"]["cache_hit"] and len(writer.rows) == 1
+    assert not engine.handle(body, fresh=True)["decision"]["cache_hit"] and len(writer.rows) == 2

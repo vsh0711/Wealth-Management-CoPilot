@@ -26,3 +26,6 @@ plan/_*
 
 # USB transfer files
 *.zip
+
+# console page tools (the built page in src/copilot/console/static is committed)
+node_modules/

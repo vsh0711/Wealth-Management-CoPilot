@@ -15,7 +15,7 @@ def attributes(path):
     out = subprocess.run(
         ["git", "check-attr", "text", "eol", "--", path],
         cwd=paths.ROOT, capture_output=True, text=True, check=True,
-     encoding="utf-8").stdout
+        encoding="utf-8").stdout
     return {line.split(": ")[1]: line.split(": ")[2] for line in out.splitlines()}
 
 

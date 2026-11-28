@@ -62,6 +62,7 @@ writer_failed = "I could not write an answer that passes the checks, so I am not
 provider_failed = "The model provider did not respond. Nothing was changed."
 draft_mark = "DRAFT, pending approval, not sent."
 draft_decided = "Action {action} is already {state}, so no new draft was made. Nothing was sent."
+draft_preview = "DRAFT preview (dry run). Nothing was saved or sent."
 clarify_one_draft = "I make one draft at a time. Which one do you want first, and for which ID?"
 over_budget = "This request does not fit the token budget."
 no_trigger = "No limit is breached for {subject}, so there is nothing to draft an alert about."

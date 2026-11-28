@@ -3,6 +3,7 @@
 
 *.docx binary
 *.png binary
+*.jpg binary
 *.safetensors binary
 *.bin binary
 *.sqlite binary

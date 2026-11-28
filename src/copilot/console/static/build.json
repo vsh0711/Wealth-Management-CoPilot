@@ -1,0 +1,20 @@
+{
+  "sources": [
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public/favicon.svg",
+    "src/App.jsx",
+    "src/Approvals.jsx",
+    "src/Ask.jsx",
+    "src/Details.jsx",
+    "src/Result.jsx",
+    "src/api.js",
+    "src/main.jsx",
+    "src/states.js",
+    "src/steps.js",
+    "src/styles.css",
+    "vite.config.js"
+  ],
+  "sha256": "2000aae28284ca3ee24c180633097288a9e647f874a85029bc3b13f01cae079c"
+}

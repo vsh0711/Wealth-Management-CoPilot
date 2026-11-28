@@ -112,6 +112,9 @@ class SessionStore:
             return None, _deny("session_revoked")
         return session, ALLOWED
 
+    def all(self) -> list[Session]:
+        return list(self._sessions.values())
+
     def record(self, session_id: str) -> Session:
         if session_id not in self._sessions:
             raise NotFoundError(f"unknown session {session_id!r}")

@@ -1,0 +1,7 @@
+# The local web console. It always listens on this computer only.
+port = 8765
+max_body_bytes = 20000
+max_note_characters = 500
+
+[notice]
+text = "Local demo. Sign-ins are invented test sessions: there is no password or real login, and nothing is ever sent or executed."

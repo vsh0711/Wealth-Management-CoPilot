@@ -83,12 +83,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("prompt")
     parser.add_argument("--session", default="S-ADV")
     parser.add_argument("--full", action="store_true", help="print the whole response")
+    parser.add_argument("--save", action="store_true",
+                        help="save a draft for approval; without this it is only shown")
     args = parser.parse_args(argv)
     try:
         parts = Parts()
         response = parts.engine().handle({
             "request_id": uuid.uuid4().hex[:12], "user_prompt": args.prompt,
-            "actor": parts.actor(args.session)})
+            "actor": parts.actor(args.session), "dry_run": not args.save})
     except (DomainError, ValueError, OSError) as exc:
         print(f"stopped: {exc}")
         return 1

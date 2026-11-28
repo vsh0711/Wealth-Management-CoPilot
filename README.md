@@ -285,7 +285,7 @@ A draft request for a halt alert, incident ticket or complaint reply is built by
 records and waits for approval. Nothing is sent or executed.
 
 ```bash
-uv run python -m copilot.engine.build --session S-ADV "Create a ticket draft for INC-P09"
+uv run python -m copilot.engine.build --session S-ADV --save "Create a ticket draft for INC-P09"
 ```
 
 ```bash
@@ -298,6 +298,32 @@ asked for a draft cannot decide on it, and a draft is blocked if its records cha
 needs `--set trigger_id=TRG-1` and `--set triggered_at_utc=2026-11-27T09:30:00Z`. The store is
 `artifacts/agent/actions.sqlite`.
 
+## Console
+
+A local web page for asking questions, reading how each was decided, and handling drafts. It
+needs the models and the search index, and listens on this computer only:
+
+```bash
+uv run python -m copilot.console
+```
+
+Open the address it prints (default http://127.0.0.1:8765). Sign-ins are invented test sessions.
+Dry run is on by default and shows drafts without saving them; turn it off to send a draft to the
+approval desk. From the command line, `copilot.engine.build --save` does the same.
+
+The built page is included, so Node is not needed to run it. After changing `console-ui/`, rebuild
+it (Node 24 was used):
+
+```bash
+npm --prefix console-ui ci
+```
+
+```bash
+npm --prefix console-ui run build
+```
+
+Checks and screenshots: `eval/console/summary.md`.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -307,5 +333,6 @@ needs `--set trigger_id=TRG-1` and `--set triggered_at_utc=2026-11-27T09:30:00Z`
 - `config/judge.toml`: the same for the evidence judge.
 - `config/safety.toml`: fixed rules for hostile passages.
 - `config/writer.toml`: writer scoring, fallback and checkpoint rule.
+- `config/console.toml`: console port, size limits and notice.
 - `config/runtime.toml`: served checkpoints, thresholds, budgets, retries and fixed replies.
 - `config/agent.toml`: draft actions, approvers and the step limit.

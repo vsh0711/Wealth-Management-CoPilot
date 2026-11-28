@@ -149,7 +149,8 @@ def test_only_the_named_role_may_approve_and_then_commit(agent):
 
 def test_a_denied_draft_can_never_be_committed(agent):
     trace = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
-    assert agent.deny(trace, "S-SRE")["state"] == "denied"
+    denied = agent.deny(trace, "S-SRE")
+    assert denied["state"] == "denied" and denied["payload"]["approval_state"] == "denied"
     for act in (lambda: agent.commit(trace, "S-SRE"), lambda: agent.approve(trace, "S-SRE"),
                 lambda: agent.deny(trace, "S-SRE")):
         assert code(act).code == "invalid_state"
