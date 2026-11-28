@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "seed": 42,
+    "documents": [
+      1000,
+      5000
+    ],
+    "index_batches": [
+      1,
+      16,
+      64
+    ],
+    "events": [
+      10000,
+      100000
+    ],
+    "stream_batches": [
+      1,
+      100,
+      1000
+    ],
+    "concurrency": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "fetches": 1000,
+    "delay_ms": 20,
+    "bad_documents": 5,
+    "changed_share": 0.01,
+    "queries": 100,
+    "batch_repeats": 3
+  },
+  "environment": {
+    "cpu": "Apple A18 Pro",
+    "logical_cores": 6,
+    "ram_gib": 8.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": "e7a9e29"
+  }
+}

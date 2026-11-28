@@ -1,8 +1,7 @@
 """SQLite store for documents, chunks and the keyword index, plus one vector file per embedder.
 
-    uv run python -m copilot.retrieval.index
-
-This rebuilds everything. Incremental updates come with streaming ingestion.
+    uv run python -m copilot.retrieval.index              # rebuild everything
+    uv run python -m copilot.retrieval.index --update     # only what changed
 """
 
 import json
@@ -45,7 +44,9 @@ def vector_files(folder: Path, key: str) -> tuple[Path, Path]:
 def build_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
                 folder: Path = INDEX_DIR, corpus: Path = CORPUS_DIR) -> list[Chunk]:
     documents = load_corpus(corpus)
-    chunks = [c for d in documents.values() for c in chunk_document(d, sentences_per_chunk)]
+    chunks = sorted((c for d in documents.values()
+                     for c in chunk_document(d, sentences_per_chunk)),
+                    key=lambda c: (c.doc_id, c.first_sentence))
     folder.mkdir(parents=True, exist_ok=True)
     for old in (*folder.glob("vectors-*"), folder / DATABASE):
         old.unlink(missing_ok=True)
@@ -87,7 +88,8 @@ class Index:
             self.close()
             raise DataError("index is stale: it was built by an older version; rebuild it")
         self.chunks: dict[str, Chunk] = {
-            row[0]: Chunk(*row) for row in self.db.execute("SELECT * FROM chunks ORDER BY rowid")}
+            row[0]: Chunk(*row) for row in self.db.execute(
+                "SELECT * FROM chunks ORDER BY doc_id, first_sentence")}
         self._keyword: OrderedDict[tuple[str, ...], sqlite3.Connection] = OrderedDict()
         stored = dict(self.db.execute("SELECT doc_id, source_version FROM documents"))
         if stored != {k: d.source_version for k, d in self.documents.items()}:
@@ -161,7 +163,7 @@ class Index:
         return [(ids[rows[i]], float(scores[i])) for i in order]
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     from copilot.config import load_settings
     from copilot.registry import load_registry
     from copilot.retrieval.embed import TransformerEmbedder
@@ -173,6 +175,14 @@ def main() -> int:
     keys = dict.fromkeys(registry.embedders.values())  # one index per distinct model
     embedders = [TransformerEmbedder(registry.models[k], settings.max_tokens, settings.batch_size)
                  for k in keys]
+    if "--update" in (sys.argv[1:] if argv is None else argv):
+        from copilot.ingest.settings import load_io_settings
+        from copilot.retrieval.incremental import update_index
+
+        found = update_index(embedders, settings.sentences_per_chunk,
+                             batch_size=load_io_settings()["index"]["batch_size"])
+        print(", ".join(f"{name} {value}" for name, value in found.items() if name != "bad"))
+        return 0
     chunks = build_index(embedders, settings.sentences_per_chunk)
     print(f"indexed {len(chunks)} chunks with {', '.join(keys)} into {INDEX_DIR}")
     return 0

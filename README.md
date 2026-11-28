@@ -324,6 +324,35 @@ npm --prefix console-ui run build
 
 Checks and screenshots: `eval/console/summary.md`.
 
+## Ingestion, concurrency and scale
+
+Update the search index after documents change (only changes are embedded):
+
+```bash
+uv run python -m copilot.retrieval.index --update
+```
+
+Read an event stream (the supplied sample by default); bad lines are set aside and repeated IDs
+reported:
+
+```bash
+uv run python -m copilot.ingest.events
+```
+
+Run the ten batch queries at several concurrency levels (needs the models):
+
+```bash
+uv run python -m copilot.ingest.batch
+```
+
+The scale test on generated documents and events takes several minutes:
+
+```bash
+uv run python -m copilot.ingest.scale
+```
+
+Results and complexity notes: `eval/io/summary.md`.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -333,6 +362,7 @@ Checks and screenshots: `eval/console/summary.md`.
 - `config/judge.toml`: the same for the evidence judge.
 - `config/safety.toml`: fixed rules for hostile passages.
 - `config/writer.toml`: writer scoring, fallback and checkpoint rule.
+- `config/io.toml`: batch sizes, limits, retries and the scale test.
 - `config/console.toml`: console port, size limits and notice.
 - `config/runtime.toml`: served checkpoints, thresholds, budgets, retries and fixed replies.
 - `config/agent.toml`: draft actions, approvers and the step limit.
