@@ -44,14 +44,18 @@ approval, restart, and attempts to alter the history.
 - The S10 comparison (`eval/runtime/`) ran before the agent: its drafts came from the writer.
   It has not been rerun.
 
-## Defects found after the build (not yet fixed)
+## Defects found after the build
 
-Confirmed by trying them; each is in the plan for S12 or S14.
+Found by trying them; 1 to 6 were fixed on 28 November, with tests.
 
-1. Self-approval through a repeat: an approver who repeats someone else's request can approve it.
-2. `list` and `show` need no session and display any draft.
-3. A repeated denied draft is described as pending approval and cannot be drafted again.
-4. A draft can be approved after the records behind it changed.
-5. A future trigger time is accepted.
-6. Two drafts in one request give one; "raise" or "file" without "ticket" is not recognised.
-7. No multi-tool investigation workflow and no tool retry.
+| Defect | Now |
+|---|---|
+| 1. An approver who repeated someone else's request could approve it | Any session that asked for a draft, even as a repeat, cannot decide on it |
+| 2. `list` and `show` needed no session | Both need one and show only drafts it may read or decide; a hidden draft looks absent |
+| 3. A repeated denied draft was called pending and could not be redone | A new draft is made; repeats of approved or committed drafts state that |
+| 4. A draft could be approved after its records changed | Records are read again at approval and commit; a difference blocks it |
+| 5. A future trigger time was accepted | Rejected if after the reference date or before the policy took effect; trigger ID must look like `TRG-…` |
+| 6. Two drafts in one request gave one; "raise" and "file" were missed | The app asks which draft first; "raise" and "file" work for incidents |
+| 7. No multi-tool investigation workflow and no tool retry | **Not fixed**; planned for S14 |
+
+The trial run above was made before these fixes.

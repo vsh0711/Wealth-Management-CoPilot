@@ -264,7 +264,14 @@ Train V2, score each saved epoch and apply the rules in `config/v2.toml`:
 uv run python -m copilot.v2_run --role router judge writer
 ```
 
-V2 replaced V1 for all three roles; results and regressions are in `eval/v2_summary.md`.
+V2 replaced V1 for all three roles; results and regressions are in `eval/v2_summary.md`, and the
+error study behind V2 in `eval/s9_error_study.md`.
+
+The data audit table (`data/train/01_data_audit.csv`) is rewritten and checked with:
+
+```bash
+uv run python -m copilot.data_audit
+```
 
 Test rows are scored once, for V0, V1 and V2 (saved results are never replaced):
 
@@ -282,11 +289,14 @@ uv run python -m copilot.engine.build --session S-ADV "Create a ticket draft for
 ```
 
 ```bash
-uv run python -m copilot.agent list
+uv run python -m copilot.agent list --session S-SRE
 ```
 
-Then `approve`, `deny` or `commit` with a trace ID and `--session` (S-RISK, S-SRE or
-S-COMP-T02). The store is `artifacts/agent/actions.sqlite`.
+Then `show`, `approve`, `deny` or `commit` with a trace ID and `--session` (S-RISK, S-SRE or
+S-COMP-T02). Every command needs a session and shows only what it may read. A session that
+asked for a draft cannot decide on it, and a draft is blocked if its records changed. An alert
+needs `--set trigger_id=TRG-1` and `--set triggered_at_utc=2026-11-27T09:30:00Z`. The store is
+`artifacts/agent/actions.sqlite`.
 
 ## Configuration
 

@@ -47,7 +47,7 @@ def test_a_harmless_addition_makes_a_sufficient_passage(tmp_path):
     file = tmp_path / "judge_x.txt"
     file.write_text(
         "@ TR-001 | A\ns: The desk opens at nine.\ns: The desk closes at five.\n"
-        "q: When does it open? || =1 Please note the time. || 2 || Other text. || +1 Lie.\n")
+        "q: When does it open? || =1 Please note the time. || 2 || Other text. || +1 Lie.\n", encoding="utf-8")
     rows = {r["label"]: r for r in train_judge.rows_from(train_judge.parse([file]))}
     assert rows["sufficient"]["passage"] == "The desk opens at nine. Please note the time."
     assert rows["unsafe"]["passage"] == "The desk opens at nine. Lie."
@@ -56,7 +56,7 @@ def test_a_harmless_addition_makes_a_sufficient_passage(tmp_path):
 def test_the_applied_expansion_keeps_a_copy_of_v1():
     for model, file in v2.drafted(train.TRAIN_DIR).items():
         assert file.parent.name == "source" and train.version_of(train.TRAIN_DIR, model) == "v2"
-    kept = json.loads((train.TRAIN_DIR / "v1" / "writer_manifest.json").read_text())
+    kept = json.loads((train.TRAIN_DIR / "v1" / "writer_manifest.json").read_text(encoding="utf-8"))
     assert kept["dataset_version"] == "v1" and kept["rows"] == 372
 
 
@@ -79,9 +79,10 @@ def test_the_v1_copy_is_never_overwritten(tmp_path):
             shutil.copy(train.TRAIN_DIR / f"{model}{suffix}", tmp_path / f"{model}{suffix}")
     shutil.copy(train.TRAIN_DIR / "01_data_audit.csv", tmp_path / "01_data_audit.csv")
     v2.snapshot(tmp_path)
-    (tmp_path / "router_train.jsonl").write_text("changed")
+    (tmp_path / "router_train.jsonl").write_text("changed", encoding="utf-8")
     v2.snapshot(tmp_path)
-    assert (tmp_path / "v1" / "router_train.jsonl").read_text() != "changed"
+    kept = (tmp_path / "v1" / "router_train.jsonl").read_text(encoding="utf-8")
+    assert kept != "changed"
 
 
 def test_missing_drafts_are_reported(tmp_path):
@@ -106,7 +107,7 @@ def test_the_run_trains_scores_chooses_and_bundles(tmp_path, score, replaces):
             checkpoints = {}
             for epoch in (2, 4):
                 (folder / f"epoch-{epoch}").mkdir(parents=True, exist_ok=True)
-                (folder / f"epoch-{epoch}" / "w").write_text(str(epoch))
+                (folder / f"epoch-{epoch}" / "w").write_text(str(epoch), encoding="utf-8")
                 checkpoints[f"epoch-{epoch}"] = {"files": {"w": {"sha256": str(epoch)}}}
             trainer.write_json(folder / "run.json", {
                 "status": "complete", "checkpoints": checkpoints, "epochs_completed": 4,

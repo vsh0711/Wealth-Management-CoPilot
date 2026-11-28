@@ -69,7 +69,7 @@ def test_bad_question_is_rejected(tmp_path, change):
     row = {"id": "q1", "split": "dev", "type": "paraphrase", "question": "x", "session": "S-ADV",
            "reference_date": "2026-11-27", "mode": "in_force", "relevant": [], "forbidden": [], **change}
     file = tmp_path / "q.json"
-    file.write_text(json.dumps({"status": "draft", "questions": [row]}))
+    file.write_text(json.dumps({"status": "draft", "questions": [row]}), encoding="utf-8")
     with pytest.raises(DataError):
         evaluate.load_questions(file)
 

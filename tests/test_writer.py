@@ -111,7 +111,7 @@ def test_review_sheet_takes_the_same_number_from_each_response_type():
 
 def test_scoring_waits_for_approved_rows(tmp_path):
     (tmp_path / "extra_writer").mkdir()
-    (tmp_path / "extra_writer" / "manifest.json").write_text('{"status": "draft"}')
+    (tmp_path / "extra_writer" / "manifest.json").write_text('{"status": "draft"}', encoding="utf-8")
     with pytest.raises(DataError, match="not frozen"):
         writer_data.validation(tmp_path)
 
@@ -149,7 +149,7 @@ def test_scoring_runs_on_a_tiny_model(tiny):
 def test_an_adapter_trained_on_other_data_is_refused(tmp_path):
     folder = tmp_path / "v1" / "epoch-2"
     folder.mkdir(parents=True)
-    (folder / "a").write_text("x")
+    (folder / "a").write_text("x", encoding="utf-8")
     from copilot import model_files
 
     record = {"status": "complete", "fixed": {"data": {"writer_val.jsonl": "old"}},
@@ -159,13 +159,13 @@ def test_an_adapter_trained_on_other_data_is_refused(tmp_path):
     assert evaluate.trained_files(folder.parent, "epoch-2", {"writer_val.jsonl": "old"})
     with pytest.raises(DataError, match="data changed"):
         evaluate.trained_files(folder.parent, "epoch-2", {"writer_val.jsonl": "new"})
-    (folder / "a").write_text("y")
+    (folder / "a").write_text("y", encoding="utf-8")
     with pytest.raises(DataError, match="differs"):
         evaluate.trained_files(folder.parent, "epoch-2", {})
 
 
 def test_v1_data_matches_its_run_log():
     """The copy of V1 never holds the expansion rows."""
-    manifest = json.loads((paths.ROOT / "data/train/v1/writer_manifest.json").read_text())
+    manifest = json.loads((paths.ROOT / "data/train/v1/writer_manifest.json").read_text(encoding="utf-8"))
     assert manifest["rows"] == 372
     assert writer_extra.TRAIN_DRAFT.name not in manifest["sources"]

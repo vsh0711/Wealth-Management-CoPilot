@@ -219,3 +219,128 @@ def test_drafts_survive_a_restart(tmp_path):
     ("Draft a memo about cheque cutoffs", [], None)])
 def test_plan_picks_an_action_only_when_one_is_asked_for(agent, text, ids, expected):
     assert agent.plan(text, ids) == expected
+
+
+# ---- defects found after S11 ------------------------------------------------
+
+LATE = {"trigger_id": "TRG-1", "triggered_at_utc": "2026-11-27T09:30:00Z"}
+
+
+def test_a_session_that_repeats_a_request_cannot_decide_on_it(agent):
+    trace = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
+    assert agent.draft("incident_ticket", "INC-P09", "S-SRE")["trace_id"] == trace
+    for act in (agent.approve, agent.deny):
+        assert "own_draft" in str(code(lambda: act(trace, "S-SRE")))
+    assert agent.store.get(trace)["state"] == "pending_approval"
+
+
+def test_an_approver_who_never_asked_may_commit_twice(agent):
+    trace = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
+    agent.approve(trace, "S-SRE")
+    agent.commit(trace, "S-SRE")
+    assert agent.commit(trace, "S-SRE")["state"] == "committed"
+
+
+@pytest.mark.parametrize("session", ["S-VIEW", "S-REVOKED", "nobody", "S-ADV"])
+def test_a_client_draft_is_hidden_from_other_sessions(agent, session):
+    trace = agent.draft("complaint_reply", "CMP-204", "S-ADV-T02")["trace_id"]
+    assert agent.visible(session) == []
+    refused = code(lambda: agent.show(trace, session))
+    assert refused.code == code(lambda: agent.show("absent", session)).code == "not_found"
+
+
+@pytest.mark.parametrize("session", ["S-ADV-T02", "S-COMP-T02"])
+def test_readers_and_the_approver_see_a_client_draft(agent, session):
+    trace = agent.draft("complaint_reply", "CMP-204", "S-ADV-T02")["trace_id"]
+    assert [a["trace_id"] for a in agent.visible(session)] == [trace]
+    assert agent.show(trace, session)["action"]["trace_id"] == trace
+
+
+def test_the_command_line_needs_a_session(capsys):
+    from copilot.agent.__main__ import main
+
+    for what in (["list"], ["show", "x"]):
+        with pytest.raises(SystemExit):
+            main(what)
+
+
+def test_a_denied_draft_is_reported_and_can_be_drafted_again(agent):
+    first = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
+    agent.deny(first, "S-SRE")
+    second = agent.draft("incident_ticket", "INC-P09", "S-ADV")
+    assert not second["duplicate"] and second["trace_id"] != first
+    agent.deny(second["trace_id"], "S-SRE")
+    third = agent.draft("incident_ticket", "INC-P09", "S-ADV")
+    assert third["approval_state"] == "pending_approval" and len(agent.store.all()) == 3
+
+
+@pytest.mark.parametrize("commit,status", [(False, "approved"), (True, "committed")])
+def test_a_repeat_states_the_real_state(agent, commit, status):
+    trace = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
+    agent.approve(trace, "S-SRE")
+    if commit:
+        agent.commit(trace, "S-SRE")
+    again = agent.draft("incident_ticket", "INC-P09", "S-ADV")
+    assert again["status"] == status and again["approval_state"] == "approved"
+    assert again["missing"] == [] and len(agent.store.all()) == 1
+
+
+def change(agent, collection, record_id, **values):
+    import dataclasses
+
+    data = agent.tools.data
+    tables = {name: dict(rows) for name, rows in data.tables.items()}
+    tables[collection][record_id] = dataclasses.replace(tables[collection][record_id], **values)
+    agent.tools.data = dataclasses.replace(data, tables=tables)
+
+
+@pytest.mark.parametrize("subject", ["P-ALPHA", "POS-104"])
+def test_an_unchanged_alert_can_be_approved_however_it_was_asked(agent, subject):
+    trace = agent.draft("trade_alert", subject, "S-ADV")["trace_id"]
+    assert agent.approve(trace, "S-RISK", LATE)["state"] == "approved"
+
+
+def test_a_cleared_breach_blocks_approval(agent):
+    from decimal import Decimal
+
+    trace = agent.draft("trade_alert", "P-ALPHA", "S-ADV")["trace_id"]
+    pod = agent.tools.data.tables["pods"]["P-ALPHA"]
+    zero = Decimal("0")
+    change(agent, "pods", "P-ALPHA", day_pnl_percent=zero, overnight_notional_inr=zero)
+    change(agent, "positions", "POS-104", overnight_notional_inr=zero)
+    assert pod is not agent.tools.data.tables["pods"]["P-ALPHA"]
+    assert code(lambda: agent.approve(trace, "S-RISK", LATE)).code == "stale_draft"
+    assert agent.store.get(trace)["state"] == "pending_approval"
+
+
+def test_a_change_after_approval_blocks_the_commit(agent):
+    trace = agent.draft("incident_ticket", "INC-P09", "S-ADV")["trace_id"]
+    agent.approve(trace, "S-SRE")
+    change(agent, "incidents", "INC-P09", severity="S1")
+    assert code(lambda: agent.commit(trace, "S-SRE")).code == "stale_draft"
+    assert agent.store.get(trace)["state"] == "approved"
+
+
+@pytest.mark.parametrize("fields", [
+    {**LATE, "triggered_at_utc": "2099-01-01T00:00:00Z"},
+    {**LATE, "triggered_at_utc": "2026-10-31T23:59:59Z"},
+    {**LATE, "trigger_id": "T-1"}, {**LATE, "trigger_id": "TRG-1; DROP"}])
+def test_trigger_values_must_be_plausible(agent, fields):
+    trace = agent.draft("trade_alert", "P-ALPHA", "S-ADV")["trace_id"]
+    assert code(lambda: agent.approve(trace, "S-RISK", fields)).code == "invalid_input"
+
+
+@pytest.mark.parametrize("text,ids,expected", [
+    ("Raise an incident for INC-P09", ["INC-P09"], ("incident_ticket", "INC-P09")),
+    ("File INC-T09", ["INC-T09"], ("incident_ticket", "INC-T09")),
+    ("File an incident for INC-P09", ["INC-P09"], ("incident_ticket", "INC-P09")),
+    ("What does the log file say about INC-P09?", ["INC-P09"], None),
+    ("Create tickets for INC-P09 and INC-T09", ["INC-P09", "INC-T09"], None),
+    ("Create a ticket for INC-P09 and for INC-T09", ["INC-P09", "INC-T09"],
+     ("several", None)),
+    ("Draft a reply for CMP-204 and a ticket for INC-P09", ["CMP-204", "INC-P09"],
+     ("several", None)),
+    ("Raise a ticket for INC-P09 and respond to the complaint", ["INC-P09"],
+     ("several", None))])
+def test_more_wordings_and_two_drafts_at_once(agent, text, ids, expected):
+    assert agent.plan(text, ids) == expected

@@ -8,9 +8,10 @@ steps = 6                       # tool calls and writes in one run (KN-023)
 words = '\b(alert|halt notice|no-trade|halt)\b|अलर्ट'
 approval = "approve_alert"
 approver_fills = ["trigger_id", "triggered_at_utc"]   # not supplied by any record
+formats = { trigger_id = 'TRG-[A-Za-z0-9-]{1,32}' }     # a project decision: no record has one
 
 [actions.incident_ticket]
-words = '\bticket\b|टिकट'
+words = '\bticket\b|टिकट|\b(raise|file)\s+(an?\s+|the\s+)?(new\s+)?(incident\b|(?=INC-))'
 approval = "approve_ticket"
 approver_fills = []
 

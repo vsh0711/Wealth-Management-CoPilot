@@ -1,6 +1,8 @@
 """The read tools. Each one validates its input, checks permission at the moment it runs
 and validates its own result before anyone sees it."""
 
+import copy
+
 from copilot.agent import schema
 from copilot.domain.errors import DataError, DomainError
 from copilot.domain.orders import reconcile_order
@@ -26,6 +28,13 @@ class Tools:
         """`states(session_id)` gives the documents in force that the session may read."""
         self.data, self.sessions, self.documents = data, sessions, documents
         self.states, self.through = states, through
+
+    def for_comparison(self):
+        """The same tools without permission checks, only to compare a stored draft with
+        today's records. Nothing read this way is ever returned to a session."""
+        other = copy.copy(self)
+        other._allow = lambda *_: None
+        return other
 
     def run(self, name: str, arguments: dict, session_id: str) -> dict:
         if name not in schema.INPUTS:

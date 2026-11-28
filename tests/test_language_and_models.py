@@ -71,7 +71,7 @@ def fake_download(tmp_path):
     folder = model_files.folder_for(DEFAULT, tmp_path)
     folder.mkdir()
     for name in model_files.REQUIRED:
-        (folder / name).write_text(name)
+        (folder / name).write_text(name, encoding="utf-8")
     model_files.write_manifest(DEFAULT, folder)
     return folder
 
@@ -82,13 +82,13 @@ def test_unchanged_files_verify(tmp_path):
 
 
 @pytest.mark.parametrize("damage, message", [
-    (lambda f: (f / "model.safetensors").write_text("tampered"), "changed"),
+    (lambda f: (f / "model.safetensors").write_text("tampered", encoding="utf-8"), "changed"),
     (lambda f: (f / "config.json").unlink(), "missing or has changed"),
     (lambda f: (f / "manifest.json").unlink(), "not available"),
     (lambda f: (f / "manifest.json").write_text(json.dumps(
-        {"hf_id": DEFAULT.hf_id, "revision": "0" * 40, "sha256": {}})), "different model or revision"),
+        {"hf_id": DEFAULT.hf_id, "revision": "0" * 40, "sha256": {}}), encoding="utf-8"), "different model or revision"),
     (lambda f: (f / "manifest.json").write_text(json.dumps(
-        {"hf_id": DEFAULT.hf_id, "revision": DEFAULT.revision, "sha256": {}})), "incomplete"),
+        {"hf_id": DEFAULT.hf_id, "revision": DEFAULT.revision, "sha256": {}}), encoding="utf-8"), "incomplete"),
 ])
 def test_damaged_files_are_refused(tmp_path, damage, message):
     damage(fake_download(tmp_path))
@@ -163,7 +163,7 @@ def test_real_models_run_without_network():
         "r = load_registry()\n"
         "for slot in ('default', 'hinglish'):\n"
         "    TransformerEmbedder(r.embedder(slot)).encode(['hello'], 'query')\n")
-    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=180)
+    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=180, encoding="utf-8")
     assert run.returncode == 0, run.stderr[-2000:]
 
 

@@ -1,10 +1,19 @@
 dataset_version,source_id,sample_count,unique_count,duplicate_pct,label_count,split_strategy,leakage_tests,notes
-heldout-frozen,judge_test,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
-v2,judge_train,1492,1492,0.0,4,invented documents,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",4 questions removed; 62 invented documents; 0 questions shared with the router set
-heldout-frozen,judge_val,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
-heldout-frozen,router_test,130,130,0.0,13,scenario families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
-v1,router_train,1228,1228,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity","60 candidates removed; intent counts 67-109; gap from test: intent 0.057, language 0.057, risk 0.085; 1116 written, 83 seeds rewritten, 29 seeds unchanged or with replaced IDs"
 heldout-frozen,router_val,130,130,0.0,13,scenario families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
-heldout-frozen,writer_test,50,50,0.0,5,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
-v2,writer_train,611,611,0.0,5,invented documents and records,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",5 rows removed; 14% generated from calculators; 1 questions shared with other sets
+heldout-frozen,router_test,130,130,0.0,13,scenario families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-extra-frozen,router_val_extra,260,260,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+heldout-extra-frozen,router_test_extra,260,260,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+v1,router_train,960,960,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity","51 candidates removed; intent counts 66-82; gap from test: intent 0.037, language 0.027, risk 0.036; 848 written, 83 seeds rewritten, 29 seeds unchanged or with replaced IDs"
+v2,router_train,1228,1228,0.0,13,scenario families,"exact, 5-word run, 60% overlap; meaning similarity","60 candidates removed; intent counts 67-109; gap from test: intent 0.057, language 0.057, risk 0.085; 1116 written, 83 seeds rewritten, 29 seeds unchanged or with replaced IDs"
+heldout-frozen,judge_val,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-frozen,judge_test,80,80,0.0,4,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-extra-frozen,judge_val_extra,160,160,0.0,4,document families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+heldout-extra-frozen,judge_test_extra,160,160,0.0,4,document families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+v1,judge_train,1144,1144,0.0,4,invented documents,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",1 questions removed; 52 invented documents; 0 questions shared with the router set
+v2,judge_train,1492,1492,0.0,4,invented documents,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",4 questions removed; 62 invented documents; 0 questions shared with the router set
 heldout-frozen,writer_val,50,50,0.0,5,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-frozen,writer_test,50,50,0.0,5,document families,"exact, 5-word run, 60% overlap",drafted by the coding assistant
+heldout-extra-frozen,writer_val_extra,100,100,0.0,5,document families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+heldout-extra-frozen,writer_test_extra,100,100,0.0,5,document families,"exact, 5-word run, 60% overlap; meaning similarity",added after the first frozen rows; drafted by the coding assistant
+v1,writer_train,372,372,0.0,5,invented documents and records,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",2 rows removed; 23% generated from calculators; 1 questions shared with other sets
+v2,writer_train,611,611,0.0,5,invented documents and records,"exact, 5-word run, 60% overlap; passage word runs; meaning similarity",5 rows removed; 14% generated from calculators; 1 questions shared with other sets

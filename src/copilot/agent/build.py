@@ -33,4 +33,5 @@ def build_agent(store=None, sessions=None, data=None) -> Agent:
     documents = load_corpus()
     tools = Tools(data, sessions, documents,
                   in_force(documents, sessions, project.reference_date))
-    return Agent(load_agent_settings(), tools, store or Store(STORE_FILE))
+    return Agent(load_agent_settings(), tools, store or Store(STORE_FILE),
+                 today=project.reference_date)

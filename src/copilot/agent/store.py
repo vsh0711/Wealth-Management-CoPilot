@@ -73,16 +73,25 @@ class Store:
 
     def create(self, trace_id: str, action: str, subject: str, tenant: str | None,
                requester: str, payload: dict) -> tuple[dict, bool]:
-        """Store a new draft, or return the one an identical request already made."""
-        key = key_for(action, tenant, subject, payload)
+        """Store a new draft, or return the one an identical request already made.
+
+        A denied draft is not returned again: the request makes a new one.
+        """
+        base = key_for(action, tenant, subject, payload)
+        key, round_number = base, 1
         with self.db:
+            while (row := self.db.execute(
+                    "SELECT state FROM actions WHERE idempotency_key = ?", (key,)).fetchone()) \
+                    and row["state"] == DENIED:
+                round_number += 1
+                key = f"{base}:{round_number}"
             made = self.db.execute(
                 "INSERT OR IGNORE INTO actions VALUES (?,?,?,?,?,?,?,?,?)",
                 (trace_id, key, action, subject, tenant, PENDING, requester, None,
                  json.dumps(payload, ensure_ascii=False))).rowcount == 1
         stored = self._read(self.db.execute(
             "SELECT * FROM actions WHERE idempotency_key = ?", (key,)).fetchone())
-        self.log(stored["trace_id"], "draft_created" if made else "duplicate_ignored",
+        self.log(stored["trace_id"], "draft_created" if made else "draft_repeated",
                  requester, action=action, subject=subject)
         return stored, not made
 

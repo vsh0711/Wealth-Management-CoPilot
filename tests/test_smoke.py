@@ -40,7 +40,7 @@ def test_real_machine_passes_and_writes_report(tmp_path):
     run = subprocess.run(
         [sys.executable, "-m", "copilot.smoke", "--out", str(out)],
         capture_output=True, text=True, cwd=tmp_path, timeout=120,
-    )
+     encoding="utf-8")
     assert run.returncode == 0, run.stdout + run.stderr
     report = json.loads(out.read_text(encoding="utf-8"))
     assert [c["check"] for c in report["checks"]] == [name for name, _ in smoke.CHECKS]
@@ -57,6 +57,6 @@ def test_smoke_test_loads_no_model_and_opens_no_network():
         "from copilot import smoke\n"
         "sys.exit(smoke.main([]))\n"
     )
-    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, encoding="utf-8")
     assert run.returncode == 0, run.stdout + run.stderr
     assert "from_pretrained" not in (paths.ROOT / "src/copilot/smoke.py").read_text(encoding="utf-8")

@@ -6,7 +6,7 @@ when each step runs, and a commit only records the approved draft.
 
 import re
 import uuid
-from datetime import datetime
+from datetime import datetime, time, timezone
 
 from copilot.agent import drafts, schema
 from copilot.agent.store import APPROVED, COMMITTED, DENIED, PENDING, InvalidTransition
@@ -17,8 +17,13 @@ REJECTED_LIST = re.compile(r"\b(reject\w*)\b.*\b(orders?|ids?)\b|\b(orders?)\b.*
                            re.IGNORECASE)
 
 
+# Events by which a session asked for a draft. Such a session may never decide on it.
+ASKED = ("draft_created", "draft_repeated")
+SEVERAL = "several"  # the request asks for more than one draft
+
+
 # A draft is made only when the request asks for one to be made.
-CREATE = re.compile(r"\b(draft|prepare|create|raise|open|write|compose|make|generate|likh\w*|"
+CREATE = re.compile(r"\b(draft|prepare|create|raise|file(?=\s+(?:an?|the|INC-))|open|write|compose|make|generate|likh\w*|"
                     r"bana\w*|taiyar)\b|मसौदा|तैयार|लिखि|बना", re.IGNORECASE)
 
 
@@ -35,30 +40,36 @@ class Steps:
 
 
 class Agent:
-    def __init__(self, settings: dict, tools, store, new_id=lambda: uuid.uuid4().hex[:16]):
+    def __init__(self, settings: dict, tools, store, new_id=lambda: uuid.uuid4().hex[:16],
+                 today=None):
         self.settings, self.tools, self.store, self.new_id = settings, tools, store, new_id
+        self.today = today  # the date the records describe; later times are in the future
 
     # ---- planning ---------------------------------------------------------------
 
     def plan(self, text: str, identifiers) -> tuple[str, str | None] | None:
-        """(action, record ID or None) when the request asks for one of the three drafts."""
+        """(action, record ID or None) when the request asks for one of the three drafts.
+
+        A request for more than one draft returns (SEVERAL, None): one is made at a time.
+        """
         if not CREATE.search(text):
             return None
         identifiers = [i.upper() for i in identifiers]
         wanted = [kind for kind, table in self.settings["actions"].items()
                   if re.search(table["words"], text, re.IGNORECASE)]
-        for kind in wanted:
-            for collection in drafts.SUBJECTS[kind]:
-                for identifier in identifiers:
-                    if identifier in self.tools.data.tables[collection]:
-                        return kind, identifier
+        named = list(dict.fromkeys(
+            (kind, identifier) for kind in wanted for collection in drafts.SUBJECTS[kind]
+            for identifier in identifiers if identifier in self.tools.data.tables[collection]))
         # The kind is clear but the record is not named, so the engine must ask.
         needs = {"trade_alert": r"pod|desk|position", "incident_ticket": r"incident|ticket",
                  "complaint_reply": r"complaint|shikayat|शिकायत"}
-        for kind in wanted:
-            if not identifiers and re.search(needs[kind], text, re.IGNORECASE):
-                return kind, None
-        return None
+        unnamed = [kind for kind in wanted if kind not in {k for k, _ in named}
+                   and re.search(needs[kind], text, re.IGNORECASE)]
+        if len(named) > 1 or (named and unnamed) or len(unnamed) > 1:
+            return SEVERAL, None
+        if named:
+            return named[0]
+        return (unnamed[0], None) if unnamed and not identifiers else None
 
     def wants_rejected_list(self, text: str, identifiers) -> bool:
         return not identifiers and bool(REJECTED_LIST.search(text))
@@ -88,10 +99,13 @@ class Agent:
             self.store.log(trace_id, "refused", session_id, code=failure.code, action=kind)
             return self._result(kind, failure.code, "not_required", trace_id, {}, steps,
                                 error=failure.code)
-        missing = self._missing(kind, stored["payload"])
-        return self._result(kind, "duplicate" if duplicate else "drafted", stored["state"]
-                            if stored["state"] != COMMITTED else APPROVED, stored["trace_id"],
-                            stored["payload"], steps, missing=missing, duplicate=duplicate)
+        state = stored["state"]
+        status = "drafted" if not duplicate else "duplicate" if state == PENDING else state
+        missing = self._missing(kind, stored["payload"]) if state == PENDING else []
+        # The response contract has no "committed" approval state; the status says it.
+        return self._result(kind, status, APPROVED if state == COMMITTED else state,
+                            stored["trace_id"], stored["payload"], steps, missing=missing,
+                            duplicate=duplicate)
 
     def call(self, name: str, arguments: dict, session_id: str) -> dict:
         """One read tool, traced."""
@@ -125,6 +139,29 @@ class Agent:
         assert not violations(result, load_schema("agent_action"))
         return result
 
+    # ---- reading stored drafts --------------------------------------------------
+
+    def _may_read(self, stored: dict, session_id: str) -> bool:
+        """Whoever may read the records behind a draft, or may decide on it."""
+        tenant = stored["tenant"]
+        action = "read_client" if tenant else "read_operational"
+        if self.tools.sessions.authorize(session_id, action, tenant).allowed:
+            return True
+        rule = self.settings["actions"][stored["action"]]["approval"]
+        return self.tools.sessions.authorize(
+            session_id, rule, tenant or self._tenant_of(session_id)).allowed
+
+    def visible(self, session_id: str) -> list[dict]:
+        return [a for a in self.store.all() if self._may_read(a, session_id)]
+
+    def show(self, trace_id: str, session_id: str) -> dict:
+        """One draft and its history. A hidden draft and an absent one look the same."""
+        stored = self.store.get(trace_id)
+        if stored is None or not self._may_read(stored, session_id):
+            self.store.log(trace_id, "read_refused", session_id)
+            raise ToolFailure("not_found", trace_id)
+        return {"action": stored, "history": self.store.history(trace_id)}
+
     # ---- a person's decision ----------------------------------------------------
 
     def _approver(self, trace_id: str, session_id: str) -> dict:
@@ -136,12 +173,47 @@ class Agent:
                                                  if stored["tenant"] else
                                                  self._tenant_of(session_id))
         reason = None if decision.allowed else decision.reason
-        if reason is None and session_id == stored["requester"]:
+        if reason is None and (session_id == stored["requester"] or any(
+                e["session_id"] == session_id and self._asked(e)
+                for e in self.store.history(trace_id))):
             reason = "own_draft"
         if reason:
             self.store.log(trace_id, "approval_refused", session_id, code=reason)
             raise ToolFailure("permission_denied", reason)
         return stored
+
+    @staticmethod
+    def _asked(event: dict) -> bool:
+        # Repeats made before "draft_repeated" existed were logged with the action named.
+        return event["event"] in ASKED or (
+            event["event"] == "duplicate_ignored" and "action" in event["detail"])
+
+    def _recheck(self, stored: dict, session_id: str) -> None:
+        """Build the draft again from today's records; refuse if anything differs.
+
+        The comparison reads without the decider's read permission and shows nothing.
+        """
+        kind, subjects = stored["action"], [stored["subject"]]
+        if kind == "trade_alert":
+            # An alert may have been asked for by pod or by one of its positions.
+            subjects += [p.position_id for p in self.tools.data.all("positions")
+                         if p.pod_id == stored["subject"]]
+        ignored = {"approval_state", *self.settings["actions"][kind]["approver_fills"]}
+        found = []
+        for subject in subjects:
+            try:
+                now, _, _ = drafts.BUILDERS[kind](self.tools.for_comparison(), session_id,
+                                                  subject)
+            except ToolFailure as failure:
+                found.append(failure.code)
+                continue
+            changed = sorted(k for k in now
+                             if k not in ignored and now[k] != stored["payload"][k])
+            if not changed:
+                return
+            found.append("changed " + ", ".join(changed))
+        self.store.log(stored["trace_id"], "stale_draft", session_id, found=found[0])
+        raise ToolFailure("stale_draft", "the records no longer give this draft: " + found[0])
 
     def _tenant_of(self, session_id: str) -> str | None:
         try:
@@ -160,24 +232,34 @@ class Agent:
                 raise ToolFailure("invalid_input", f"{name} cannot be set")
             if not isinstance(value, str) or not value.strip():
                 raise ToolFailure("invalid_input", f"{name} is empty")
+            value = value.strip()
             if name.endswith("_utc"):
-                self._check_time(value)
-            payload[name] = value.strip()
+                self._check_time(value, payload.get("policy_version"))
+            pattern = self.settings["actions"][kind].get("formats", {}).get(name)
+            if pattern and not re.fullmatch(pattern, value):
+                raise ToolFailure("invalid_input", f"{name} must look like {pattern}")
+            payload[name] = value
         if missing := self._missing(kind, payload):
             self.store.log(trace_id, "approval_blocked", session_id, missing=missing)
             raise ToolFailure("missing_fields", ", ".join(missing))
+        self._recheck(stored, session_id)
         if "approval_state" in payload:
             payload["approval_state"] = APPROVED
         return self._move(trace_id, APPROVED, session_id, payload)
 
-    @staticmethod
-    def _check_time(value: str) -> None:
+    def _check_time(self, value: str, policy: str | None) -> None:
         try:
             when = datetime.fromisoformat(value.replace("Z", "+00:00"))
         except ValueError as exc:
             raise ToolFailure("invalid_input", "the time must be ISO 8601") from exc
         if when.utcoffset() is None:
             raise ToolFailure("invalid_input", "the time needs a time zone")
+        if self.today and when > datetime.combine(self.today, time.max, timezone.utc):
+            raise ToolFailure("invalid_input", f"the time is after {self.today}")
+        document = self.tools.documents.get(policy)
+        if document and when.astimezone(timezone.utc).date() < document.effective_date:
+            raise ToolFailure("invalid_input",
+                              f"the time is before {policy} took effect")
 
     def deny(self, trace_id: str, session_id: str) -> dict:
         self._approver(trace_id, session_id)
@@ -189,6 +271,8 @@ class Agent:
         if stored["state"] == COMMITTED:
             self.store.log(trace_id, "duplicate_ignored", session_id)
             return stored
+        if stored["state"] == APPROVED:
+            self._recheck(stored, session_id)
         return self._move(trace_id, COMMITTED, session_id)
 
     def _move(self, trace_id, state, session_id, payload=None) -> dict:

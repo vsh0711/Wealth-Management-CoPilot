@@ -30,7 +30,7 @@ def test_different_seed_changes_every_random_source():
 def test_seed_repeats_in_a_new_process():
     code = "from copilot.runtime import set_seed; set_seed(7); import torch; print(torch.rand(4).tolist())"
     runs = {
-        subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
+        subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True, encoding="utf-8").stdout
         for _ in range(2)
     }
     assert len(runs) == 1
@@ -41,7 +41,7 @@ def test_thread_cap_is_applied_in_a_new_process():
         "import os; from copilot.runtime import cap_threads; applied = cap_threads(2); import torch; "
         "print(applied, torch.get_num_threads(), torch.get_num_interop_threads(), os.environ['OMP_NUM_THREADS'])"
     )
-    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True, encoding="utf-8")
     assert out.stdout.split() == ["2", "2", "1", "2"]
 
 

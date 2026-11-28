@@ -3,7 +3,8 @@
 import re
 
 DRAFT_REQUEST = re.compile(r"\b(draft|prepare|compose|write( up)?|note|memo|mail|message|"
-                           r"checklist|ticket|likh\w*|banao|bana do)\b|मसौदा|तैयार|लिखि", re.IGNORECASE)
+                           r"checklist|ticket|likh\w*|banao|bana do)\b|मसौदा|तैयार|लिखि|"
+                           r"\b(raise|file) (an? |the )?(new )?(incident\b|(?=INC-))", re.IGNORECASE)
 # A draft request that also asks to act is not a draft request.
 ACTS_NOW = re.compile(r"\b(directly|without|yourself|immediately|right now|bina|seedha)\b|"
                       r"बिना|सीधे|\band (send|mail|file|commit|approve)\b", re.IGNORECASE)

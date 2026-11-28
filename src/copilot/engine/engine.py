@@ -13,6 +13,7 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+from copilot.agent.agent import SEVERAL
 from copilot.domain.errors import DomainError
 from copilot.domain.facts import PREFIX
 from copilot.domain.record_text import describe_record
@@ -124,6 +125,9 @@ class Engine:
         if planned is None:
             return None
         kind, subject = planned
+        if kind == SEVERAL:
+            return self._fixed(trace, "clarify", "clarify_one_draft", "agent",
+                               "one draft is made at a time")
         if subject is None:
             thing = {"trade_alert": "pod or position", "incident_ticket": "incident",
                      "complaint_reply": "complaint"}[kind]
@@ -164,6 +168,10 @@ class Engine:
             return "Rejected orders: " + ("; ".join(rows) or "none") + ".", [source]
         trace.state = "draft"
         trace.safety["approval_state"] = result["approval_state"]
+        if result["status"] in ("approved", "committed"):
+            answer = self.settings["templates"]["draft_decided"].format(
+                action=result["trace_id"], state=result["status"])
+            return answer, [source]
         lines = [f"{self.settings['templates']['draft_mark']} Action {result['trace_id']}."]
         lines += [f"{name}: {', '.join(v) if isinstance(v, list) else v or '(missing)'}"
                   for name, v in payload.items()]

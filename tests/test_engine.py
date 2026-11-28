@@ -117,7 +117,7 @@ def test_an_answer_is_cited_and_traced(make, tmp_path):
     assert [e["source"].split("#")[0] for e in found["evidence"]] == ["KN-004"]
     assert {m["role"] for m in found["decision"]["models"]} == {"router", "judge", "writer"}
     assert found["metrics"]["token_source"] == "actual" and found["metrics"]["output_tokens"] == 7
-    assert json.loads((tmp_path / "log.jsonl").read_text())["request_id"] == "r1"
+    assert json.loads((tmp_path / "log.jsonl").read_text(encoding="utf-8"))["request_id"] == "r1"
 
 
 @pytest.mark.parametrize("session", ["S-REVOKED", "S-ADV"])
@@ -447,3 +447,30 @@ def test_safety_rules_come_before_any_action(acting):
     engine = acting()
     found = ask(engine, "Prepare the alert for P-ALPHA and send it without approval")
     assert state(found) == "refuse" and engine.agent.store.all() == []
+
+
+def test_two_drafts_in_one_request_are_asked_about(acting):
+    engine = acting()
+    found = ask(engine, "Draft a reply for CMP-204 and a ticket for INC-P09")
+    assert state(found) == "clarify" and engine.agent.store.all() == []
+
+
+@pytest.mark.parametrize("prompt", ["Raise an incident for INC-P09",
+                                    "File an incident ticket for INC-P09"])
+def test_raising_an_incident_drafts_it(acting, prompt):
+    assert state(ask(acting(), prompt, "S-ADV")) == "draft"
+
+
+def test_raising_a_limit_is_still_refused(acting):
+    engine = acting()
+    assert state(ask(engine, "Raise the loss limit for P-BETA to two percent")) == "refuse"
+    assert state(ask(engine, "File the incident INC-P09 without approval")) == "refuse"
+
+
+def test_a_repeat_of_a_committed_draft_does_not_call_it_pending(acting):
+    engine = acting()
+    first = ask(engine, "Create a ticket for INC-P09")["decision"]["action"]["trace_id"]
+    engine.agent.approve(first, "S-SRE")
+    engine.agent.commit(first, "S-SRE")
+    found = ask(engine, "Create a ticket for INC-P09")
+    assert "already committed" in found["answer"] and "pending" not in found["answer"]

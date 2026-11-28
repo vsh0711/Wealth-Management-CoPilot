@@ -63,7 +63,7 @@ def test_training_draft_is_balanced_and_not_english(data):
 def test_a_row_without_a_key_fact_line_is_refused(tmp_path):
     for split in ("val", "test"):
         (tmp_path / f"writer_{split}.txt").write_text(
-            f"@ {split} | abstain | z/{split}\nq: x?\ne: -\na: No.\n")
+            f"@ {split} | abstain | z/{split}\nq: x?\ne: -\na: No.\n", encoding="utf-8")
     with pytest.raises(DataError, match="'m:' line"):
         extra.load_rows(tmp_path)
 
