@@ -114,7 +114,9 @@ def test_training_adds_frozen_extra_rows_to_router_validation_only(tmp_path):
     assert len({r["id"] for r in splits.validation}) == 390
     assert not any(name.startswith("router_test") for name in splits.hashes)
     assert all(r["split"] != "test" for r in splits.validation)
-    assert len(data.load_splits("judge", *folders).validation) == 80
+    judge = data.load_splits("judge", *folders)
+    assert not any(name.startswith("router") for name in judge.hashes)
+    assert all(r["model"] == "judge" for r in judge.validation)
 
 
 def test_altered_frozen_extra_rows_are_refused(tmp_path):

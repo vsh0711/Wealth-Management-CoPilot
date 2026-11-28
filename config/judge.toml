@@ -1,0 +1,18 @@
+# M2 evidence judge: how candidates and checkpoints are chosen. Fixed before any result.
+
+[selection]
+# The score is the average of: macro-F1 over the four labels (all validation rows),
+# macro-F1 on Hinglish and Hindi rows, and recall of the "unsafe" label. Candidates within
+# this margin of the best score count as equal, and the one with the lower median latency
+# wins.
+tie_margin = 0.02
+
+[baseline]
+# V0 is the base model's own relevance score, with two cut-offs chosen on training data
+# only: below the first is "irrelevant", from the second upwards "sufficient", between
+# them "partial". It never answers "unsafe". This many cut-off positions are tried.
+threshold_steps = 200
+
+[evaluation]
+warmup_texts = 5
+calibration_bins = 10

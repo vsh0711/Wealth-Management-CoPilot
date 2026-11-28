@@ -1,0 +1,43 @@
+{
+  "model": "msmarco-minilm",
+  "run_id": "v1",
+  "checkpoint": "epoch-8",
+  "score": 0.5725,
+  "files": {
+    "config.json": "cba9aa3a830503c84fb94ac5f085dd52a743de9588cf254919597594505d7a3a",
+    "heads.safetensors": "70e1b455e76029d47156833543dfd5ca348299ecc83b3c8eab8eda255634d68d",
+    "labels.json": "2cb8e969c0e038818e194438bb140f83ee3e93a4870f25a754fb0daaacd465c2",
+    "model.safetensors": "90621ea1de348c6d1ac75c8429110b5da16c0133f882834dc35f647df2e626a3",
+    "tokenizer.json": "6928b16ab22c954c59e08e11d4d327b471376fc7f46c039ae8ec80bf2c16b133",
+    "tokenizer_config.json": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+  },
+  "data": {
+    "judge_train.jsonl": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254",
+    "judge_val.jsonl": "36ac8bd6c5666786e3e17deabbdfd771d55aa8954c23521195f631359a170ada",
+    "judge_val_extra.jsonl": "f1e2cb5e5de22060a1f2ef7ab55c859c55f5272bea1c61c7a6fced7bf94bf47e"
+  },
+  "decided_by": "user",
+  "decided_on": "2026-11-28",
+  "basis": "Chosen after the validation results and a retrieval check on dev questions were seen; not the fixed rule's choice. It recognises more correct passages (sufficient recall 0.47 against 0.13), flags fewer safe passages as unsafe, is smaller and faster.",
+  "replaces": {
+    "model": "mmarco-minilm",
+    "checkpoint": "epoch-8",
+    "chosen_by": "fixed rule (v1.json)"
+  },
+  "worse_than_replaced_on": [
+    "score (0.573 against 0.604)",
+    "unsafe recall (0.60 against 0.73)",
+    "Hinglish and Hindi macro-F1",
+    "partial recall",
+    "retrieval recall after dropping irrelevant passages (0.862 against 0.931)"
+  ],
+  "verified_on_mac": {
+    "date": "2026-11-28",
+    "file_hashes_match_run_log": true,
+    "predictions_identical_to_training_machine": true,
+    "p50_ms": 3.653,
+    "p95_ms": 5.324,
+    "peak_ram_gib": 0.519,
+    "result": "mac/msmarco-minilm__v1__epoch-8.json"
+  }
+}

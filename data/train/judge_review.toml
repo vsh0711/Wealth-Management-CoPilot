@@ -1,7 +1,7 @@
 # Review record for the judge training set. Copied into the manifest.
 human_reviewed = true
 approved_by = "user"
-approved_on = 2026-11-27
-scope = "The user confirmed they reviewed and approved all the data, including this set."
-hindi_check = "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set."
+approved_on = 2026-11-28
+scope = "Earlier approval (judge_review_before_languages.toml) covered 904 rows. On 2026-11-28 the user approved the 240 added Hinglish and Hindi rows, listed in changes_judge_languages.md, and that training may hold a larger non-English share than the held-out sets."
+hindi_check = "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set. No native reader is recorded."
 author = "Invented documents and rows were drafted by the coding assistant."

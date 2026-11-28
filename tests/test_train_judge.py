@@ -183,6 +183,11 @@ def test_documents_vary_in_shape():
     assert min(sizes) <= 8 and max(sizes) >= 45
 
 
-def test_language_share_is_close_to_the_held_out_share():
-    held = [r for r in HELD["judge"] if r["split"] == "test"]
-    assert train.distribution_gap(ROWS, held, "language") <= 0.06
+@pytest.mark.parametrize("split", ("val", "test"))
+def test_training_holds_at_least_the_held_out_share_of_hindi_and_hinglish(split):
+    """Training may hold more of the weaker languages than evaluation, but not less."""
+    held = [r for r in HELD["judge"] if r["split"] == split]
+    share = lambda rows, language: sum(r["language"] == language for r in rows) / len(rows)
+    for language in ("hl", "hi"):
+        assert share(ROWS, language) >= share(held, language) - 0.02, language
+    assert share(ROWS, "en") >= 0.5  # English stays the larger part, as in real use

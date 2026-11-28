@@ -173,9 +173,30 @@ The rule is fixed in `config/router.toml`; the comparison budget is `[compare]` 
 `config/training.toml`. Only validation rows are scored. Losing candidates keep their logs and
 file hashes but not their weights.
 
+## Evidence judge (M2)
+
+Extra judge validation and test rows (80 questions, twice the frozen sets, documents kept on
+their side) are in `data/heldout/extra_judge/`; freeze them after review:
+
+```bash
+uv run python -m copilot.datasets.judge_extra
+```
+
+Train both candidates for the full budget, score the untrained bases (V0) and choose V1:
+
+```bash
+uv run python -m copilot.judge.pipeline
+```
+
+It writes `artifacts/judge_results/`. The rule is in `config/judge.toml`. Results are in
+`eval/judge/`; V1 was chosen by hand, outside the rule (`eval/judge/decision.json`). Fixed rules for
+hostile passages are in `config/safety.toml`; they are a weak second layer beside the judge.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
 - `config/models.toml`: which model fills each role. Change `[active]` to swap one.
 - `config/training.toml`: epochs, checkpoints, learning rates, length limits and smoke sizes.
 - `config/router.toml`: how the router's base model and checkpoint are chosen.
+- `config/judge.toml`: the same for the evidence judge.
+- `config/safety.toml`: fixed rules for hostile passages.

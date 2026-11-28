@@ -1,0 +1,104 @@
+{
+  "winner": "mmarco-minilm",
+  "checkpoint": "epoch-8",
+  "reason": "highest score, more than 0.02 ahead of the next",
+  "tie_margin": 0.02,
+  "ranking": [
+    {
+      "model": "mmarco-minilm",
+      "checkpoint": "epoch-8",
+      "score": 0.6037,
+      "p50_ms": 21.663,
+      "p95_ms": 30.741,
+      "model_bytes": 487675722,
+      "within_margin": true
+    },
+    {
+      "model": "msmarco-minilm",
+      "checkpoint": "epoch-8",
+      "score": 0.5725,
+      "p50_ms": 17.99,
+      "p95_ms": 40.876,
+      "model_bytes": 91583510,
+      "within_margin": false
+    }
+  ],
+  "run_id": "v1",
+  "per_model": {
+    "msmarco-minilm": {
+      "winner": "msmarco-minilm",
+      "checkpoint": "epoch-8",
+      "reason": "highest score, more than 0.02 ahead of the next",
+      "tie_margin": 0.02,
+      "ranking": [
+        {
+          "model": "msmarco-minilm",
+          "checkpoint": "epoch-8",
+          "score": 0.5725,
+          "p50_ms": 17.99,
+          "p95_ms": 40.876,
+          "model_bytes": 91583510,
+          "within_margin": true
+        },
+        {
+          "model": "msmarco-minilm",
+          "checkpoint": "epoch-4",
+          "score": 0.5149,
+          "p50_ms": 22.035,
+          "p95_ms": 33.054,
+          "model_bytes": 91583510,
+          "within_margin": false
+        },
+        {
+          "model": "msmarco-minilm",
+          "checkpoint": "epoch-2",
+          "score": 0.3223,
+          "p50_ms": 23.79,
+          "p95_ms": 36.692,
+          "model_bytes": 91583510,
+          "within_margin": false
+        }
+      ]
+    },
+    "mmarco-minilm": {
+      "winner": "mmarco-minilm",
+      "checkpoint": "epoch-8",
+      "reason": "highest score, more than 0.02 ahead of the next",
+      "tie_margin": 0.02,
+      "ranking": [
+        {
+          "model": "mmarco-minilm",
+          "checkpoint": "epoch-8",
+          "score": 0.6037,
+          "p50_ms": 21.663,
+          "p95_ms": 30.741,
+          "model_bytes": 487675722,
+          "within_margin": true
+        },
+        {
+          "model": "mmarco-minilm",
+          "checkpoint": "epoch-4",
+          "score": 0.4278,
+          "p50_ms": 22.094,
+          "p95_ms": 31.899,
+          "model_bytes": 487675722,
+          "within_margin": false
+        },
+        {
+          "model": "mmarco-minilm",
+          "checkpoint": "epoch-2",
+          "score": 0.2901,
+          "p50_ms": 21.935,
+          "p95_ms": 34.623,
+          "model_bytes": 487675722,
+          "within_margin": false
+        }
+      ]
+    }
+  },
+  "data": {
+    "judge_train.jsonl": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254",
+    "judge_val.jsonl": "36ac8bd6c5666786e3e17deabbdfd771d55aa8954c23521195f631359a170ada",
+    "judge_val_extra.jsonl": "f1e2cb5e5de22060a1f2ef7ab55c859c55f5272bea1c61c7a6fced7bf94bf47e"
+  }
+}

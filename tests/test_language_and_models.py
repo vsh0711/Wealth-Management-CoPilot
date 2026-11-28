@@ -56,7 +56,7 @@ def test_prefixes_follow_the_registry():
     ('revision = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"', 'revision = "main"', "pinned"),
     ('loader = "mean_pool_embedder"', 'loader = "cross_encoder"', "embedders only"),
     ('loader = "cross_encoder"', 'loader = "mean_pool_embedder"', "embedders only"),
-    ('judge = "mmarco-minilm"', 'judge = "minilm-embed"', "registered for embedder"),
+    ('judge = "msmarco-minilm"', 'judge = "minilm-embed"', "registered for embedder"),
 ])
 def test_bad_embedder_config(tmp_path, old, new, message):
     text = paths.MODELS_FILE.read_text(encoding="utf-8")

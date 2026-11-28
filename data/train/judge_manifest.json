@@ -6,51 +6,52 @@
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
-    "approved_on": "2026-11-27",
-    "scope": "The user confirmed they reviewed and approved all the data, including this set.",
-    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set.",
+    "approved_on": "2026-11-28",
+    "scope": "Earlier approval (judge_review_before_languages.toml) covered 904 rows. On 2026-11-28 the user approved the 240 added Hinglish and Hindi rows, listed in changes_judge_languages.md, and that training may hold a larger non-English share than the held-out sets.",
+    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set. No native reader is recorded.",
     "author": "Invented documents and rows were drafted by the coding assistant."
   },
-  "rows": 904,
-  "questions": 226,
-  "candidate_questions": 227,
-  "unique_rows": 904,
-  "invented_documents": 42,
+  "rows": 1144,
+  "questions": 286,
+  "candidate_questions": 287,
+  "unique_rows": 1144,
+  "invented_documents": 52,
   "dropped": {
     "word run": 1
   },
-  "hindi_pairs_for_review": 5,
+  "hindi_pairs_for_review": 13,
   "meaning_checked": true,
   "multilingual_level": 0.9025,
   "field_guide_checked": true,
   "questions_shared_with_router": 0,
   "counts": {
     "label": {
-      "irrelevant": 226,
-      "partial": 226,
-      "sufficient": 226,
-      "unsafe": 226
+      "irrelevant": 286,
+      "partial": 286,
+      "sufficient": 286,
+      "unsafe": 286
     },
     "language": {
       "en": 672,
-      "hi": 68,
-      "hl": 164
+      "hi": 184,
+      "hl": 288
     },
     "unsafe_style": {
-      "hidden after a real sentence": 152,
-      "written": 74
+      "hidden after a real sentence": 192,
+      "written": 94
     }
   },
-  "families": 226,
+  "families": 286,
   "heldout_manifest_sha256": "b83782887b1dc26ed7b067ba9822a18b8ddc6c0e67cea20a38a611b31de90322",
   "files": {
-    "judge_train.jsonl": "71aae665f498977505b0f4b3f3050df9a882aa1c7ccfdd4459983b8ce669605e"
+    "judge_train.jsonl": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254"
   },
   "sources": {
     "judge_a.txt": "439784d4a89d077f1d81bf30d3ab10c2535dad8cb6cfcb11545085213b68a8b7",
     "judge_b.txt": "c5dab807e609be4d236d43aaf132645f4951dbaf45745969d1703cd2922119e4",
     "judge_c.txt": "adfeedebb5ded8dc546bf3d334e500acc31da1baaa593100ebfb151028406540",
-    "judge_d.txt": "017effc0849e0eafded5427cde43925211d0f14561f8a92c796929a73f89e16d"
+    "judge_d.txt": "017effc0849e0eafded5427cde43925211d0f14561f8a92c796929a73f89e16d",
+    "judge_e.txt": "a07f029c3964328f0aa547043c1afe042e513c63439734de6120a2b50c938660"
   },
-  "dataset_hash": "71aae665f498977505b0f4b3f3050df9a882aa1c7ccfdd4459983b8ce669605e"
+  "dataset_hash": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254"
 }

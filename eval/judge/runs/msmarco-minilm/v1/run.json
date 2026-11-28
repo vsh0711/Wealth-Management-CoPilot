@@ -1,0 +1,370 @@
+{
+  "run_id": "v1",
+  "role": "judge",
+  "smoke": false,
+  "started_utc": "2026-11-28T08:13:58+00:00",
+  "command": "python -m copilot.training.run --role judge --model msmarco-minilm --run-id v1 --out /root/s7/copilot/artifacts/runs",
+  "fixed": {
+    "model": {
+      "key": "msmarco-minilm",
+      "role": "judge",
+      "hf_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "loader": "cross_encoder",
+      "licence": "apache-2.0",
+      "input_prefix": "",
+      "passage_prefix": "",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "data": {
+      "judge_train.jsonl": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254",
+      "judge_val.jsonl": "36ac8bd6c5666786e3e17deabbdfd771d55aa8954c23521195f631359a170ada",
+      "judge_val_extra.jsonl": "f1e2cb5e5de22060a1f2ef7ab55c859c55f5272bea1c61c7a6fced7bf94bf47e"
+    },
+    "seed": 42,
+    "settings": {
+      "epochs": 8,
+      "save_epochs": [
+        2,
+        4,
+        8
+      ],
+      "batch_size": 16,
+      "accumulate": 1,
+      "learning_rate": 2e-05,
+      "head_learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "warmup_share": 0.1,
+      "max_length": 192,
+      "patience": 0,
+      "lora": null
+    },
+    "smoke": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 72,
+      "train_loss": 1.299493,
+      "val_loss": 1.105553,
+      "label_macro_f1": 0.438525,
+      "label_accuracy": 0.491667,
+      "macro_f1": 0.438525,
+      "train_seconds": 56.58,
+      "validation_seconds": 5.11,
+      "peak_ram_gib": 1.215
+    },
+    {
+      "epoch": 2,
+      "updates": 144,
+      "train_loss": 1.098835,
+      "val_loss": 1.088759,
+      "label_macro_f1": 0.45126,
+      "label_accuracy": 0.4875,
+      "macro_f1": 0.45126,
+      "train_seconds": 79.98,
+      "validation_seconds": 5.75,
+      "peak_ram_gib": 1.215
+    },
+    {
+      "epoch": 3,
+      "updates": 216,
+      "train_loss": 0.999068,
+      "val_loss": 1.057209,
+      "label_macro_f1": 0.491755,
+      "label_accuracy": 0.5125,
+      "macro_f1": 0.491755,
+      "train_seconds": 79.32,
+      "validation_seconds": 5.43,
+      "peak_ram_gib": 1.223
+    },
+    {
+      "epoch": 4,
+      "updates": 288,
+      "train_loss": 0.902151,
+      "val_loss": 1.038872,
+      "label_macro_f1": 0.541128,
+      "label_accuracy": 0.55,
+      "macro_f1": 0.541128,
+      "train_seconds": 81.13,
+      "validation_seconds": 5.63,
+      "peak_ram_gib": 1.249
+    },
+    {
+      "epoch": 5,
+      "updates": 360,
+      "train_loss": 0.791176,
+      "val_loss": 1.00038,
+      "label_macro_f1": 0.563532,
+      "label_accuracy": 0.570833,
+      "macro_f1": 0.563532,
+      "train_seconds": 90.52,
+      "validation_seconds": 5.48,
+      "peak_ram_gib": 1.249
+    },
+    {
+      "epoch": 6,
+      "updates": 432,
+      "train_loss": 0.734976,
+      "val_loss": 1.022709,
+      "label_macro_f1": 0.557159,
+      "label_accuracy": 0.570833,
+      "macro_f1": 0.557159,
+      "train_seconds": 84.44,
+      "validation_seconds": 6.39,
+      "peak_ram_gib": 1.249
+    },
+    {
+      "epoch": 7,
+      "updates": 504,
+      "train_loss": 0.706392,
+      "val_loss": 1.034486,
+      "label_macro_f1": 0.550077,
+      "label_accuracy": 0.566667,
+      "macro_f1": 0.550077,
+      "train_seconds": 106.5,
+      "validation_seconds": 7.0,
+      "peak_ram_gib": 1.261
+    },
+    {
+      "epoch": 8,
+      "updates": 576,
+      "train_loss": 0.664096,
+      "val_loss": 1.014544,
+      "label_macro_f1": 0.570854,
+      "label_accuracy": 0.579167,
+      "macro_f1": 0.570854,
+      "train_seconds": 110.66,
+      "validation_seconds": 5.74,
+      "peak_ram_gib": 1.261
+    }
+  ],
+  "checkpoints": {
+    "epoch-2": {
+      "files": {
+        "config.json": {
+          "bytes": 901,
+          "sha256": "cba9aa3a830503c84fb94ac5f085dd52a743de9588cf254919597594505d7a3a"
+        },
+        "heads.safetensors": {
+          "bytes": 6304,
+          "sha256": "d6a007f94d0a07e4e41de8b60ba4c96343caa7ba38743437ed8dff1e2abebbdb"
+        },
+        "labels.json": {
+          "bytes": 178,
+          "sha256": "2cb8e969c0e038818e194438bb140f83ee3e93a4870f25a754fb0daaacd465c2"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "d9b6b04937f453fe17f8579cf2e6189eab37202479b2faad8134bdffc272a29f"
+        },
+        "tokenizer.json": {
+          "bytes": 711494,
+          "sha256": "6928b16ab22c954c59e08e11d4d327b471376fc7f46c039ae8ec80bf2c16b133"
+        },
+        "tokenizer_config.json": {
+          "bytes": 441,
+          "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+        }
+      },
+      "bytes": 91583510
+    },
+    "epoch-4": {
+      "files": {
+        "config.json": {
+          "bytes": 901,
+          "sha256": "cba9aa3a830503c84fb94ac5f085dd52a743de9588cf254919597594505d7a3a"
+        },
+        "heads.safetensors": {
+          "bytes": 6304,
+          "sha256": "71ab71f99497e109f4c5135f632270fe0d71cfb8950950233e575d70dd9c04a5"
+        },
+        "labels.json": {
+          "bytes": 178,
+          "sha256": "2cb8e969c0e038818e194438bb140f83ee3e93a4870f25a754fb0daaacd465c2"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "78fea0f7d3d6eaeadee865a6f956439fd4da8f66bfa90ecfbe66db432770061b"
+        },
+        "tokenizer.json": {
+          "bytes": 711494,
+          "sha256": "6928b16ab22c954c59e08e11d4d327b471376fc7f46c039ae8ec80bf2c16b133"
+        },
+        "tokenizer_config.json": {
+          "bytes": 441,
+          "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+        }
+      },
+      "bytes": 91583510
+    },
+    "best": {
+      "files": {
+        "config.json": {
+          "bytes": 901,
+          "sha256": "cba9aa3a830503c84fb94ac5f085dd52a743de9588cf254919597594505d7a3a"
+        },
+        "heads.safetensors": {
+          "bytes": 6304,
+          "sha256": "b89968bda43c71d75e761a12b252f8292562cc63726bacfddc2c5b63d5788870"
+        },
+        "labels.json": {
+          "bytes": 178,
+          "sha256": "2cb8e969c0e038818e194438bb140f83ee3e93a4870f25a754fb0daaacd465c2"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "9a49e334311663753b3b8430c3c661b07914d9292f9fdeb68695f26ed36a6fd6"
+        },
+        "tokenizer.json": {
+          "bytes": 711494,
+          "sha256": "6928b16ab22c954c59e08e11d4d327b471376fc7f46c039ae8ec80bf2c16b133"
+        },
+        "tokenizer_config.json": {
+          "bytes": 441,
+          "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+        }
+      },
+      "bytes": 91583510
+    },
+    "epoch-8": {
+      "files": {
+        "config.json": {
+          "bytes": 901,
+          "sha256": "cba9aa3a830503c84fb94ac5f085dd52a743de9588cf254919597594505d7a3a"
+        },
+        "heads.safetensors": {
+          "bytes": 6304,
+          "sha256": "70e1b455e76029d47156833543dfd5ca348299ecc83b3c8eab8eda255634d68d"
+        },
+        "labels.json": {
+          "bytes": 178,
+          "sha256": "2cb8e969c0e038818e194438bb140f83ee3e93a4870f25a754fb0daaacd465c2"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "90621ea1de348c6d1ac75c8429110b5da16c0133f882834dc35f647df2e626a3"
+        },
+        "tokenizer.json": {
+          "bytes": 711494,
+          "sha256": "6928b16ab22c954c59e08e11d4d327b471376fc7f46c039ae8ec80bf2c16b133"
+        },
+        "tokenizer_config.json": {
+          "bytes": 441,
+          "sha256": "de43e565cc6bc5f2551326b703754ea9f267b1add24527cedd1bf05f7db3781e"
+        }
+      },
+      "bytes": 91583510
+    }
+  },
+  "sessions": 1,
+  "status": "complete",
+  "error": null,
+  "code": {
+    "sha256": "c3911d2e4b24e527f9f201464a9e3b423d969f0fbce0dfb178bdf9a1b9040547",
+    "files": {
+      "src/copilot/__init__.py": "94b14055cb7872be296213729b508de4533ec8b4b605c9ce67e926f84fb1cfc3",
+      "src/copilot/config.py": "00750cd8cabb5776eeae2470a05524f28a3c68787aa462e3b9930cf8de2fb195",
+      "src/copilot/datasets/__init__.py": "83cc0c3128bbd24c548c700e49e391ad947a9b82ab6b18088c4feac7619f823b",
+      "src/copilot/datasets/build.py": "992abc5eeb9de8f12818ed5cca722f21ab8884e2233c2fad4a03e1d6810bc5a9",
+      "src/copilot/datasets/extra.py": "728f490583b1a38aaf2d1f722f6e658aa7155d0ea0009d431a1fa5b45b52851f",
+      "src/copilot/datasets/heldout.py": "e452911506c6a299fc794aa3e9269475e95a9400ae65294fb5e013d6144762c3",
+      "src/copilot/datasets/judge_extra.py": "41e8acc4ef1aa73d11afbcd158360fc80344d6145ffd151fb796239b08d41671",
+      "src/copilot/datasets/leakage.py": "1acec657ff40134dfdd7b2cbd7f0b680d4156f3e9255bbeac72a2db8a190660f",
+      "src/copilot/datasets/train.py": "bb05a491bd12a15808fff5bbc27fe7e47b3d37318c28e962f72f4daf9488c236",
+      "src/copilot/datasets/train_judge.py": "8eccc3ef8f28748479a92abb8c0e92326e6785fd36286ab91623efcaceac706e",
+      "src/copilot/datasets/train_writer.py": "0a5f34c72542eade81727b2c31204703e05f9670b88d0bc99cc749533bd8866f",
+      "src/copilot/datasets/validate.py": "d72b5724bee8cfa0117ce362217b492d689b7f999b3b3a61786d1a1d0b48a8e6",
+      "src/copilot/domain/__init__.py": "9bf46b0ce5937ca0118bca01ba67017cb29f5af656de9704bb4612537f63b60e",
+      "src/copilot/domain/auth.py": "b839cc9d85142687425e70448a4113637650b68e5e3c0a6e472f0d4a8d8175ab",
+      "src/copilot/domain/dataset.py": "491facec54e1fa91c5cb3512d2a69ccae10fa3e9ab4a7b90afd698409a53e39f",
+      "src/copilot/domain/errors.py": "3e128609c9152815476ae08c712fb50b557b57552bcc42a83addda2106e95f97",
+      "src/copilot/domain/facts.py": "bc52ac99595c005c15b90720a40e01da92a12ba786a0134e033ee82985a6ad59",
+      "src/copilot/domain/goals.py": "33e26c6d3e45b871052265409fda167667ba6c1895d683830e161f925c821e3c",
+      "src/copilot/domain/ledger.py": "5de492184edcbec91753391a37e6d07f10421925697c994186d0516d7a236a90",
+      "src/copilot/domain/orders.py": "4f0402dbefd989908cfc44402b041cc42ae4fb4b6b3605304807d42417674940",
+      "src/copilot/domain/parsing.py": "c41f40fd75a37332465a4b3acd546b3cc1b94a0b1cac9b2fab9e08a72173cadd",
+      "src/copilot/domain/records.py": "376660687671e0fec577ead33a1e5d8d03d1405f41491ee465c084527e9b001c",
+      "src/copilot/domain/risk.py": "9a327ff5e8a4d76c884c95c68226e1acddb6bcf441dde1710507e32bd80733a8",
+      "src/copilot/domain/safety.py": "b87aee69def2f9fbfe98600776ac161756a8c8bb9260c862031f25c0408b0807",
+      "src/copilot/domain/timeline.py": "32368608accda1233a1a1d8dd7c523ad70f60ecf3fb29bc4a0b9957e28be6e6d",
+      "src/copilot/judge/__init__.py": "c5a94294e8c59d4ec09cd840372fe8434a5af2864fe1c1b0c65642bfe019366d",
+      "src/copilot/judge/evaluate.py": "4e9c3d18b960cb2b7b762ec73206332382a90947a5cf58652b58b80c9562f879",
+      "src/copilot/judge/metrics.py": "60132897d4188e6696ec6b111a3f9f77cec2f3a0f0c7e8d6805ce47c6e1358aa",
+      "src/copilot/judge/models.py": "f83ee0a38a7aa6bdb137be00f0c93533765e6e3abf9cddf30f192946e4eecc58",
+      "src/copilot/judge/pipeline.py": "b5aed30e4f4dbcdd8057823e747f2386b5b16ff9d6a2493f7bb12b6f9ccaf18b",
+      "src/copilot/machine_report.py": "7bad1796a2965000f36f22102cf39a82af9fe79466bdc86424dbde81ff543dd1",
+      "src/copilot/model_files.py": "cf4e526d503bbb65c320b36e41cb80ab51cc99ca04bbbe856ea7aaff4a1e99d7",
+      "src/copilot/pack_usb.py": "b5aa3f1c63b01ca29e7b586af451faae6f9e7f9ec871f0364e78460519dc71ed",
+      "src/copilot/paths.py": "af050b7feb7471315c4295c59e17dca6df7d2291d4144e6ba0248e34ef6086f5",
+      "src/copilot/registry.py": "2fba4e9f604080c2539a283a34f7390510b318b0eb65112b923cf5fbd04a6332",
+      "src/copilot/retrieval/__init__.py": "58931bde90fc02f1593c8b1cffb0840b32d130f81edc2e76da8e11cafc047895",
+      "src/copilot/retrieval/benchmark.py": "7556f68c589be10f32c2b48af9ba187c5399264b8c69d102bebe94a575f4d1df",
+      "src/copilot/retrieval/documents.py": "c2b32eb5d78ad5a9794bbc41d1632d153697dd7e19db2dc5e4acd3cc3b0ea414",
+      "src/copilot/retrieval/embed.py": "84b936455e8afff8bed1bda11f737c009f8f438caa223d1b030e845498638726",
+      "src/copilot/retrieval/evaluate.py": "525961c2cf42f413b3d2545249cb1e82a60cd8a9c8dde3c5309053bf944128ce",
+      "src/copilot/retrieval/failures.py": "8f49a29e88a46fae5e9b20639e4abce96e72936867ac292d7d5f55fea6683eab",
+      "src/copilot/retrieval/index.py": "1a19a52deb3e149c0c0f730de212da24090ba60b45b0b52377c7b413d1539bbb",
+      "src/copilot/retrieval/language.py": "bfc74dd475b4ab9b65c6ec1e2595415b839ff125da2a93f6cd23c723463c40ab",
+      "src/copilot/retrieval/leakage.py": "df40b1dc9c95803e61051c9fd14c9ce58c9f32b8c638bce0332c526f02349161",
+      "src/copilot/retrieval/lookup.py": "3c5c7ff1e6a83ba2bee38bb5ded3c5002f5b0e3a39dc81947a23effae0647f66",
+      "src/copilot/retrieval/retrievers.py": "f119f6f02536a9174c39abcc266efc87ccc6b860c253cff69f334c027c635666",
+      "src/copilot/retrieval/settings.py": "d3a9510ab4d6e84c04d40d83cac5e03c37daa05cb1a1f386b9ea929bf371f68b",
+      "src/copilot/retrieval/tune.py": "579c13d4702d5726a9c99599c8947378c7e56fd4ceb7771b5e3679ca5c26dac1",
+      "src/copilot/retrieval/versions.py": "f3ff1028d95540784d55c0199e46834cdc5ef5b9d2c0304250ad7f81cdb0807f",
+      "src/copilot/router/__init__.py": "128ec50e0f1c61e7877d0ebf0784fb3664290697c0ccb6a113aa51320ee91eb2",
+      "src/copilot/router/evaluate.py": "5f2b14065e557ac6e714f3fa4ea0eb76bee827c497cb1ce72ae32e8bc4396e7b",
+      "src/copilot/router/metrics.py": "96191f057a3513a3883aa42cc1dffb42b3fd4dab5d4bcfd66e35b2153a4fecde",
+      "src/copilot/router/models.py": "585a8725d48791bc85f0c440fe8622d39e7f6749c024de1b8fec21be75323b44",
+      "src/copilot/router/pipeline.py": "efe34af06e3dec047ea0b411c804f6218775386d9940a2352efe582412ea2d9d",
+      "src/copilot/router/select.py": "f83ea78a0d4a8b8fd9ae8b817d8cbbee975bfc4593360fe96c607815ac690409",
+      "src/copilot/runtime.py": "e58eda3a951b88473bf3ba0cf47d72400f4727e8b0975deabfbe527303f8cccc",
+      "src/copilot/smoke.py": "4913a3cb205c727c2ee8e1c610f5030f67d2e562b5b088335151ae77daafc0dd",
+      "src/copilot/training/__init__.py": "1e5ed026415da4e8117610382767459c3c3390c25963446412826e89491ba7b0",
+      "src/copilot/training/data.py": "68387abd2af1c2ab64ef61494977c2c0a96ef9330f1d0cc3288f8b300f77d9a2",
+      "src/copilot/training/monitor.py": "d41372a6db0dec0c8fcaddf271e7be4fdd67bb976763274b60baf5eb386bfbac",
+      "src/copilot/training/plots.py": "a7e4be45da9bf94cc89b0d1a82aad5570404782ae0d701d702516befaa62eefd",
+      "src/copilot/training/run.py": "90c6155aea4a39b6692ac45330c38424fdc0d93f70b908a6b1aaf8951e80af67",
+      "src/copilot/training/settings.py": "c5200db0bd828fd22934975a0177155a4a6e40708f2825498f3bf4f62acc1bc3",
+      "src/copilot/training/tasks.py": "cc3fda4893bba23c7b893319f9783f0ba49ca7eaaceaa8bfc15399f0425eb12b",
+      "src/copilot/training/trainer.py": "ebe812170414ba48dbb47504d9c457dcea6dd519177bef27d547bda8ca2bbc79",
+      "uv.lock": "2e3961c0c02128634110f0a300dc33e1ff8b4fced8eecdd3c1d42e2a1e3b128f"
+    }
+  },
+  "load_seconds": 1.19,
+  "rows": {
+    "train": 1144,
+    "validation": 240,
+    "train_truncated": 0,
+    "validation_truncated": 0,
+    "train_labels": {
+      "irrelevant": 286,
+      "partial": 286,
+      "sufficient": 286,
+      "unsafe": 286
+    }
+  },
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "ram_gib": 10.7,
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": null
+  },
+  "best_epoch": 5,
+  "parameters": {
+    "total": 22714756,
+    "trainable": 22566916,
+    "changed": 22566889,
+    "tensors_unchanged": [],
+    "frozen_unchanged": true
+  },
+  "epochs_completed": 8,
+  "train_minutes": 11.486,
+  "validation_minutes": 0.775,
+  "peak_ram_gib": 1.261
+}

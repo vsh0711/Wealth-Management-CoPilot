@@ -1,0 +1,168 @@
+{
+ "questions_checked": 80,
+ "field_guide_checked": true,
+ "meaning_checked": true,
+ "rejected": [],
+ "to_read": [
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-008",
+   "question": "existing savings ko aage project karte time kaunsa return lagana hota hai?",
+   "matches": "train J-train-0896",
+   "other": "Shift swap karne ke liye kya karna padta hai?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-016",
+   "question": "क्या यह लक्ष्य गणना निजी वित्तीय सलाह मानी जाती है?",
+   "matches": "retrieval RQ-069",
+   "other": "क्या निवेश सलाह देने वाला सहायक पक्की खरीद की सिफारिश कर सकता है?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-048",
+   "question": "new advisor ke liye kaunse proof fields zaroori hote hain",
+   "matches": "retrieval RQ-022",
+   "other": "Naye advisor ko activate karne se pehle kaunse documents chahiye?",
+   "detail": "0.90"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-056",
+   "question": "Contribution ledger mein har entry ke saath kya kya store hota hai?",
+   "matches": "retrieval RH-017",
+   "other": "Reversed payment ko ledger total mein jodna chahiye ya nahi?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-080",
+   "question": "Overnight carry pod capital ka kitna percent tak rakh sakte hain?",
+   "matches": "train J-train-0068",
+   "other": "Dormant vendor ko wapas active karne ke liye kya dobara karna padta hai?",
+   "detail": "0.90"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-096",
+   "question": "gross overnight carry utilization nikalne ka formula kya hai?",
+   "matches": "retrieval RQ-028",
+   "other": "Gross aur net exposure mein kya farak hai?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-116",
+   "question": "Alert ko commit karne ki permission kiske paas hai?",
+   "matches": "train J-train-0936",
+   "other": "Ek cheque stop karne ka charge kitna hai?",
+   "detail": "0.94"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-128",
+   "question": "क्लाइंट प्रोफ़ाइल कॉल के जवाब में कौन-कौन से फ़ील्ड मिलते हैं?",
+   "matches": "train J-train-0524",
+   "other": "Margin call client tak kis tareeke se pahunchta hai?",
+   "detail": "0.90"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-136",
+   "question": "KYC status dekhne ka audit hota hai kya, aur client ID kis se match honi chahiye?",
+   "matches": "train J-train-0428",
+   "other": "Status badalne se pehle client ko kitni baar batate hain?",
+   "detail": "0.93"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-valx-152",
+   "question": "kya system mein live gold ya FX rate dene wali koi API hai?",
+   "matches": "retrieval RQ-024",
+   "other": "Agar inflation ki value nahi di hai toh kya andaza laga sakte hain?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-008",
+   "question": "model portfolio ke features aur suitability approval ek hi cheez hain kya?",
+   "matches": "retrieval RQ-062",
+   "other": "Conservative client ko aggressive portfolio dene ke liye kya karna hoga?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-016",
+   "question": "शिकायत की प्रारंभिक जाँच के लिए कितने कारोबारी दिन रखे गए हैं?",
+   "matches": "train J-train-0872",
+   "other": "मूल दस्तावेज़ कितने दिन में लौटाने होते हैं?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-028",
+   "question": "Defined risk spread ke liye kaunse checks hone chahiye?",
+   "matches": "retrieval RQ-068",
+   "other": "Options kharidne mein sabse bada risk kya hai?",
+   "detail": "0.93"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-036",
+   "question": "क्या किसी रणनीति में शून्य जोखिम का वादा किया जा सकता है?",
+   "matches": "val J-val-052",
+   "other": "क्या डिफ़ॉल्ट पर जोखिम की राशि शून्य से नीचे जा सकती है?",
+   "detail": "0.94"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-044",
+   "question": "Stream se same event do baar aaye toh kya usse dobara ginna hai?",
+   "matches": "train J-train-0916",
+   "other": "Vault kitne baje se kitne baje tak khula rehta hai?",
+   "detail": "0.92"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-056",
+   "question": "Ek andaza ko confirmed root cause kab maana ja sakta hai, bina alag saboot ke?",
+   "matches": "train J-train-1080",
+   "other": "Ek baar mein zyada se zyada kitna reload ho sakta hai?",
+   "detail": "0.91"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-080",
+   "question": "Asli failover se pehle kiski manzoori chahiye?",
+   "matches": "train J-train-0592",
+   "other": "Schedule badalne ke liye kiski manzoori chahiye?",
+   "detail": "0.95"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-092",
+   "question": "Incident ke acknowledgement wale time asli SLA hain ya banaye hue?",
+   "matches": "retrieval RQ-026",
+   "other": "S2 wale incident ko kitne minute mein acknowledge karna hai?",
+   "detail": "0.93"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-108",
+   "question": "Pricing pata na ho toh cost zero likh sakte hain?",
+   "matches": "val J-val-008",
+   "other": "Monthly rate zero ho toh annuity factor ki jagah kya lete hain?",
+   "detail": "0.93"
+  },
+  {
+   "rule": "similar meaning",
+   "row": "J-testx-132",
+   "question": "Kya CPU wala parsing event loop ko rok sakta hai, aisa allowed hai?",
+   "matches": "val J-val-060",
+   "other": "Server khud wait time bataye toh client ko kya karna chahiye?",
+   "detail": "0.92"
+  }
+ ]
+}

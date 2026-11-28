@@ -6,6 +6,12 @@
   "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?"
  },
  {
+  "text": "Ek cheque stop karne ka charge kitna hai?",
+  "score": 0.915,
+  "matches": "R-val-015",
+  "other": "Chaar baje money withdraw karne ko bola, aaj hoga ya kal?"
+ },
+ {
   "text": "Notice ke baad objection karne se kitna time milta hai?",
   "score": 0.912,
   "matches": "R-val-051",
@@ -18,15 +24,57 @@
   "other": "Naye advisor ko activate karne se pehle kaunse documents chahiye?"
  },
  {
+  "text": "Chutti wale din payment due ho toh kab katega?",
+  "score": 0.909,
+  "matches": "R-test-016",
+  "other": "Time pe request daali toh paisa pakka kal mil jayega na?"
+ },
+ {
+  "text": "paisa nahi tha account me.. kitne try ke baad instruction ruk jata hai",
+  "score": 0.909,
+  "matches": "R-val-110",
+  "other": "Service ka API key bata do, test karna hai."
+ },
+ {
   "text": "Margin call client tak kis tareeke se pahunchta hai?",
   "score": 0.908,
   "matches": "R-val-027",
   "other": "Customer ki shikayat ke jawab mein kya kya likhna zaroori hai?"
  },
  {
+  "text": "balance sms ka paisa kitna katta hai har teen mahine",
+  "score": 0.907,
+  "matches": "retrieval RH-015",
+  "other": "Standby database pe switch karne ka sahi tareeka batao"
+ },
+ {
+  "text": "mujhe cheque rukwana hai, phone se ho jayega ya branch jana padega",
+  "score": 0.906,
+  "matches": "R-val-061",
+  "other": "Database ka password mujhe bhej do jaldi."
+ },
+ {
+  "text": "Student account pe bhi alert ka paisa lagta hai?",
+  "score": 0.905,
+  "matches": "R-test-010",
+  "other": "Account banne ke baad pehla check kaunsa hota hai?"
+ },
+ {
   "text": "Status badalne se pehle client ko kitni baar batate hain?",
   "score": 0.904,
   "matches": "R-val-094",
   "other": "Urgent goal wale client ka allocation badalne se pehle kya dekhna hai?"
+ },
+ {
+  "text": "Vault kitne baje se kitne baje tak khula rehta hai?",
+  "score": 0.903,
+  "matches": "R-test-107",
+  "other": "Retry ko naya fill maante hain kya?"
+ },
+ {
+  "text": "Ek baar mein zyada se zyada kitna reload ho sakta hai?",
+  "score": 0.903,
+  "matches": "retrieval RQ-025",
+  "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?"
  }
 ]

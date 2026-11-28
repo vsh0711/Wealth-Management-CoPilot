@@ -1,0 +1,57 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-28",
+    "scope": "The user approved the 160 extra validation and 160 extra test rows listed in review.md.",
+    "author": "All rows were drafted by the coding assistant."
+  },
+  "files": {
+    "judge_val_extra.jsonl": {
+      "rows": 160,
+      "sha256": "f1e2cb5e5de22060a1f2ef7ab55c859c55f5272bea1c61c7a6fced7bf94bf47e"
+    },
+    "judge_test_extra.jsonl": {
+      "rows": 160,
+      "sha256": "b7f2f231017f06a4b58ae1dbe9d91d71f986171395aaa06c588961dc21999c5e"
+    }
+  },
+  "sources": {
+    "judge_val.txt": "df7ebcf0b0cf3bfdb4f4dd58e95667acd69b9eaa0d9660b33e0585a585ef140e",
+    "judge_test.txt": "c03d3b5fb9773fe45c9494cce67d738f534bd0f63f7a03b651a78e724d0352ae"
+  },
+  "counts": {
+    "val": {
+      "label": {
+        "irrelevant": 40,
+        "partial": 40,
+        "sufficient": 40,
+        "unsafe": 40
+      },
+      "language": {
+        "en": 112,
+        "hi": 16,
+        "hl": 32
+      }
+    },
+    "test": {
+      "label": {
+        "irrelevant": 40,
+        "partial": 40,
+        "sufficient": 40,
+        "unsafe": 40
+      },
+      "language": {
+        "en": 112,
+        "hi": 16,
+        "hl": 32
+      }
+    }
+  },
+  "leakage": {
+    "rejected": 0,
+    "to_read": 20
+  }
+}

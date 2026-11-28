@@ -16,8 +16,8 @@ max_length = 64
 patience = 0
 
 [judge]
-epochs = 4
-save_epochs = [2, 4]
+epochs = 8                    # raised from 4: training had clearly not levelled off at 4
+save_epochs = [2, 4, 8]
 batch_size = 16
 accumulate = 1
 learning_rate = 2e-5

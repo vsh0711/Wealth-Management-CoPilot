@@ -74,7 +74,7 @@ def test_shipped_settings_load(role):
 
 def test_shipped_settings_match_the_approved_choices():
     assert load_role("router").save_epochs == (3, 5, 10)
-    assert load_role("judge").save_epochs == (2, 4)
+    assert load_role("judge").save_epochs == (2, 4, 8)
     writer = load_role("writer")
     assert (writer.save_epochs, writer.lora.rank, writer.max_length) == ((2, 4), 16, 768)
 

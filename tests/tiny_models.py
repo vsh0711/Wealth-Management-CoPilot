@@ -3,7 +3,8 @@
 import json
 
 from tokenizers import Tokenizer, models, pre_tokenizers, processors
-from transformers import BertConfig, BertModel, LlamaConfig, LlamaForCausalLM
+from transformers import BertConfig, BertForSequenceClassification, BertModel, LlamaConfig
+from transformers import LlamaForCausalLM
 from transformers import PreTrainedTokenizerFast
 
 SPECIAL = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[EOS]"]
@@ -47,3 +48,14 @@ def decoder(folder, texts: list[str]):
 
 def all_texts(rows: list[dict]) -> list[str]:
     return [json.dumps(row, ensure_ascii=False) for row in rows]
+
+
+def cross_encoder(folder, texts: list[str]):
+    """A tiny question-and-passage scorer with one relevance output, as the real bases have."""
+    built = tokenizer(texts, pairs=True)
+    config = BertConfig(vocab_size=len(built), hidden_size=16, num_hidden_layers=1,
+                        num_attention_heads=2, intermediate_size=32,
+                        max_position_embeddings=512, num_labels=1)
+    BertForSequenceClassification(config).save_pretrained(folder)
+    built.save_pretrained(folder)
+    return folder
