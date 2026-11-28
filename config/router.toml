@@ -1,0 +1,16 @@
+# M1 router: how candidates and checkpoints are chosen. Fixed before any result was seen.
+
+[selection]
+# The score is the average of (mean macro-F1 over the four labels, all validation rows) and
+# (intent macro-F1 on Hinglish and Hindi rows). Candidates within this margin of the best
+# score count as equal, and the one with the lower median latency wins.
+tie_margin = 0.02
+
+[baseline]
+# V0 compares each utterance with each label description. This scale turns cosine
+# similarities into probabilities; it does not change which label is picked.
+similarity_scale = 20.0
+
+[evaluation]
+warmup_texts = 5          # run before timing, so loading effects are not measured
+calibration_bins = 10

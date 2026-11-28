@@ -125,13 +125,39 @@ CHECKS: tuple[tuple[str, Callable[[], str]], ...] = (
 )
 
 
+CPUINFO = Path("/proc/cpuinfo")
+
+
+def _linux_cpu() -> str:
+    for line in CPUINFO.read_text(encoding="utf-8", errors="replace").splitlines():
+        key, _, value = line.partition(":")
+        if key.strip() == "model name":
+            return value.strip()
+    return ""
+
+
+def _windows_cpu() -> str:
+    import winreg
+
+    key = r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+    with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key) as handle:
+        return str(winreg.QueryValueEx(handle, "ProcessorNameString")[0]).strip()
+
+
+def _mac_cpu() -> str:
+    return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
+                          capture_output=True, text=True, check=True, timeout=5).stdout.strip()
+
+
 def cpu_name() -> str:
-    if sys.platform == "darwin":
+    """The processor's marketing name, falling back to what Python reports."""
+    readers = {"darwin": _mac_cpu, "linux": _linux_cpu, "win32": _windows_cpu}
+    reader = readers.get(sys.platform)
+    if reader:
         try:
-            return subprocess.run(
-                ["sysctl", "-n", "machdep.cpu.brand_string"],
-                capture_output=True, text=True, check=True, timeout=5,
-            ).stdout.strip()
+            name = reader()
+            if name:
+                return name
         except (OSError, subprocess.SubprocessError):
             pass
     return platform.processor() or "unknown"

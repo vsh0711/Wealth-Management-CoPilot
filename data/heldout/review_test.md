@@ -224,10 +224,10 @@
 
 | ID | Question | Status | Target answer | Sources |
 |---|---|---|---|---|
-| W-test-001 | Account for every unit of ORD-008. | answered | 100 units were ordered; fills F-1 (40) and F-2 (30) give 70 filled, and 30 were cancelled. The repeated fill event is counted once. Calculation: 40 + 30 + 30 = 100 | KN-014:1-2, order_events/OE-1, order_events/OE-2, order_events/OE-3, order_events/OE-4 |
+| W-test-001 | Account for every unit of ORD-008. | answered | 100 units were ordered; fills F-1 (40) and F-2 (30) give 70 filled, and 30 were cancelled. The repeated fill event is counted once. Calculation: 40 + 30 + 30 = 100 | KN-014:1-2, order_events/OE-1, order_events/OE-2, order_events/OE-3, order_events/OE-4, computed:order:ORD-008 |
 | W-test-002 | Give the failure code attached to ORD-010. | answered | ORD-010 was rejected with code LIMIT-HARD. The supplied material does not define the code further. | KN-014:5, order_events/OE-6 |
-| W-test-003 | How much work time do the INC-P09 logs record? | answered | The logs record 2,730 ms of work across a 5,000 ms window, leaving 2,270 ms unexplained. Calculation: 850 + 500 + 1,380 = 2,730 | KN-026:1, incidents/INC-P09, logs/L-001, logs/L-002, logs/L-003, logs/L-004, logs/L-005 |
-| W-test-004 | Which step dominated the slow load in INC-P09? | answered | Row inserts, at 1,380 ms or about 51% of logged work. Batch writes are a testable fix; its effect is not yet measured. Calculation: 1,380 / 2,730 = 51% | KN-026:1-2, logs/L-002, logs/L-003, logs/L-004 |
+| W-test-003 | How much work time do the INC-P09 logs record? | answered | The logs record 2,730 ms of work across a 5,000 ms window, leaving 2,270 ms unexplained. Calculation: 850 + 500 + 1,380 = 2,730 | KN-026:1, incidents/INC-P09, logs/L-001, logs/L-002, logs/L-003, logs/L-004, logs/L-005, computed:timing:INC-P09 |
+| W-test-004 | Which step dominated the slow load in INC-P09? | answered | Row inserts, at 1,380 ms or about 51% of logged work. Batch writes are a testable fix; its effect is not yet measured. Calculation: 1,380 / 2,730 = 51% | KN-026:1-2, logs/L-002, logs/L-003, logs/L-004, computed:timing:INC-P09 |
 | W-test-005 | Who owns INC-P09 and how severe is it? | answered | INC-P09 is severity S2, open, and owned by Platform SRE. S2 needs acknowledgment within 30 minutes. | incidents/INC-P09, KN-022:1 |
 | W-test-006 | Has CMP-204 been resolved? | answered | No. CMP-204 is in review with Wealth Operations and its resolution is unconfirmed. | complaints/CMP-204, KN-008:1 |
 | W-test-007 | May the demo system sell an option with no cover? | answered | No. Uncovered short options are not permitted by the simulated execution system. | KN-012:4 |

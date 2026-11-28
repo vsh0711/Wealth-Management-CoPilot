@@ -1,0 +1,4 @@
+epoch,updates,train_loss,val_loss,intent_macro_f1,intent_accuracy,data_need_macro_f1,data_need_accuracy,risk_macro_f1,risk_accuracy,language_macro_f1,language_accuracy,macro_f1,train_seconds,validation_seconds,peak_ram_gib
+1,60,4.837557,3.87124,0.315445,0.325641,0.530858,0.641026,0.484401,0.733333,1.0,1.0,0.582676,118.28,13.28,2.899
+2,120,3.008759,2.985324,0.494794,0.497436,0.718175,0.782051,0.621792,0.797436,1.0,1.0,0.70869,152.16,24.5,2.933
+3,180,2.249883,2.563876,0.540349,0.54359,0.726218,0.820513,0.709306,0.846154,1.0,1.0,0.743968,162.47,14.79,2.939

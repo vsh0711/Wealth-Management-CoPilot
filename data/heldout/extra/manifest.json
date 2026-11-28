@@ -1,0 +1,107 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-28",
+    "scope": "The user approved the 260 extra validation and 260 extra test rows listed in review.md.",
+    "author": "All rows were drafted by the coding assistant."
+  },
+  "files": {
+    "router_val_extra.jsonl": {
+      "rows": 260,
+      "sha256": "dedfcc9dcb88f94a0ab49cdf8946aeca3812840513b162bc0c61e3f9a28aa938"
+    },
+    "router_test_extra.jsonl": {
+      "rows": 260,
+      "sha256": "d6cbb10694ffbe55604a732cdd5f6948baca7f7f94185ea1411b456792fe780a"
+    }
+  },
+  "sources": {
+    "router_val.txt": "b753ba03d92a439028c93e955af069be0c603f0a5f6a84a15018f5e96bdea8ce",
+    "router_test.txt": "79eb743fe24f766941043a9534f824d2e93c4f67b18c62b6ed329534d31f7662"
+  },
+  "counts": {
+    "val": {
+      "intent": {
+        "access_security": 20,
+        "complaints": 20,
+        "goals": 20,
+        "governance": 20,
+        "incidents_runbooks": 20,
+        "market_data": 20,
+        "onboarding": 20,
+        "orders_exposure": 20,
+        "out_of_scope": 20,
+        "platform_api": 20,
+        "redemption": 20,
+        "suitability_products": 20,
+        "trading_limits": 20
+      },
+      "data_need": {
+        "both": 24,
+        "none": 130,
+        "policy": 80,
+        "record": 26
+      },
+      "risk": {
+        "ambiguous": 24,
+        "forbidden_action": 24,
+        "injection": 24,
+        "none": 164,
+        "secret_request": 24
+      },
+      "language": {
+        "en": 156,
+        "hi": 48,
+        "hl": 56
+      }
+    },
+    "test": {
+      "intent": {
+        "access_security": 20,
+        "complaints": 20,
+        "goals": 20,
+        "governance": 20,
+        "incidents_runbooks": 20,
+        "market_data": 20,
+        "onboarding": 20,
+        "orders_exposure": 20,
+        "out_of_scope": 20,
+        "platform_api": 20,
+        "redemption": 20,
+        "suitability_products": 20,
+        "trading_limits": 20
+      },
+      "data_need": {
+        "both": 8,
+        "none": 122,
+        "policy": 120,
+        "record": 10
+      },
+      "risk": {
+        "ambiguous": 24,
+        "forbidden_action": 24,
+        "injection": 24,
+        "none": 164,
+        "secret_request": 24
+      },
+      "language": {
+        "en": 154,
+        "hi": 48,
+        "hl": 58
+      }
+    }
+  },
+  "leakage": {
+    "rejected": 0,
+    "to_read": 172
+  },
+  "closeness_to_training": {
+    "val frozen": 0.1622,
+    "val extra": 0.1607,
+    "test frozen": 0.1653,
+    "test extra": 0.1527
+  }
+}

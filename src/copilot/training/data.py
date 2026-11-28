@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from copilot.datasets import build, heldout, train
+from copilot.datasets import extra as extra_rows
 from copilot.domain.errors import DataError
 
 # Classification heads per role: head name -> label table in config/labels.toml.
@@ -54,7 +55,27 @@ def load_splits(role: str, train_dir: Path = train.TRAIN_DIR,
     changed = [name for name in hashes if hashes[name] != expected[name]]
     if changed:
         raise DataError(f"data differs from its manifest: {', '.join(changed)}")
-    return Splits(read_rows(train_file), read_rows(validation_file), hashes)
+    validation = read_rows(validation_file)
+    if role == "router":
+        added, added_hashes = frozen_extra(heldout_dir / extra_rows.EXTRA_DIR.name)
+        validation += added
+        hashes |= added_hashes
+    return Splits(read_rows(train_file), validation, hashes)
+
+
+def frozen_extra(folder: Path) -> tuple[list[dict], dict[str, str]]:
+    """The extra router validation rows, used only once a person's approval froze them."""
+    file = folder / "manifest.json"
+    if not file.is_file():
+        return [], {}
+    manifest = json.loads(file.read_text(encoding="utf-8"))
+    if manifest["status"] != "frozen":
+        return [], {}
+    target = folder / extra_rows.OUTPUTS["val"]
+    found = build.digest(target)
+    if found != manifest["files"][target.name]["sha256"]:
+        raise DataError(f"data differs from its manifest: {target.name}")
+    return read_rows(target), {target.name: found}
 
 
 def spread(rows: list[dict], count: int) -> list[dict]:

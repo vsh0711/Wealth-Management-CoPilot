@@ -138,7 +138,8 @@ def test_threshold_answers_follow_the_invented_limits():
 
 def test_ledger_and_order_totals_add_up():
     for r in family("ledger"):
-        events = [dict(p.split("=", 1) for p in e["text"].split("; ")) for e in r["evidence"]]
+        events = [dict(p.split("=", 1) for p in e["text"].split("; ")) for e in r["evidence"]
+                  if e["source"].startswith("record:")]
         total = sum(D(e["amount_inr"]) for e in events if e["status"] == "posted")
         assert f"total Rs {int(total):,}" in r["target"]["answer"], r["id"]
     for r in family("order"):

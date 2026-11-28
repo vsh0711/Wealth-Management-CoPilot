@@ -5,6 +5,21 @@ import sys
 from copilot import paths, smoke
 
 
+def test_linux_cpu_name_is_read_from_cpuinfo(tmp_path, monkeypatch):
+    cpuinfo = tmp_path / "cpuinfo"
+    cpuinfo.write_text("processor\t: 0\nmodel name\t: Test CPU @ 2.0GHz\n", encoding="utf-8")
+    monkeypatch.setattr(smoke, "CPUINFO", cpuinfo)
+    monkeypatch.setattr(smoke.sys, "platform", "linux")
+    assert smoke.cpu_name() == "Test CPU @ 2.0GHz"
+
+
+def test_cpu_name_falls_back_when_it_cannot_be_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(smoke, "CPUINFO", tmp_path / "absent")
+    monkeypatch.setattr(smoke.sys, "platform", "linux")
+    monkeypatch.setattr(smoke.platform, "processor", lambda: "")
+    assert smoke.cpu_name() == "unknown"
+
+
 def test_a_failing_check_does_not_hide_the_others():
     def broken():
         raise OSError("disk unplugged")

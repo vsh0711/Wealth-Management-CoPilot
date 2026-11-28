@@ -76,7 +76,7 @@ def test_shipped_settings_match_the_approved_choices():
     assert load_role("router").save_epochs == (3, 5, 10)
     assert load_role("judge").save_epochs == (2, 4)
     writer = load_role("writer")
-    assert (writer.save_epochs, writer.lora.rank, writer.max_length) == ((2, 4), 16, 640)
+    assert (writer.save_epochs, writer.lora.rank, writer.max_length) == ((2, 4), 16, 768)
 
 
 @pytest.mark.parametrize("old, new, message", [
@@ -292,6 +292,39 @@ def test_resume_matches_an_uninterrupted_run(role, folders, splits, tmp_path):
     two = load_file(tmp_path / "b" / "epoch-3" / name)
     for key in one:
         assert torch.allclose(one[key], two[key], atol=1e-5), key
+
+
+def test_the_code_fingerprint_ignores_line_endings_and_unrelated_files(tmp_path):
+    def project(name, newline, extra=""):
+        root = tmp_path / name
+        (root / "src/copilot/training").mkdir(parents=True)
+        (root / "src/copilot/training/a.py").write_bytes(b"x = 1" + newline + extra.encode())
+        (root / "uv.lock").write_bytes(b"lock" + newline)
+        return root
+
+    unix, windows = project("unix", b"\n"), project("windows", b"\r\n")
+    first = trainer.code_fingerprint(unix)
+    assert first == trainer.code_fingerprint(windows)
+    assert list(first["files"]) == ["src/copilot/training/a.py", "uv.lock"]
+    (unix / "src/copilot/other.py").write_text("y = 2\n", encoding="utf-8")
+    with_other = trainer.code_fingerprint(unix)
+    assert with_other["sha256"] == first["sha256"]
+    assert "src/copilot/other.py" in with_other["files"]
+    changed = project("changed", b"\n", extra="y = 2\n")
+    assert trainer.code_fingerprint(changed)["sha256"] != first["sha256"]
+
+
+def test_a_run_records_the_code_and_notes_a_change_on_resume(
+        folders, splits, tmp_path, monkeypatch):
+    chosen = plan("router", folders, splits, tmp_path / "run")
+    paused = trainer.train(chosen, stop_after=1, log=quiet)
+    original = paused["code"]
+    assert original == trainer.code_fingerprint()
+    assert "src/copilot/training/trainer.py" in original["files"]
+    monkeypatch.setattr(trainer, "code_fingerprint", lambda: {"sha256": "other", "files": {}})
+    resumed = trainer.train(chosen, resume=True, log=quiet)
+    assert resumed["code"] == original
+    assert resumed["resumed_with_other_code"] == [{"session": 2, "sha256": "other"}]
 
 
 def test_resume_refuses_changed_settings(folders, splits, tmp_path):

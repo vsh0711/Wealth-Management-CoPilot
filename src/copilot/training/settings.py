@@ -1,6 +1,6 @@
 """Load and validate training settings."""
 
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from pathlib import Path
 
 from copilot import paths
@@ -86,6 +86,15 @@ def load_role(role: str, path: Path = TRAINING_FILE) -> RoleSettings:
         _number(table, "head_learning_rate", 0, 1, above=True),
         _number(table, "weight_decay", 0, 1), _number(table, "warmup_share", 0, 0.9),
         _whole(table, "max_length", 8), _whole(table, "patience", 0), lora)
+
+
+def for_comparison(role: str, settings: RoleSettings, path: Path = TRAINING_FILE) -> RoleSettings:
+    """The same settings with the comparison epoch budget, saved once at its end."""
+    table = read_toml(path).get("compare")
+    if not isinstance(table, dict) or f"{role}_epochs" not in table:
+        raise ConfigError(f"no comparison budget for {role}")
+    epochs = _whole(table, f"{role}_epochs", 1)
+    return replace(settings, epochs=epochs, save_epochs=(epochs,))
 
 
 def load_smoke(role: str, path: Path = TRAINING_FILE) -> Smoke:

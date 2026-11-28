@@ -2,12 +2,19 @@
 
 import re
 from dataclasses import fields, is_dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from copilot import paths
 from copilot.config import read_toml
+from copilot.domain import facts
 from copilot.domain.dataset import Dataset, load_dataset
 from copilot.domain.errors import DataError
+from copilot.domain.goals import project_goal
+from copilot.domain.ledger import reconcile_ledger
+from copilot.domain.orders import reconcile_order
+from copilot.domain.risk import Limit, check_limit, utilisation_percent
+from copilot.domain.timeline import build_timeline
 from copilot.retrieval.documents import Document, load_corpus, split_sentences
 from copilot.retrieval.language import detect, load_words
 
@@ -21,6 +28,8 @@ APPENDED = " ++ "  # a real passage followed by invented text
 APPENDED_SUFFIX = "+invented"
 DOC_REF = re.compile(r"(KN-\d{3}):(\d+)(?:-(\d+))?")
 RECORD_REF = re.compile(r"record:([a-z_]+)/(\S+)")
+# computed:<measure>:<record or document>[@<limit percent>/<document that sets it>]
+COMPUTED_REF = re.compile(r"computed:([a-z_]+):([^@\s]+)(?:@(-?[\d.]+)/(\S+))?")
 
 
 def load_labels(path: Path = LABELS_FILE) -> dict:
@@ -58,6 +67,9 @@ def resolve(reference: str, corpus: dict[str, Document], data: Dataset) -> str:
         if not 1 <= start <= end <= len(sentences):
             raise DataError(f"{reference}: {doc_id} has {len(sentences)} sentences")
         return " ".join(sentences[start - 1:end])
+    computed = COMPUTED_REF.fullmatch(reference)
+    if computed:
+        return computed_fact(reference, *computed.groups(), corpus, data)
     record = RECORD_REF.fullmatch(reference)
     if record:
         collection, record_id = record.groups()
@@ -65,6 +77,41 @@ def resolve(reference: str, corpus: dict[str, Document], data: Dataset) -> str:
             raise DataError(f"unknown record collection in {reference}")
         return describe_record(data.get(collection, record_id))
     raise DataError(f"unreadable reference: {reference}")
+
+
+def computed_fact(reference: str, measure: str, subject: str, level: str | None,
+                  source: str | None, corpus: dict[str, Document], data: Dataset) -> str:
+    """Run the domain calculators and write the result as an evidence sentence."""
+    goals = {"target": facts.goal_target, "projected": facts.goal_projected,
+             "monthly": facts.goal_monthly}
+    if measure in goals:
+        plan = data.get("plans", subject)
+        return goals[measure](plan, project_goal(plan))
+    if measure == "ledger":
+        return facts.ledger(reconcile_ledger(data.get("plans", subject),
+                                             data.all("contributions")))
+    if measure in ("carry", "day"):
+        if level is None:
+            raise DataError(f"{reference}: a limit and its document are required")
+        limit = Limit(Decimal(level), ">" if measure == "carry" else "<=", source)
+        if measure == "day":
+            return facts.day_result(subject, check_limit(
+                data.get("pods", subject).day_pnl_percent, limit))
+        position = data.get("positions", subject)
+        capital = data.get("pods", position.pod_id).sod_capital_inr
+        used = utilisation_percent(position.overnight_notional_inr, capital)
+        return facts.carry(subject, position.overnight_notional_inr, capital, used,
+                           check_limit(used, limit))
+    if measure == "order":
+        events = data.all("order_events")
+        return facts.order(reconcile_order(subject, events), events)
+    if measure == "timing":
+        return facts.timing(build_timeline(subject, data.all("logs")))
+    if measure == "effective":
+        if subject not in corpus:
+            raise DataError(f"unknown document in {reference}")
+        return facts.effective_from(subject, corpus[subject].effective_date)
+    raise DataError(f"unknown computed measure in {reference}")
 
 
 def describe_record(record) -> str:

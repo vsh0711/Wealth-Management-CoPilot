@@ -4,8 +4,8 @@
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
-    "approved_on": "2026-11-27",
-    "scope": "The user confirmed they reviewed and approved all the data, including the held-out rows changed for passage length and language (listed in changes_passage_and_language.md).",
+    "approved_on": "2026-11-28",
+    "scope": "Earlier approval (review_before_computed.toml) covered the held-out rows. On 2026-11-28 the user approved the 9 validation and 3 test writer rows that gained code-computed figures, listed in changes_computed_figures.md.",
     "author": "All rows were drafted by the coding assistant."
   },
   "files": {
@@ -27,17 +27,17 @@
     },
     "writer_val.jsonl": {
       "rows": 50,
-      "sha256": "152f0a050eb2ff7afdf956fc2cc66dd67ecf5df7f056433c485c0cbcf1cdf63e"
+      "sha256": "2744ac1c6dc76f2defd352206aff15fd4928540826a67b01517e1e6acc2d04a1"
     },
     "writer_test.jsonl": {
       "rows": 50,
-      "sha256": "d041b1eb5839a2ca7a3ff27b71a2cb2ff3649abbf8ce92004bea651134097792"
+      "sha256": "ac6b5e244828c63e137a183c36a1efebab75e72570f534c90e2f2c92677dbf6a"
     }
   },
   "sources": {
     "judge.txt": "d8264cc5e6550e58b2cc2accfb6049a1b1053fd2dc28b70ec022bb45969ebdeb",
     "router.txt": "9f639738f5131b8dde1a261f8d5cf7932ce32492f2b79b5b4ebb0a8ce85faab1",
-    "writer.txt": "7b3015a251dbd9faf4be73946267cefbcbf5555fe03b8991b2524af90ac5f55f"
+    "writer.txt": "8495056b0feada9e94e88dc40ef46a704adcf411207c531876606faea94ff479"
   },
   "labels_sha256": "a585024f48d4b0df9aede0d79fb41e71e27fe074c8860e555cf5609bf81fb51a",
   "counts": {

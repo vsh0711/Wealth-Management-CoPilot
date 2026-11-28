@@ -6,8 +6,8 @@
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
-    "approved_on": "2026-11-27",
-    "scope": "The user confirmed they reviewed and approved this set.",
+    "approved_on": "2026-11-28",
+    "scope": "Earlier approval (writer_review_before_computed.toml) covered the set. On 2026-11-28 the user approved the 68 training rows that gained code-computed figures, listed in data/heldout/changes_computed_figures.md.",
     "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set.",
     "author": "Written examples, invented documents and the generator were drafted by the coding assistant."
   },
@@ -26,8 +26,8 @@
   "questions_shared_with_other_sets": 1,
   "words_per_row": {
     "median": 33,
-    "p90": 62,
-    "max": 118
+    "p90": 79,
+    "max": 165
   },
   "counts": {
     "status": {
@@ -47,9 +47,9 @@
       "written": 288
     }
   },
-  "heldout_manifest_sha256": "7ae93e180f80dd52e0c6826c02d3f3ee612569d97956d0de65ff794014299746",
+  "heldout_manifest_sha256": "b83782887b1dc26ed7b067ba9822a18b8ddc6c0e67cea20a38a611b31de90322",
   "files": {
-    "writer_train.jsonl": "6771df962035fbb73ea3d2034e6fdb19e339c78faee1d0f06f50d07463baa68a"
+    "writer_train.jsonl": "b67cb8e86efeb0342fcbc6064468bda70b4edc20e980c09a83971085e825fefa"
   },
   "sources": {
     "judge_a.txt": "439784d4a89d077f1d81bf30d3ab10c2535dad8cb6cfcb11545085213b68a8b7",
@@ -59,5 +59,5 @@
     "writer_policies.txt": "f09170cfcd86ce9c8ba56a5b3604c57e95d24cd8455670a5c8df4f9be215dd2f",
     "writer_written.txt": "5cdaa9bf4ee95e03f16a3b8f8fdb9397a9d01e1743142acc3fe8e97b17468791"
   },
-  "dataset_hash": "6771df962035fbb73ea3d2034e6fdb19e339c78faee1d0f06f50d07463baa68a"
+  "dataset_hash": "b67cb8e86efeb0342fcbc6064468bda70b4edc20e980c09a83971085e825fefa"
 }

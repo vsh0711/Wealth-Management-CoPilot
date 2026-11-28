@@ -1,0 +1,229 @@
+{
+  "run_id": "v1",
+  "role": "writer",
+  "smoke": false,
+  "started_utc": "2026-11-27T19:09:47+00:00",
+  "command": "python -m copilot.training.run --role writer --run-id v1",
+  "fixed": {
+    "model": {
+      "key": "smollm2-360m",
+      "role": "writer",
+      "hf_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "loader": "causal_lm_lora",
+      "licence": "apache-2.0",
+      "input_prefix": "",
+      "passage_prefix": "",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"
+    },
+    "data": {
+      "writer_train.jsonl": "6771df962035fbb73ea3d2034e6fdb19e339c78faee1d0f06f50d07463baa68a",
+      "writer_val.jsonl": "152f0a050eb2ff7afdf956fc2cc66dd67ecf5df7f056433c485c0cbcf1cdf63e"
+    },
+    "seed": 42,
+    "settings": {
+      "epochs": 4,
+      "save_epochs": [
+        2,
+        4
+      ],
+      "batch_size": 1,
+      "accumulate": 8,
+      "learning_rate": 0.0002,
+      "head_learning_rate": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_share": 0.1,
+      "max_length": 640,
+      "patience": 0,
+      "lora": {
+        "rank": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      }
+    },
+    "smoke": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 47,
+      "train_loss": 2.610348,
+      "val_loss": 1.960899,
+      "train_seconds": 323.73,
+      "validation_seconds": 17.83,
+      "peak_ram_gib": 3.721
+    },
+    {
+      "epoch": 2,
+      "updates": 94,
+      "train_loss": 1.526589,
+      "val_loss": 1.792526,
+      "train_seconds": 320.5,
+      "validation_seconds": 17.84,
+      "peak_ram_gib": 3.721
+    },
+    {
+      "epoch": 3,
+      "updates": 141,
+      "train_loss": 1.294097,
+      "val_loss": 1.733542,
+      "train_seconds": 321.71,
+      "validation_seconds": 17.82,
+      "peak_ram_gib": 3.721
+    },
+    {
+      "epoch": 4,
+      "updates": 188,
+      "train_loss": 1.186041,
+      "val_loss": 1.72909,
+      "train_seconds": 323.07,
+      "validation_seconds": 18.08,
+      "peak_ram_gib": 3.721
+    }
+  ],
+  "checkpoints": {
+    "epoch-2": {
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1197,
+          "sha256": "49219acba034a434a1428f0363900461be870cb4c4d17156d8f4212aae57e225"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 13141032,
+          "sha256": "67544f0d92457efc162b7d3a476f4dc91f63e0596faabd317c7059df622e87b6"
+        },
+        "README.md": {
+          "bytes": 5230,
+          "sha256": "cb81c2ddb5935e4c100bbd18d40be1ed3670fe06ff9d318a42ff8087e4f8ef3f"
+        }
+      },
+      "bytes": 13147459
+    },
+    "epoch-4": {
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1197,
+          "sha256": "49219acba034a434a1428f0363900461be870cb4c4d17156d8f4212aae57e225"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 13141032,
+          "sha256": "5b5047269ccc13e949e1d4aa15de41ca749923899a3a8f4452d9a0c8c4a780c9"
+        },
+        "README.md": {
+          "bytes": 5230,
+          "sha256": "cb81c2ddb5935e4c100bbd18d40be1ed3670fe06ff9d318a42ff8087e4f8ef3f"
+        }
+      },
+      "bytes": 13147459
+    }
+  },
+  "sessions": 1,
+  "status": "complete",
+  "error": null,
+  "code": {
+    "sha256": "3b70e2e60a20f8072e6b5ff333c2161527102110127a6486d5d04a740d9d80fc",
+    "files": {
+      "src/copilot/__init__.py": "94b14055cb7872be296213729b508de4533ec8b4b605c9ce67e926f84fb1cfc3",
+      "src/copilot/config.py": "00750cd8cabb5776eeae2470a05524f28a3c68787aa462e3b9930cf8de2fb195",
+      "src/copilot/datasets/__init__.py": "83cc0c3128bbd24c548c700e49e391ad947a9b82ab6b18088c4feac7619f823b",
+      "src/copilot/datasets/build.py": "992abc5eeb9de8f12818ed5cca722f21ab8884e2233c2fad4a03e1d6810bc5a9",
+      "src/copilot/datasets/extra.py": "728f490583b1a38aaf2d1f722f6e658aa7155d0ea0009d431a1fa5b45b52851f",
+      "src/copilot/datasets/heldout.py": "813a3a3a8428eaa8c22622c27910a5bf5d959d2ce40bce3df27dcc870f5283a2",
+      "src/copilot/datasets/leakage.py": "1acec657ff40134dfdd7b2cbd7f0b680d4156f3e9255bbeac72a2db8a190660f",
+      "src/copilot/datasets/train.py": "bb05a491bd12a15808fff5bbc27fe7e47b3d37318c28e962f72f4daf9488c236",
+      "src/copilot/datasets/train_judge.py": "8eccc3ef8f28748479a92abb8c0e92326e6785fd36286ab91623efcaceac706e",
+      "src/copilot/datasets/train_writer.py": "6e274d09bdcf3b42137c478025bdaf02fb9ec81666be4f49c2cc6536a7fffb85",
+      "src/copilot/datasets/validate.py": "3c065589f98342edc10645586248dfff70c2f3a64c78a7233ad1c0665ee5e22d",
+      "src/copilot/domain/__init__.py": "9bf46b0ce5937ca0118bca01ba67017cb29f5af656de9704bb4612537f63b60e",
+      "src/copilot/domain/auth.py": "b839cc9d85142687425e70448a4113637650b68e5e3c0a6e472f0d4a8d8175ab",
+      "src/copilot/domain/dataset.py": "491facec54e1fa91c5cb3512d2a69ccae10fa3e9ab4a7b90afd698409a53e39f",
+      "src/copilot/domain/errors.py": "3e128609c9152815476ae08c712fb50b557b57552bcc42a83addda2106e95f97",
+      "src/copilot/domain/goals.py": "33e26c6d3e45b871052265409fda167667ba6c1895d683830e161f925c821e3c",
+      "src/copilot/domain/ledger.py": "5de492184edcbec91753391a37e6d07f10421925697c994186d0516d7a236a90",
+      "src/copilot/domain/orders.py": "4f0402dbefd989908cfc44402b041cc42ae4fb4b6b3605304807d42417674940",
+      "src/copilot/domain/parsing.py": "c41f40fd75a37332465a4b3acd546b3cc1b94a0b1cac9b2fab9e08a72173cadd",
+      "src/copilot/domain/records.py": "376660687671e0fec577ead33a1e5d8d03d1405f41491ee465c084527e9b001c",
+      "src/copilot/domain/risk.py": "9a327ff5e8a4d76c884c95c68226e1acddb6bcf441dde1710507e32bd80733a8",
+      "src/copilot/domain/timeline.py": "32368608accda1233a1a1d8dd7c523ad70f60ecf3fb29bc4a0b9957e28be6e6d",
+      "src/copilot/machine_report.py": "7bad1796a2965000f36f22102cf39a82af9fe79466bdc86424dbde81ff543dd1",
+      "src/copilot/model_files.py": "cf4e526d503bbb65c320b36e41cb80ab51cc99ca04bbbe856ea7aaff4a1e99d7",
+      "src/copilot/pack_usb.py": "b5aa3f1c63b01ca29e7b586af451faae6f9e7f9ec871f0364e78460519dc71ed",
+      "src/copilot/paths.py": "af050b7feb7471315c4295c59e17dca6df7d2291d4144e6ba0248e34ef6086f5",
+      "src/copilot/registry.py": "2fba4e9f604080c2539a283a34f7390510b318b0eb65112b923cf5fbd04a6332",
+      "src/copilot/retrieval/__init__.py": "58931bde90fc02f1593c8b1cffb0840b32d130f81edc2e76da8e11cafc047895",
+      "src/copilot/retrieval/benchmark.py": "7556f68c589be10f32c2b48af9ba187c5399264b8c69d102bebe94a575f4d1df",
+      "src/copilot/retrieval/documents.py": "c2b32eb5d78ad5a9794bbc41d1632d153697dd7e19db2dc5e4acd3cc3b0ea414",
+      "src/copilot/retrieval/embed.py": "84b936455e8afff8bed1bda11f737c009f8f438caa223d1b030e845498638726",
+      "src/copilot/retrieval/evaluate.py": "525961c2cf42f413b3d2545249cb1e82a60cd8a9c8dde3c5309053bf944128ce",
+      "src/copilot/retrieval/failures.py": "8f49a29e88a46fae5e9b20639e4abce96e72936867ac292d7d5f55fea6683eab",
+      "src/copilot/retrieval/index.py": "1a19a52deb3e149c0c0f730de212da24090ba60b45b0b52377c7b413d1539bbb",
+      "src/copilot/retrieval/language.py": "bfc74dd475b4ab9b65c6ec1e2595415b839ff125da2a93f6cd23c723463c40ab",
+      "src/copilot/retrieval/leakage.py": "df40b1dc9c95803e61051c9fd14c9ce58c9f32b8c638bce0332c526f02349161",
+      "src/copilot/retrieval/lookup.py": "3c5c7ff1e6a83ba2bee38bb5ded3c5002f5b0e3a39dc81947a23effae0647f66",
+      "src/copilot/retrieval/retrievers.py": "f119f6f02536a9174c39abcc266efc87ccc6b860c253cff69f334c027c635666",
+      "src/copilot/retrieval/settings.py": "d3a9510ab4d6e84c04d40d83cac5e03c37daa05cb1a1f386b9ea929bf371f68b",
+      "src/copilot/retrieval/tune.py": "579c13d4702d5726a9c99599c8947378c7e56fd4ceb7771b5e3679ca5c26dac1",
+      "src/copilot/retrieval/versions.py": "f3ff1028d95540784d55c0199e46834cdc5ef5b9d2c0304250ad7f81cdb0807f",
+      "src/copilot/router/__init__.py": "128ec50e0f1c61e7877d0ebf0784fb3664290697c0ccb6a113aa51320ee91eb2",
+      "src/copilot/router/evaluate.py": "5f2b14065e557ac6e714f3fa4ea0eb76bee827c497cb1ce72ae32e8bc4396e7b",
+      "src/copilot/router/metrics.py": "96191f057a3513a3883aa42cc1dffb42b3fd4dab5d4bcfd66e35b2153a4fecde",
+      "src/copilot/router/models.py": "585a8725d48791bc85f0c440fe8622d39e7f6749c024de1b8fec21be75323b44",
+      "src/copilot/router/pipeline.py": "efe34af06e3dec047ea0b411c804f6218775386d9940a2352efe582412ea2d9d",
+      "src/copilot/router/select.py": "f83ea78a0d4a8b8fd9ae8b817d8cbbee975bfc4593360fe96c607815ac690409",
+      "src/copilot/runtime.py": "e58eda3a951b88473bf3ba0cf47d72400f4727e8b0975deabfbe527303f8cccc",
+      "src/copilot/smoke.py": "4913a3cb205c727c2ee8e1c610f5030f67d2e562b5b088335151ae77daafc0dd",
+      "src/copilot/training/__init__.py": "1e5ed026415da4e8117610382767459c3c3390c25963446412826e89491ba7b0",
+      "src/copilot/training/data.py": "36f34f31eb8ec0f960838c7e8c6dd076581324e2f0779ee389f3af883c681c5a",
+      "src/copilot/training/monitor.py": "d41372a6db0dec0c8fcaddf271e7be4fdd67bb976763274b60baf5eb386bfbac",
+      "src/copilot/training/plots.py": "a7e4be45da9bf94cc89b0d1a82aad5570404782ae0d701d702516befaa62eefd",
+      "src/copilot/training/run.py": "90c6155aea4a39b6692ac45330c38424fdc0d93f70b908a6b1aaf8951e80af67",
+      "src/copilot/training/settings.py": "c5200db0bd828fd22934975a0177155a4a6e40708f2825498f3bf4f62acc1bc3",
+      "src/copilot/training/tasks.py": "cc3fda4893bba23c7b893319f9783f0ba49ca7eaaceaa8bfc15399f0425eb12b",
+      "src/copilot/training/trainer.py": "9dbaabae77317806d51c218c2f43c7ef622301f8bd4b567ea75c378e32eee71a",
+      "uv.lock": "2e3961c0c02128634110f0a300dc33e1ff8b4fced8eecdd3c1d42e2a1e3b128f"
+    }
+  },
+  "load_seconds": 3.66,
+  "rows": {
+    "train": 372,
+    "validation": 50,
+    "train_truncated": 0,
+    "validation_truncated": 0,
+    "train_labels": {
+      "abstain": 76,
+      "answered": 84,
+      "clarify": 70,
+      "draft": 74,
+      "refuse": 68
+    }
+  },
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700HX",
+    "logical_cores": 24,
+    "ram_gib": 15.7,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": null
+  },
+  "best_epoch": 4,
+  "parameters": {
+    "total": 365097920,
+    "trainable": 3276800,
+    "changed": 3276800,
+    "tensors_unchanged": [],
+    "frozen_unchanged": true
+  },
+  "epochs_completed": 4,
+  "train_minutes": 21.483,
+  "validation_minutes": 1.193,
+  "peak_ram_gib": 3.721
+}

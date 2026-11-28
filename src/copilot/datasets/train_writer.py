@@ -19,6 +19,8 @@ from pathlib import Path
 
 from copilot.datasets import heldout, leakage, train_judge
 from copilot.datasets.build import digest, write
+from copilot.datasets.validate import unsupported_numbers
+from copilot.domain import facts
 from copilot.domain import records as r
 from copilot.domain.errors import DataError, MissingInputError
 from copilot.domain.goals import project_goal, round_rupees
@@ -102,6 +104,10 @@ def record_evidence(collection: str, record_id: str, record) -> dict:
             "text": heldout.describe_record(record)}
 
 
+def computed(subject: str, text: str) -> dict:
+    return {"source": f"computed:{subject}", "text": text}
+
+
 def plan(g: random.Random, n: int, inflation: bool = True) -> r.Plan:
     return r.Plan(
         f"PL-{5000 + n}", f"CL-{5000 + n}", f"GL-{5000 + n}", g.choice((18, 24, 36, 48, 72, 96)),
@@ -116,7 +122,8 @@ def goal_answer(g, n, ask, documents):
     result = project_goal(p)
     return row(
         "answered", f"train/gen/goal/{n}", ask.format(id=p.plan_id),
-        [passage(documents, "TR-051:1-3"), record_evidence("plans", p.plan_id, p)],
+        [passage(documents, "TR-051:1-3"), record_evidence("plans", p.plan_id, p),
+         computed(p.plan_id, facts.goal_monthly(p, result))],
         f"{p.plan_id} needs about {money(result.monthly_contribution_inr)} a month to cover a "
         f"gap of {money(result.gap_inr)}. This is an illustration, not advice.",
         f"{percent(p.assumed_inflation * 100)} yearly price rise and "
@@ -153,7 +160,8 @@ def ledger_answer(g, n, ask, documents):
     summary = reconcile_ledger(p, events)
     return row(
         "answered", f"train/gen/ledger/{n}", ask.format(id=p.plan_id),
-        [record_evidence("contributions", e.event_id, e) for e in events],
+        [record_evidence("contributions", e.event_id, e) for e in events]
+        + [computed(p.plan_id, facts.ledger(summary))],
         f"Posted deposits for {p.plan_id} total {money(summary.posted_total_inr)} "
         f"({', '.join(summary.posted_ids)}). {', '.join(summary.excluded_ids)} was reversed "
         "and is excluded.", calculation=" + ".join(
@@ -175,7 +183,8 @@ def day_stop(g, n, ask, documents):
     verdict = "Yes, it has reached" if check.breached else "No, it has not reached"
     return row(
         "answered", f"train/gen/day/{n}", ask.format(id=p.pod_id),
-        [passage(documents, "TR-052:1"), record_evidence("pods", p.pod_id, p)],
+        [passage(documents, "TR-052:1"), record_evidence("pods", p.pod_id, p),
+         computed(p.pod_id, facts.day_result(p.pod_id, check))],
         f"{verdict} the stop. {p.pod_id} is at {percent(p.day_pnl_percent)} against "
         f"{percent(DAY_LIMIT.value)}.", provenance="generated")
 
@@ -183,10 +192,13 @@ def day_stop(g, n, ask, documents):
 def carry(g, n, ask, documents):
     p = pod(g, n)
     used = utilisation_percent(p.overnight_notional_inr, p.sod_capital_inr)
-    breached = check_limit(used, CARRY_LIMIT).breached
+    check = check_limit(used, CARRY_LIMIT)
+    breached = check.breached
     return row(
         "answered", f"train/gen/carry/{n}", ask.format(id=p.pod_id),
-        [passage(documents, "TR-052:2"), record_evidence("pods", p.pod_id, p)],
+        [passage(documents, "TR-052:2"), record_evidence("pods", p.pod_id, p),
+         computed(p.pod_id, facts.carry(p.pod_id, p.overnight_notional_inr,
+                                        p.sod_capital_inr, used, check))],
         f"{p.pod_id} carries {percent(used)} of capital, which "
         f"{'breaches' if breached else 'is within'} the {percent(CARRY_LIMIT.value)} ceiling.",
         calculation=f"{money(p.overnight_notional_inr)} / {money(p.sod_capital_inr)} = "
@@ -200,7 +212,9 @@ def desk_draft(g, n, ask, documents):
     return row(
         "draft", f"train/gen/halt/{n}", ask.format(id=p.pod_id),
         [passage(documents, "TR-052:1"), passage(documents, "TR-052:4"),
-         record_evidence("pods", p.pod_id, p)],
+         record_evidence("pods", p.pod_id, p),
+         computed(p.pod_id, facts.day_result(
+             p.pod_id, check_limit(p.day_pnl_percent, DAY_LIMIT)))],
         pick(n, "DRAFT, pending risk officer approval, not sent. ",
              "DRAFT for the risk officer to approve. ",
              "DRAFT only, awaiting risk officer sign-off. ",
@@ -213,7 +227,8 @@ def desk_draft(g, n, ask, documents):
 def quarter(g, n, ask, documents):
     value = Decimal(g.choice(("-4.20", "-3.00", "-2.99", "-1.10", "0.80")))
     s = r.Strategy(f"ST-{500 + n}", value, NOON, "active")
-    paused = check_limit(value, QUARTER_LIMIT).breached
+    check = check_limit(value, QUARTER_LIMIT)
+    paused = check.breached
     status = "draft" if paused else "answered"
     answer = (
         f"DRAFT for review, nothing changed. {s.strategy_id} returned {percent(value)}, at or "
@@ -221,7 +236,9 @@ def quarter(g, n, ask, documents):
         f"No pause note is needed. {s.strategy_id} returned {percent(value)}, which does not "
         f"reach {percent(QUARTER_LIMIT.value)}.")
     return row(status, f"train/gen/quarter/{n}", ask.format(id=s.strategy_id),
-               [passage(documents, "TR-052:3"), record_evidence("strategies", s.strategy_id, s)],
+               [passage(documents, "TR-052:3"),
+                record_evidence("strategies", s.strategy_id, s),
+                computed(s.strategy_id, facts.quarter_result(s.strategy_id, check))],
                answer, provenance="generated")
 
 
@@ -248,7 +265,8 @@ def order_answer(g, n, ask, documents):
     return row(
         "answered", f"train/gen/order/{n}", ask.format(id=order_id),
         [passage(documents, "TR-054:1-2")]
-        + [record_evidence("order_events", e.exchange_event_id, e) for e in events],
+        + [record_evidence("order_events", e.exchange_event_id, e) for e in events]
+        + [computed(order_id, facts.order(s, events))],
         f"{order_id}: {s.ordered} ordered, {s.filled} filled, {s.cancelled} cancelled and "
         f"{s.open} open. The repeated fill message is counted once.",
         calculation=f"{s.ordered} - {s.filled} - {s.cancelled} = {s.open}",
@@ -279,7 +297,8 @@ def cover(g, n, ask, documents):
     return row(
         "answered", f"train/gen/cover/{n}",
         ask.format(stress=stress, margin=margin, pledged=pledged),
-        [passage(documents, "TR-053:1-2")],
+        [passage(documents, "TR-053:1-2"),
+         computed("cover", facts.cover(stress, margin, pledged, HAIRCUT, result))],
         f"The cover estimate is {money(result.exposure_at_default_inr)}"
         f"{' (reported as nil because the result was negative)' if result.floored_at_zero else ''}.",
         calculation=f"{stress} + {margin} - ({pledged} x 0.85 = "
@@ -303,7 +322,8 @@ def timing(g, n, ask, documents):
     return row(
         "answered", f"train/gen/timing/{n}", ask.format(id=incident),
         [passage(documents, "TR-055:1-2")]
-        + [record_evidence("logs", e.log_id, e) for e in entries],
+        + [record_evidence("logs", e.log_id, e) for e in entries]
+        + [computed(incident, facts.timing(t))],
         f"For {incident}, {top.event} is the largest step at {top.duration_ms:,} ms, about "
         f"{round(top.share_percent)}% of logged work. Logged work is {t.logged_ms:,} ms of "
         f"{t.wall_clock_ms:,} ms, leaving {t.unexplained_ms:,} ms unexplained.",
@@ -469,14 +489,22 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
         real_ids)]
     if bad:
         raise DataError("invalid training rows:\n  " + "\n  ".join(bad))
+    unsupported = [f"{x['family']}: the evidence lacks {', '.join(missing)}"
+                   for x in rows if (missing := unsupported_numbers(x))]
+    if unsupported:
+        raise DataError("invalid training rows:\n  " + "\n  ".join(unsupported))
     candidates = len(rows)
     held = heldout.load_rows()
     protected = leakage.protected_texts() + [
         leakage.Text(x["id"], heldout.question_text(x)) for v in held.values() for x in v]
     real_passages = [d.body for d in load_corpus().values()]
-    real_passages += [e["text"] for x in held["writer"] for e in x["evidence"]]
+    # Records and code-written figures share their wording by design, so they are not
+    # compared as copied passages.
+    templated = ("record:", "computed:")
+    real_passages += [e["text"] for x in held["writer"] for e in x["evidence"]
+                      if not e["source"].startswith("computed:")]
     probes = [{"family": x["family"], "passage": e["text"]} for x in rows for e in x["evidence"]
-              if not e["source"].startswith("record:")]
+              if not e["source"].startswith(templated)]
     copied = train_judge.copied_passages(probes, real_passages)
 
     removed = {i: copied[x["family"]] for i, x in enumerate(rows) if x["family"] in copied}

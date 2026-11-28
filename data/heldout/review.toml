@@ -1,6 +1,6 @@
 # Who reviewed the held-out rows. Copied into the manifest.
 human_reviewed = true
 approved_by = "user"
-approved_on = 2026-11-27
-scope = "The user confirmed they reviewed and approved all the data, including the held-out rows changed for passage length and language (listed in changes_passage_and_language.md)."
+approved_on = 2026-11-28
+scope = "Earlier approval (review_before_computed.toml) covered the held-out rows. On 2026-11-28 the user approved the 9 validation and 3 test writer rows that gained code-computed figures, listed in changes_computed_figures.md."
 author = "All rows were drafted by the coding assistant."

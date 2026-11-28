@@ -1,6 +1,7 @@
 """The training loop: seeded, memory-limited, checkpointed, resumable and logged."""
 
 import csv
+import hashlib
 import json
 import math
 import platform
@@ -23,6 +24,10 @@ from copilot.training.settings import RoleSettings, Smoke
 RUNS_DIR = paths.ARTIFACTS_DIR / "runs"
 STATE = "resume_state.pt"
 CLIP_NORM = 1.0
+# Files whose content can change what a training run does.
+FINGERPRINTED = tuple(f"src/copilot/{name}" for name in (
+    "training/", "datasets/", "router/", "config.py", "model_files.py", "registry.py", "runtime.py"
+)) + ("uv.lock",)
 
 
 @dataclass
@@ -63,8 +68,6 @@ def trainable(model) -> dict:
 
 def frozen_fingerprint(model) -> str:
     """A hash of every weight that must not change."""
-    import hashlib
-
     digest = hashlib.sha256()
     for name, p in sorted(model.named_parameters()):
         if not p.requires_grad:
@@ -92,6 +95,23 @@ def environment() -> dict:
             "torch": torch.__version__, "transformers": transformers.__version__,
             "peft": peft.__version__, "threads": torch.get_num_threads(),
             "code_commit": commit}
+
+
+def code_fingerprint(root: Path = paths.ROOT) -> dict:
+    """Hashes of the code and dependency lock, so a run can be traced without Git.
+
+    Line endings are ignored, so the same code gives the same result on every system.
+    """
+    found = sorted((root / "src").rglob("*.py")) + [root / "uv.lock"]
+    files = {f.relative_to(root).as_posix():
+             hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+             for f in found if f.is_file()}
+    # Only the training code and what it imports decide the overall value.
+    combined = hashlib.sha256()
+    for name, digest in files.items():
+        if name.startswith(FINGERPRINTED):
+            combined.update(f"{name} {digest}\n".encode())
+    return {"sha256": combined.hexdigest(), "files": files}
 
 
 def checkpoint(task, folder: Path) -> dict:
@@ -155,6 +175,12 @@ def train(plan: Plan, resume: bool = False, stop_after: int | None = None,
         "fixed": facts, "history": [], "checkpoints": {}, "sessions": 0}
     record.update(status="running", error=None)
     record["sessions"] += 1
+    code = code_fingerprint()
+    record.setdefault("code", code)
+    if code["sha256"] != record["code"]["sha256"]:
+        record.setdefault("resumed_with_other_code", []).append(
+            {"session": record["sessions"], "sha256": code["sha256"]})
+        log("note: the code changed since this run started; this is recorded in run.json")
     write_json(run_file, record)
 
     try:

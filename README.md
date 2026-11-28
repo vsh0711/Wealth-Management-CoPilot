@@ -87,6 +87,18 @@ After a person has approved the rows, add `--freeze`. To confirm nothing changed
 uv run python -m copilot.datasets.build --verify
 ```
 
+Extra router rows (260 validation and 260 test, twice the frozen set in every label combination)
+are kept apart in `data/heldout/extra/`, so the frozen files never change. Training adds the
+extra validation rows only once they are frozen, which needs
+`data/heldout/extra/review.toml`, and never reads test rows:
+
+```bash
+uv run python -m copilot.datasets.extra
+```
+
+Writer evidence includes figures worked out by code (`copilot/domain/facts.py`); the model copies
+them and does not calculate. The build fails if a target uses a number it is not shown.
+
 ## Training sets
 
 Source rows are in `data/train/source/`. Build and check the router or judge set:
@@ -142,12 +154,28 @@ Use `--role judge` or `--role writer` for the others, and `--model <name>` for a
 candidate. Output goes to `artifacts/runs/<model>/<run id>/`: `run.json` (data and file hashes,
 settings, seed, time, peak RAM, changed weights), `history.csv`, `loss.png` and the checkpoints.
 Training refuses unapproved or altered data, never reads the test split, and stops above the RAM
-limit. "Changed weights" includes changes made by weight decay. Smoke time estimates are rough:
+limit. `run.json` also holds a code fingerprint, so a run can be traced on a copy without Git.
+"Changed weights" includes changes made by weight decay. Smoke time estimates are rough:
 they come from a few rows and ignore slowdown from heat. A full router checkpoint is about
 0.5 GB, so watch the 10 GB disk budget.
+
+## Router (M1)
+
+Compare the three candidate base models, train the winner and choose V1. One command; it can be
+run again after a stop and skips finished steps:
+
+```bash
+uv run python -m copilot.router.pipeline
+```
+
+It writes `artifacts/router_results/`: the scores, `s6_results.zip` and the chosen checkpoint.
+The rule is fixed in `config/router.toml`; the comparison budget is `[compare]` in
+`config/training.toml`. Only validation rows are scored. Losing candidates keep their logs and
+file hashes but not their weights.
 
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
 - `config/models.toml`: which model fills each role. Change `[active]` to swap one.
 - `config/training.toml`: epochs, checkpoints, learning rates, length limits and smoke sizes.
+- `config/router.toml`: how the router's base model and checkpoint are chosen.

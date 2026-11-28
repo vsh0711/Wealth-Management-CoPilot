@@ -2,6 +2,7 @@
 
     uv run python -m copilot.training.run --role router --smoke      # minutes, proves it works
     uv run python -m copilot.training.run --role router --run-id v1  # a real run
+    uv run python -m copilot.training.run --role router --compare    # short comparison budget
     uv run python -m copilot.training.run --role router --run-id v1 --resume
 
 --model picks a registry entry other than the active one for that role.
@@ -18,7 +19,7 @@ from copilot.config import load_settings
 from copilot.domain.errors import DomainError
 from copilot.registry import ROLES, load_registry
 from copilot.training import data, trainer
-from copilot.training.settings import load_role, load_smoke
+from copilot.training.settings import for_comparison, load_role, load_smoke
 
 RUN_ID = re.compile(r"[A-Za-z0-9_.-]{1,60}")
 
@@ -27,7 +28,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--role", required=True, choices=ROLES)
     parser.add_argument("--model", help="registry entry; default is the active one")
-    parser.add_argument("--smoke", action="store_true")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--smoke", action="store_true")
+    kind.add_argument("--compare", action="store_true",
+                      help="the short budget used to compare candidate base models")
     parser.add_argument("--run-id")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out", type=Path, default=trainer.RUNS_DIR)
@@ -48,8 +52,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("run ID may use letters, digits, dot, dash and underscore")
 
     try:
+        settings = load_role(args.role)
+        if args.compare:
+            settings = for_comparison(args.role, settings)
         plan = trainer.Plan(
-            spec, model_files.verify(spec), load_role(args.role), load_settings(),
+            spec, model_files.verify(spec), settings, load_settings(),
             data.load_splits(args.role), args.out / spec.key / run_id,
             load_smoke(args.role) if args.smoke else None)
         record = trainer.train(plan, resume=args.resume)

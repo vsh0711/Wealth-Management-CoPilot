@@ -1,0 +1,41 @@
+{
+  "model": "e5-small",
+  "run_id": "v1",
+  "checkpoint": "epoch-10",
+  "score": 0.7587,
+  "files": {
+    "config.json": "ff4283e54a55c48e8144c82e3f82e843b4e60b9e8367838a86d4f2bc26f7483d",
+    "heads.safetensors": "cbd34a64de6dadf150c280bcd73791804c7c212437be5c1893205546c30b5bc7",
+    "labels.json": "053f9d1acfe59d5064c9dc620f204c6c28882cb4116647d463550d9cd10bdf3f",
+    "model.safetensors": "af6e7cd33abfcd384b0d04aaec0385330f341f6919f274c7b22af421d36cf8cc",
+    "tokenizer.json": "141ad798bbd0931bcf9381a1a1d5215f8d6a032e9a802040c0198393148fe385",
+    "tokenizer_config.json": "073baeda1d4206d2884440810a167a690bfbf44c2ddc38185418fb7bb0e2dc79"
+  },
+  "data": {
+    "router_train.jsonl": "2e48f6d4d24a17268ba7117f0c26f97728b1c2ae446b1d36542d94ab1c3ca6f4",
+    "router_val.jsonl": "889786789f12ebdadaae4d3a92b7b4df3e2ae6b4c935cebbf2ed56292ea02294",
+    "router_val_extra.jsonl": "dedfcc9dcb88f94a0ab49cdf8946aeca3812840513b162bc0c61e3f9a28aa938"
+  },
+  "decided_by": "user",
+  "decided_on": "2026-11-28",
+  "basis": "Added 10-epoch check, run after the 3-epoch comparison results were seen; not part of the fixed rule. By the same score rule it is more than 0.02 ahead of hing-bert.",
+  "replaces": {
+    "model": "hing-bert",
+    "checkpoint": "epoch-10",
+    "chosen_by": "fixed rule (v1.json, comparison.json)"
+  },
+  "worse_than_replaced_on": [
+    "intent English and Hinglish",
+    "data need",
+    "recall of injection, forbidden action and ambiguous"
+  ],
+  "verified_on_mac": {
+    "date": "2026-11-28",
+    "file_hashes_match_run_log": true,
+    "predictions_identical_to_training_machine": true,
+    "p50_ms": 5.274,
+    "p95_ms": 6.102,
+    "peak_ram_gib": 0.864,
+    "result": "mac/e5-small__v1__epoch-10.json"
+  }
+}

@@ -58,6 +58,21 @@ def computed_value(check: str, data: Dataset) -> str:
     raise DataError(f"unknown check {check!r}")
 
 
+# Identifiers such as record or document codes are not figures.
+IDENTIFIERS = re.compile(r"\b[A-Za-z]{1,5}(?:-[A-Za-z]*\d+)+\b|\b[Sv]\d+\b")
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def numbers(text: str) -> set[Decimal]:
+    return {Decimal(n) for n in NUMBER.findall(IDENTIFIERS.sub(" ", text).replace(",", ""))}
+
+
+def unsupported_numbers(row: dict) -> list[str]:
+    """Figures in a writer target that neither the question nor the evidence contains."""
+    seen = numbers(" ".join([row["question"], *(e["text"] for e in row["evidence"])]))
+    return [f"{n:f}" for n in sorted(numbers(" ".join(row["target"].values())) - seen)]
+
+
 def sources_of(row: dict) -> list[str]:
     """Documents (by ID) and records a judge or writer row draws on."""
     if row["model"] == "judge":
@@ -153,6 +168,8 @@ def validate(rows: dict[str, list[dict]], labels: dict, data: Dataset) -> list[s
             problems.append(f"{row['id']}: language does not match the script")
 
     for row in rows["writer"]:
+        if missing := unsupported_numbers(row):
+            problems.append(f"{row['id']}: the evidence lacks {', '.join(missing)}")
         written = f"{row['target']['answer']} {row['target']['calculation']}"
         for check in row["checks"]:
             try:

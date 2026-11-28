@@ -56,7 +56,7 @@
 
 | ID | Question | Status | Target answer | Sources |
 |---|---|---|---|---|
-| W-val-002 | How much should go in each month for PL-101 to close its shortfall? | answered | About Rs 15,116 a month closes the gap of Rs 1,140,118. This is an illustration, not advice. Assumptions: 9% nominal annual return applied monthly; 5% inflation; end-of-month payments. Calculation: Gap 1,140,118 divided by the 60-month annuity factor 75.424 = 15,116 | KN-001:2, KN-001:5-6, plans/PL-101 |
+| W-val-002 | How much should go in each month for PL-101 to close its shortfall? | answered | About Rs 15,116 a month closes the gap of Rs 1,140,118. This is an illustration, not advice. Assumptions: 9% nominal annual return applied monthly; 5% inflation; end-of-month payments. Calculation: Gap 1,140,118 divided by the 60-month annuity factor 75.424 = 15,116 | KN-001:2, KN-001:5-6, plans/PL-101, computed:monthly:PL-101 |
 | W-val-007 | Does ST-07 need to be suspended? | answered | Yes. A quarterly return of -2.1% is at or below -2.00%, so review and suspension apply before the next live session. The record still shows it as active. | KN-009:1, strategies/ST-07 |
 | W-val-010 | Has the pod breached? | clarify | Which pod do you mean, and which limit: the daily loss stop or overnight carry? | KN-009:1 |
 | W-val-024 | Does the collateral rule satisfy banking capital regulation? | abstain | The material calls this an invented internal rule and not regulatory guidance, so it supports no claim about compliance. | KN-013:4 |

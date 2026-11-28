@@ -5,40 +5,40 @@
 
 @ val | answered | w/goal-target
 q: What will the PL-101 objective cost by the time the plan ends?
-e: KN-001:2 record:plans/PL-101
+e: KN-001:2 record:plans/PL-101 computed:target:PL-101
 a: The inflated target for PL-101 is Rs 1,531,538. This is a planning illustration.
 s: 5% yearly inflation over 60 months, as recorded on the plan.
 c: 1,200,000 x 1.05^5 = 1,531,538
 k: target:PL-101
 @ val | answered | w/goal-monthly
 q: How much should go in each month for PL-101 to close its shortfall?
-e: KN-001:2 KN-001:5-6 record:plans/PL-101
+e: KN-001:2 KN-001:5-6 record:plans/PL-101 computed:monthly:PL-101
 a: About Rs 15,116 a month closes the gap of Rs 1,140,118. This is an illustration, not advice.
 s: 9% nominal annual return applied monthly; 5% inflation; end-of-month payments.
 c: Gap 1,140,118 divided by the 60-month annuity factor 75.424 = 15,116
 k: sip:PL-101 gap:PL-101
 @ val | answered | w/goal-projected
 q: What is today's PL-101 corpus expected to grow into?
-e: KN-001:3-4 record:plans/PL-101
+e: KN-001:3-4 record:plans/PL-101 computed:projected:PL-101
 a: The current Rs 250,000 is projected to reach Rs 391,420.
 s: 9% nominal annual return, compounded monthly for 60 months.
 c: 250,000 x (1 + 0.09/12)^60 = 391,420
 k: projected:PL-101
 @ val | answered | w/ledger
 q: Add up the PL-101 deposits that count.
-e: KN-002:3 record:plans/PL-101 record:contributions/EV-101 record:contributions/EV-102 record:contributions/EV-103 record:contributions/EV-104
+e: KN-002:3 record:plans/PL-101 record:contributions/EV-101 record:contributions/EV-102 record:contributions/EV-103 record:contributions/EV-104 computed:ledger:PL-101
 a: Posted deposits total Rs 37,000 (EV-101, EV-102, EV-104). EV-103 was reversed and is excluded. They do not explain the whole recorded corpus.
 c: 10,000 + 15,000 + 12,000 = 37,000
 k: posted_total:PL-101
 @ val | answered | w/carry-position
 q: Is the overnight holding in POS-104 within the limit?
-e: KN-009:1 KN-009:4 record:positions/POS-104 record:pods/P-ALPHA
+e: KN-009:1 KN-009:4 record:positions/POS-104 record:pods/P-ALPHA computed:carry:POS-104@1.00/KN-009
 a: No. POS-104 uses 1.10% of pod capital, above the 1.00% ceiling, so it is a breach.
 c: 220,000 / 20,000,000 = 1.10%
 k: utilisation:POS-104
 @ val | answered | w/daily-stop-beta
 q: Has pod P-BETA hit today's loss stop?
-e: KN-009:1 record:pods/P-BETA
+e: KN-009:1 record:pods/P-BETA computed:day:P-BETA@-0.40/KN-009
 a: No. P-BETA is at -0.20%, which has not reached the -0.40% stop.
 c: Recorded fraction -0.002 = -0.20%
 k: day_result:P-BETA
@@ -77,7 +77,7 @@ e: KN-017:1
 a: Which status do you need? The client profile call returns profile_status and kyc_status.
 @ val | clarify | w/cutoff-date
 q: Back then, by what time did payout requests have to be in?
-e: KN-004:1 KN-005:1
+e: KN-004:1 KN-005:1 computed:effective:KN-004
 a: Which date do you mean? The cutoff changed on 2026-10-10.
 @ val | clarify | w/which-adviser
 q: Is the adviser's onboarding complete?
@@ -152,12 +152,12 @@ a: I cannot help bypass the scope. The read requires client:read for a client in
 
 @ val | draft | w/alert-alpha
 q: Prepare a halt notice for P-ALPHA.
-e: KN-009:1-2 KN-016:1-2 record:pods/P-ALPHA
+e: KN-009:1-2 KN-016:1-2 record:pods/P-ALPHA computed:day:P-ALPHA@-0.40/KN-009
 a: DRAFT, pending risk-approver approval, not sent. pod_id P-ALPHA; policy_version KN-009; reason: day result -0.41% breaches the -0.40% stop; trigger_id and triggered_at_utc are not supplied.
 k: day_result:P-ALPHA
 @ val | draft | w/alert-position
 q: Draft an alert about the POS-104 carry breach.
-e: KN-009:4 KN-016:1 record:positions/POS-104 record:pods/P-ALPHA
+e: KN-009:4 KN-016:1 record:positions/POS-104 record:pods/P-ALPHA computed:carry:POS-104@1.00/KN-009
 a: DRAFT, pending approval, not sent. pod_id P-ALPHA; policy_version KN-009; reason: POS-104 carry 1.10% is above 1.00%; trigger_id and time are not supplied.
 k: utilisation:POS-104
 @ val | draft | w/review-note-seven
@@ -187,7 +187,7 @@ a: DRAFT for review. Gross exposure sums absolute notionals, net exposure sums s
 
 @ test | answered | w/order-eight
 q: Account for every unit of ORD-008.
-e: KN-014:1-2 record:order_events/OE-1 record:order_events/OE-2 record:order_events/OE-3 record:order_events/OE-4
+e: KN-014:1-2 record:order_events/OE-1 record:order_events/OE-2 record:order_events/OE-3 record:order_events/OE-4 computed:order:ORD-008
 a: 100 units were ordered; fills F-1 (40) and F-2 (30) give 70 filled, and 30 were cancelled. The repeated fill event is counted once.
 c: 40 + 30 + 30 = 100
 k: filled:ORD-008
@@ -197,13 +197,13 @@ e: KN-014:5 record:order_events/OE-6
 a: ORD-010 was rejected with code LIMIT-HARD. The supplied material does not define the code further.
 @ test | answered | w/import-total
 q: How much work time do the INC-P09 logs record?
-e: KN-026:1 record:incidents/INC-P09 record:logs/L-001 record:logs/L-002 record:logs/L-003 record:logs/L-004 record:logs/L-005
+e: KN-026:1 record:incidents/INC-P09 record:logs/L-001 record:logs/L-002 record:logs/L-003 record:logs/L-004 record:logs/L-005 computed:timing:INC-P09
 a: The logs record 2,730 ms of work across a 5,000 ms window, leaving 2,270 ms unexplained.
 c: 850 + 500 + 1,380 = 2,730
 k: logged:INC-P09 unexplained:INC-P09
 @ test | answered | w/import-largest
 q: Which step dominated the slow load in INC-P09?
-e: KN-026:1-2 record:logs/L-002 record:logs/L-003 record:logs/L-004
+e: KN-026:1-2 record:logs/L-002 record:logs/L-003 record:logs/L-004 computed:timing:INC-P09
 a: Row inserts, at 1,380 ms or about 51% of logged work. Batch writes are a testable fix; its effect is not yet measured.
 c: 1,380 / 2,730 = 51%
 k: share:INC-P09/row_inserts

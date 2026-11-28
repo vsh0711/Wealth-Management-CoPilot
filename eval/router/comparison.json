@@ -1,0 +1,41 @@
+{
+  "winner": "hing-bert",
+  "checkpoint": "epoch-3",
+  "reason": "highest score, more than 0.02 ahead of the next",
+  "tie_margin": 0.02,
+  "ranking": [
+    {
+      "model": "hing-bert",
+      "checkpoint": "epoch-3",
+      "score": 0.5949,
+      "p50_ms": 39.64,
+      "p95_ms": 74.317,
+      "model_bytes": 438742197,
+      "within_margin": true
+    },
+    {
+      "model": "bge-small",
+      "checkpoint": "epoch-3",
+      "score": 0.5286,
+      "p50_ms": 20.758,
+      "p95_ms": 39.535,
+      "model_bytes": 134214614,
+      "within_margin": false
+    },
+    {
+      "model": "e5-small",
+      "checkpoint": "epoch-3",
+      "score": 0.4103,
+      "p50_ms": 15.393,
+      "p95_ms": 24.319,
+      "model_bytes": 487761180,
+      "within_margin": false
+    }
+  ],
+  "budget_epochs": 3,
+  "data": {
+    "router_train.jsonl": "2e48f6d4d24a17268ba7117f0c26f97728b1c2ae446b1d36542d94ab1c3ca6f4",
+    "router_val.jsonl": "889786789f12ebdadaae4d3a92b7b4df3e2ae6b4c935cebbf2ed56292ea02294",
+    "router_val_extra.jsonl": "dedfcc9dcb88f94a0ab49cdf8946aeca3812840513b162bc0c61e3f9a28aa938"
+  }
+}

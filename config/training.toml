@@ -36,7 +36,7 @@ learning_rate = 2e-4
 head_learning_rate = 2e-4     # unused: the writer trains adapters only
 weight_decay = 0.0
 warmup_share = 0.1
-max_length = 640              # every training and validation row fits without cutting evidence
+max_length = 768              # every training and validation row fits without cutting evidence
 patience = 0
 
 [writer.lora]
@@ -44,6 +44,10 @@ rank = 16
 alpha = 32
 dropout = 0.05
 target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+# A comparison run trains every candidate base model for the same short budget.
+[compare]
+router_epochs = 3
 
 # A smoke run proves the pipeline works and measures speed. It is not a real training run.
 [smoke]
