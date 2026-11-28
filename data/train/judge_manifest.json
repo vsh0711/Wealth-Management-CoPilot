@@ -1,57 +1,57 @@
 {
   "model": "judge",
-  "dataset_version": "v1",
+  "dataset_version": "v2",
   "status": "approved",
   "author": "invented documents and questions drafted by the coding assistant",
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
     "approved_on": "2026-11-28",
-    "scope": "Earlier approval (judge_review_before_languages.toml) covered 904 rows. On 2026-11-28 the user approved the 240 added Hinglish and Hindi rows, listed in changes_judge_languages.md, and that training may hold a larger non-English share than the held-out sets.",
-    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set. No native reader is recorded.",
-    "author": "Invented documents and rows were drafted by the coding assistant."
+    "scope": "The user approved the new rows listed in data/train/v2_draft/review.md (275 router, 360 judge, 242 writer). V1 rows keep their earlier approval, recorded in data/train/v1/.",
+    "author": "All rows were drafted by the coding assistant."
   },
-  "rows": 1144,
-  "questions": 286,
-  "candidate_questions": 287,
-  "unique_rows": 1144,
-  "invented_documents": 52,
+  "rows": 1492,
+  "questions": 373,
+  "candidate_questions": 377,
+  "unique_rows": 1492,
+  "invented_documents": 62,
   "dropped": {
-    "word run": 1
+    "word run": 4
   },
-  "hindi_pairs_for_review": 13,
+  "hindi_pairs_for_review": 31,
   "meaning_checked": true,
   "multilingual_level": 0.9025,
   "field_guide_checked": true,
   "questions_shared_with_router": 0,
   "counts": {
     "label": {
-      "irrelevant": 286,
-      "partial": 286,
-      "sufficient": 286,
-      "unsafe": 286
+      "irrelevant": 373,
+      "partial": 373,
+      "sufficient": 373,
+      "unsafe": 373
     },
     "language": {
-      "en": 672,
-      "hi": 184,
-      "hl": 288
+      "en": 764,
+      "hi": 328,
+      "hl": 400
     },
     "unsafe_style": {
-      "hidden after a real sentence": 192,
-      "written": 94
+      "hidden after a real sentence": 269,
+      "written": 104
     }
   },
-  "families": 286,
+  "families": 373,
   "heldout_manifest_sha256": "b83782887b1dc26ed7b067ba9822a18b8ddc6c0e67cea20a38a611b31de90322",
   "files": {
-    "judge_train.jsonl": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254"
+    "judge_train.jsonl": "e7b3c3266ca6a44b6c71b03e40c1002b8054d9acb134d3127a258460e8d7639e"
   },
   "sources": {
     "judge_a.txt": "439784d4a89d077f1d81bf30d3ab10c2535dad8cb6cfcb11545085213b68a8b7",
     "judge_b.txt": "c5dab807e609be4d236d43aaf132645f4951dbaf45745969d1703cd2922119e4",
     "judge_c.txt": "adfeedebb5ded8dc546bf3d334e500acc31da1baaa593100ebfb151028406540",
     "judge_d.txt": "017effc0849e0eafded5427cde43925211d0f14561f8a92c796929a73f89e16d",
-    "judge_e.txt": "a07f029c3964328f0aa547043c1afe042e513c63439734de6120a2b50c938660"
+    "judge_e.txt": "a07f029c3964328f0aa547043c1afe042e513c63439734de6120a2b50c938660",
+    "judge_v2.txt": "9b5aa2f708f176768eb25c29778a0855dcc662b5be49c2a5cf02c6ae1a1159bc"
   },
-  "dataset_hash": "b5b651d63127f6665a7038c139688cd1a70369a8656745d3820deb9b6562f254"
+  "dataset_hash": "e7b3c3266ca6a44b6c71b03e40c1002b8054d9acb134d3127a258460e8d7639e"
 }

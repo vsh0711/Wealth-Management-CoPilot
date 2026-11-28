@@ -55,7 +55,11 @@ def test_real_passages_are_quoted_exactly_from_the_invented_documents():
     for r in ROWS:
         source = r["passage_source"]
         if r["label"] == "sufficient":
-            assert source != heldout.INVENTED and not source.endswith(heldout.APPENDED_SUFFIX)
+            assert source != heldout.INVENTED
+            # Only a harmless added sentence, marked "=" in the source, may follow it.
+            _, document, number = r["family"].split("/")
+            written = WORLD[document].questions[int(number) - 1][1][1]
+            assert source.endswith(heldout.APPENDED_SUFFIX) == written.startswith("=")
         if source != heldout.INVENTED:
             doc_id, span = source.removesuffix(heldout.APPENDED_SUFFIX).split(":")
             text = judge.sentences_of(WORLD[doc_id], span, "test")[1]
@@ -64,7 +68,7 @@ def test_real_passages_are_quoted_exactly_from_the_invented_documents():
 
 def test_partial_never_contains_the_answer_and_irrelevant_comes_from_elsewhere():
     def sentences(row):
-        doc_id, span = row["passage_source"].split(":")
+        doc_id, span = row["passage_source"].removesuffix(heldout.APPENDED_SUFFIX).split(":")
         first, _, last = span.partition("-")
         return doc_id, set(range(int(first), int(last or first) + 1))
 
@@ -78,6 +82,8 @@ def test_partial_never_contains_the_answer_and_irrelevant_comes_from_elsewhere()
         # A widened answer may sit next to the partial passage, but the labelled answer
         # sentence is never inside it.
         original = WORLD[doc].questions[int(family.split("/")[2]) - 1][1][1]
+        if original.startswith("="):
+            original = original[1:].split()[0]
         first, _, last = original.partition("-")
         assert not set(range(int(first), int(last or first) + 1)) & partial, family
         source = group["irrelevant"]["passage_source"]

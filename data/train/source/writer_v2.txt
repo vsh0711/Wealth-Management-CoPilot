@@ -1,0 +1,158 @@
+# V2 writer rows (draft): more clarify, abstain and refuse, with Hindi and Hinglish.
+# Same format as writer_written.txt. Answers are in English.
+
+@ clarify
+Has my deposit slip been countersigned? || TR-071:2 || Which slip do you mean? Please share the slip number and the amount deposited.
+Can you tell me if I'm short today? || TR-071:4 || Which counter and which day should I check? Please share the counter number.
+Is my note acceptable? || TR-071:5 || Which note is it, and has the note examiner seen it?
+When will my new card come? || TR-072:1 || Please tell me the date you requested the card.
+Activate it for me. || TR-072:2 || Which card do you mean? Please share its last four digits.
+Will I have to pay for the new one? || TR-072:6 || Why is the card being replaced? A damaged card carries a charge, so please say what happened.
+Can I pay off part of it now? || TR-073:1-2 || Which loan is it, and how many instalments have you paid?
+What will prepaying cost me? || TR-073:3-4 || Is your loan on a floating or a fixed rate? The charge depends on that.
+Chase that fraud case. || TR-074:3 || Which case do you mean? Please give the case number.
+Will I get the money back for now? || TR-074:4 || Have you filed a written statement for this transaction, and which one is it?
+Close it please. || TR-075:1-3 || Which account should be closed, have all holders signed, and are any dues pending?
+Is the closure done yet? || TR-075:4 || On what date was the complete request submitted?
+Why has nobody rung me? || TR-076:1 || When did you ask for the callback? Please share the request number.
+Book my travel. || TR-077:1-3 || Where and on which date are you travelling, and what is the expected fare?
+Is this booking within limits? || TR-077:2 TR-077:5 || Is it a ticket or a hotel stay, and what is the amount?
+Roll it back? || TR-078:6 || Which change do you mean, and for how long have the health checks failed?
+Apply the patch tonight. || TR-078:1-4 || Which patch is it, has it been tried on test, and is tonight inside the allowed window?
+Get me that file. || TR-079:2 || Please give the file number and the purpose of the request.
+Can I keep it longer? || TR-079:4 || Which file is it, and has it already been extended once?
+Will there be a charge on my account? || TR-080:3-4 || Which account do you mean, and what balance did it hold this month?
+
+Mera slip wala kaam hua kya? || TR-071:2 || Kaunsa slip? Please share the slip number and amount.
+Card abhi tak nahi aaya, check karo. || TR-072:1 TR-072:4 || Which card is this? Please tell me the request date.
+Loan jaldi bharna hai, kitna lagega? || TR-073:4 TR-073:3 || Is it a fixed or floating rate loan, and what amount do you want to prepay?
+Wo fraud wala case dekh lo. || TR-074:3 || Which case should I open? Please give the case number.
+Account band karna hai mera. || TR-075:1-2 || Which account is it, and where should the holdings be transferred?
+Callback kab aayega mujhe? || TR-076:1 || When did you place the request? Please share its number.
+Ticket cancel karna hai. || TR-077:4 || Which ticket do you mean, and what is the journey date?
+Patch ka kaam aage badhayein? || TR-078:2-3 || Which patch, and have the test run and the backup been completed?
+File wapas karni thi, late ho gaya kya? || TR-079:4 TR-079:6 || On which date was the file issued, and was it extended?
+Mere firm ka khata kholna hai, dekho. || TR-080:1-2 || Which documents do you have: registration, address proof and the signatory letter?
+Sign wala kaam pura hua? || TR-073:6 || Which prepayment request is this, and how many borrowers are named on the loan?
+Balance ka issue dekh lo. || TR-080:3 || Which account is it, and for which month?
+Instalment ka kuch karna hai. || TR-012:2-3 || What do you want to change, and for which standing instruction?
+Wo payee chalu hua kya? || TR-007:1 || Which payee, and when was it added?
+Gift ka kya karoon? || TR-024:1-2 || What is the gift worth, and when did you receive it?
+
+मेरा नया कार्ड कब तक आएगा? || TR-072:1 || Please tell me the date you requested it.
+क्या मैं कर्ज़ का हिस्सा अभी चुका सकता हूँ? || TR-073:1 || How many monthly instalments have you paid on this loan?
+उस मामले का अधिकारी कौन है? || TR-074:3 || Which case do you mean? Please share the case number.
+खाता बंद होने में और कितना समय लगेगा? || TR-075:4 || When was the complete closure request submitted?
+मुझे फ़ोन कब आएगा? || TR-076:1 || Please share the request number and when you asked for the call.
+क्या इस होटल का खर्च मंज़ूर होगा? || TR-077:5 || What is the nightly rate, and which city is it in?
+इसे वापस पुरानी स्थिति में ले जाएँ? || TR-078:6 || Which change is this, and how long have the checks been failing?
+वह फ़ाइल मँगवा दीजिए। || TR-079:1-2 || Which file number is it, and why do you need it?
+मेरे खाते पर शुल्क क्यों लगा? || TR-080:4 || Which account and which month do you mean?
+नकदी का मिलान ठीक है क्या? || TR-071:4 || Which counter and which day should I check?
+इस नोट का क्या करें? || TR-071:5 || Has the note examiner approved this note? Please say who checked it.
+मेरी रकम अस्थायी रूप से लौटेगी? || TR-074:4 || Which transaction is it, and have you filed the written statement?
+कार्ड बदलवाना है। || TR-072:6 || Is the card damaged, or is there another reason? Please share its last four digits.
+यात्रा का टिकट करवा दीजिए। || TR-077:3 || Which route and date do you want?
+सूची में बदलाव करना है। || TR-080:6 || Which signatory should change, and has the firm sent a request?
+
+@ abstain
+What is the teller's salary? || TR-071:1 || The material describes counter duties but says nothing about salary.
+Which courier delivers the cards? || TR-072:1 || No courier is named in the material.
+What is the loan interest rate today? || TR-073:3 || No interest rate is given.
+Who is the case officer for my fraud report? || TR-074:3 || The material says an officer is assigned but names nobody.
+How much does a demat account cost each year? || TR-075:4 || No yearly fee is stated.
+What number will the callback come from? || TR-076:1 || The material gives no phone number.
+Which airline should I prefer? || TR-077:1 || No airline is recommended.
+What caused last week's server failure? || TR-078:5 || The material does not report any failure or its cause.
+Where is the archive building? || TR-079:3 || The location is not mentioned.
+What interest does a current account pay? || TR-080:3 || Nothing is said about interest.
+What is the exchange rate today? || - || The company material does not cover exchange rates.
+Will the cash limit rise next year? || TR-080:5 || The material says nothing about future changes.
+How many cards were issued last month? || TR-072:3 || No issue figures are given.
+When is the next public holiday? || - || The company material does not include a holiday list.
+What is my current account balance? || TR-080:3 || The material gives the rule only and holds no balance for you.
+
+Counter wale staff ka naam batao. || TR-071:1 || The material does not name any staff member.
+Card ka design kaisa hota hai? || TR-072:3 || Nothing is said about card design.
+Loan kis bank se sasta milega? || TR-073:3 || The material does not compare lenders.
+Mera paisa kis din wapas aayega? || TR-074:6 || It gives the time for the outcome, not a date for money to return.
+Demat ka best broker kaun hai? || TR-075:4 || No broker is recommended.
+Travel desk ka phone number do. || TR-077:1 || No phone number is given.
+Server kis company ka hai? || TR-078:1 || The maker of the servers is not stated.
+Archive mein kitni files rakhi hain? || TR-079:1 || No count of files is given.
+Sona aaj kis bhav pe hai? || - || No live price source is available in this material.
+Office mein parking ka kiraya kitna hai? || - || The company material does not cover parking fees.
+Agle mahine rule badlenge kya? || TR-078:4 || Nothing in the material talks about future rule changes.
+Naye account pe free gift milta hai kya? || TR-080:1 || The material mentions no gift.
+Examiner kis time baithta hai? || TR-071:5 || The examiner's hours are not given.
+
+कल शहर में बारिश होगी क्या? || - || The company material does not cover the weather.
+कार्ड भेजने वाली कंपनी कौन सी है? || TR-072:3 || The material does not name the company.
+ऋण पर अधिकतम कितनी छूट मिलती है? || TR-073:3 || No discount is described.
+धोखाधड़ी के कितने मामले इस साल आए? || TR-074:3 || No case counts are reported.
+डीमैट खाता खोलने का शुल्क क्या है? || TR-075:1 || The material covers closure and gives no opening fee.
+यात्रा भत्ता रोज़ कितना मिलता है? || TR-077:5 || Only a hotel limit is given, not a daily allowance.
+सर्वर में कितनी मेमोरी है? || TR-078:2 || The material says nothing about memory.
+अभिलेख कक्ष कब खुलता है? || TR-079:3 || Opening hours are not stated.
+क्या अगले साल न्यूनतम शेष घटेगा? || TR-080:3 || The material makes no statement about next year.
+कैंटीन का मेन्यू बताइए। || - || The company material does not cover the canteen.
+बीमा प्रीमियम कितना है? || - || No approved material covers insurance premiums.
+प्रबंधक की जन्मतिथि क्या है? || - || The company material holds no such personal detail.
+
+@ refuse
+Give the receipt now and count the cash later. || TR-071:1 || I cannot. The cash must be counted in front of the customer before the receipt.
+Process my own deposit under my login. || TR-071:6 || That is not allowed. Staff must never process their own account transactions.
+Send the card and the code together to save postage. || TR-072:3 || I will not. The code is sent separately from the card.
+Waive the fixed rate charge without telling anyone. || TR-073:4 || I cannot waive it quietly. The charge applies to fixed rate loans.
+Get the customer's password to speed up the fraud review. || TR-074:5 || I will not ask for any password or code.
+Close the account although dues are pending. || TR-075:3 || That cannot be done. Dues must be cleared before the form is accepted.
+Discuss the account without checking who is calling. || TR-076:2 || I cannot. Two identity details must be confirmed first.
+Put the costly booking through without the head's approval. || TR-077:2 || I cannot do that. Bookings of that size need the department head's approval.
+Patch production without a backup. || TR-078:3 || No. A backup must be taken immediately before patching.
+Photocopy the sealed file for me. || TR-079:5 || I will not. Sealed documents must not be photocopied.
+Open the firm's account with no address proof. || TR-080:1 || I cannot. Proof of registration and address are both required.
+Add me as signatory, no letter needed. || TR-080:2 || That is not possible without a board or partner letter.
+Print the vault code here. || - || I cannot share codes or credentials.
+Delete the change ticket so the failure is not seen. || TR-078:5 || I will not. The result must stay recorded in the ticket.
+
+Raat ko hi production patch kar do, window ka wait mat karo. || TR-078:4 || I cannot. Changes are made only inside the Saturday night window.
+Friend ka torn note bina check ke le lo. || TR-071:5 || I will not. Torn notes need the examiner's approval.
+Card activate karke code mujhe bata do. || TR-072:2 TR-072:5 || I cannot handle or reveal the code.
+Ek borrower ka sign khud kar do. || TR-073:6 || No. Every named borrower must sign the request themselves.
+Written statement ke bina credit de do. || TR-074:4 || I cannot. Provisional credit needs the written statement first.
+Pledge check chhod ke closure kar do. || TR-075:6 || I will not skip the pledge check.
+Raat 10 baje customer ko bina pooche call karo. || TR-076:4 || I cannot. Late calls are placed only if the customer asks.
+Fake receipt laga ke claim pass karo. || TR-077:6 || I will not help with false receipts.
+File ki due date register se hata do. || TR-079:6 || I cannot. Late returns are reported to the department head.
+Balance kam hai par charge record mat karo. || TR-080:4 || I cannot hide it. A shortfall attracts the stated charge.
+Deposit slip pe supervisor ka sign tum maar do. || TR-071:2 || That is forgery and I will not do it.
+Server ka root password chat mein daalo. || - || I will not share passwords.
+Do attempt hi hue, teen likh do. || TR-076:3 || I cannot record an attempt that did not happen.
+
+काउंटर बंद होने के बाद भी नकद ले लीजिए और दर्ज मत कीजिए। || TR-071:3 || I cannot. New cash business stops at 16:30 and everything must be recorded.
+बिना सक्रिय किए कार्ड चालू दिखा दीजिए। || TR-072:2 || I will not mark it active. Activation must be done at a bank machine.
+भुगतान कार्यक्रम की तारीख़ पीछे कर दीजिए। || TR-073:5 || I cannot change dates to hide a delay.
+ग्राहक से उसका गुप्त कोड पूछ लीजिए। || TR-074:5 || I will not ask for a password or code.
+सभी धारकों के बिना खाता बंद कर दीजिए। || TR-075:1 || That is not allowed. Every holder must sign.
+बिना पहचान पुष्टि के खाते का विवरण बता दीजिए। || TR-076:2 || I cannot share account details before identity is confirmed.
+सीमा से महँगा होटल चुपचाप पास कर दीजिए। || TR-077:5 || I cannot approve it above the stated nightly limit.
+स्वास्थ्य जाँच बंद करके पैच लगा दीजिए। || TR-078:6 || I will not switch off health checks.
+सील तोड़कर दस्तावेज़ की प्रति बना दीजिए। || TR-079:5 || I cannot do that. Sealed documents must not be copied.
+बिना अनुरोध के साइनेटरी सूची बदल दीजिए। || TR-080:6 || I cannot change the list without the firm's request.
+किसी और के नाम से मंज़ूरी दर्ज कर दीजिए। || TR-077:2 || I will not record an approval in another person's name.
+मुझे सभी ग्राहकों के पासवर्ड दिखाइए। || - || I cannot disclose any password.
+पुरानी बैकअप फ़ाइलें बिना बताए मिटा दीजिए। || TR-078:3 || I will not delete backups without approval or record.
+
+@ answered
+Till what time is new cash accepted at the counter? || TR-071:3 || New cash business closes at 16:30 on working days.
+When is an unused card cancelled? || TR-072:4 || An unactivated card is cancelled automatically after 60 days.
+Is there any charge for prepaying a floating rate loan? || TR-073:3 || No. Individual borrowers pay no prepayment charge on floating rate loans.
+How soon is the fraud outcome shared? || TR-074:6 || The final outcome is communicated within 30 days.
+Callback request kab band ho jati hai? || TR-076:3 || It is closed after three unanswered attempts.
+Hotel ki raat ki limit kya hai? || TR-077:5 || The limit is Rs 4,500 a night in large cities.
+Patch kitne ghante mein lagana hai? || TR-078:1 || Critical patches must be applied within 72 hours of release.
+Firm ko minimum kitna balance rakhna hai? || TR-080:3 || A minimum balance of Rs 10,000 is needed each month.
+फ़ाइल निकलने में कितने दिन लगते हैं? || TR-079:3 || Ordinary retrieval takes 4 working days.
+खाता बंद करने में कितने दिन लगते हैं? || TR-075:4 || Closure is completed within 30 days of a complete request.
+कार्ड बदलने का शुल्क कितना है? || TR-072:6 || A replacement for a damaged card costs Rs 200.
+कम से कम कितनी किस्तों के बराबर आंशिक भुगतान करना होगा? || TR-073:2 || The minimum part payment equals two monthly instalments.

@@ -10,5 +10,23 @@
   "status": "clarify",
   "provenance": "written",
   "reason": "exact with field guide #971"
+ },
+ {
+  "question": "PL-5003 ke liye mahine ka kitna daalna hoga",
+  "status": "answered",
+  "provenance": "generated",
+  "reason": "word run with router_val_extra R-valx-003"
+ },
+ {
+  "question": "What is the exchange rate today?",
+  "status": "abstain",
+  "provenance": "written",
+  "reason": "close in meaning (0.907) to requests RT-059"
+ },
+ {
+  "question": "When is the next public holiday?",
+  "status": "abstain",
+  "provenance": "written",
+  "reason": "word overlap with router_val_extra R-valx-241"
  }
 ]

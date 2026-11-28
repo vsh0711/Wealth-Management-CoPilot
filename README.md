@@ -236,6 +236,23 @@ uv run python -m copilot.engine.evaluate
 
 Every request is traced to `artifacts/traces/`. Results are in `eval/runtime/`.
 
+## V2 expansion
+
+Drafted rows are in `data/train/v2_draft/`. Check them in a scratch copy (nothing changes):
+
+```bash
+uv run python -m copilot.datasets.v2 --check
+```
+
+After approval (`data/train/v2_draft/approval.toml`), `--apply` keeps the V1 training files in
+`data/train/v1/` and rebuilds the training sets (changes: `data/train/v2_changes.json`).
+
+Train V2, score each saved epoch and apply the rules in `config/v2.toml`:
+
+```bash
+uv run python -m copilot.v2_run --role router judge writer
+```
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.

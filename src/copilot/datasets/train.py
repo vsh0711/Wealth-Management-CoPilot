@@ -22,7 +22,7 @@ from pathlib import Path
 from copilot import paths
 from copilot.config import read_toml
 from copilot.datasets import heldout, leakage
-from copilot.datasets.build import digest, is_english, write
+from copilot.datasets.build import digest, is_english, later_texts, write
 from copilot.domain.errors import DataError
 from copilot.retrieval.documents import stable_hash
 from copilot.retrieval.language import load_words
@@ -83,6 +83,11 @@ def seed_rows(labels_file: Path, seed_file: Path = SEED_FILE) -> list[dict]:
     if rewrites:
         raise DataError(f"rewrites name prompts that do not exist: {sorted(rewrites)}")
     return rows
+
+
+def version_of(folder: Path, model: str) -> str:
+    """"v2" once the expansion file for this model is part of the sources."""
+    return "v2" if (folder / "source" / f"{model}_v2.txt").is_file() else "v1"
 
 
 def router_rows(folder: Path = TRAIN_DIR / "source", seeds: bool = True) -> list[dict]:
@@ -265,6 +270,8 @@ def build_router(folder: Path = TRAIN_DIR, embedders=None, seed: int = 42) -> di
     held_texts = [leakage.Text(r["id"], heldout.question_text(r))
                   for items in held.values() for r in items]
     protected = leakage.protected_texts() + held_texts
+    if version_of(folder, "router") != "v1":
+        protected += later_texts()
     # Supplied prompts come first so that written rows yield to them.
     rows.sort(key=lambda r: not r["provenance"].startswith("seed"))
     rows, dropped = drop_repeats(rows)
@@ -306,7 +313,7 @@ def build_router(folder: Path = TRAIN_DIR, embedders=None, seed: int = 42) -> di
     reasons = Counter(d["reason"].split(" (")[0].split(" with ")[0] for d in dropped)
     review = read_review(folder / "router_review.toml")
     manifest = {
-        "model": "router", "dataset_version": "v1",
+        "model": "router", "dataset_version": version_of(folder, "router"),
         "status": "approved" if review else "draft",
         "author": "supplied seed prompts labelled, and new rows written, by the coding assistant",
         "review": review,

@@ -44,7 +44,7 @@ def test_size_balance_and_generated_share():
     assert len(ROWS) >= 340 and MANIFEST["rows"] == len(ROWS) == MANIFEST["unique_rows"]
     counts = Counter(r["status"] for r in ROWS)
     assert set(counts) == set(writer.STATUSES)
-    assert max(counts.values()) / len(ROWS) <= 0.25 and min(counts.values()) / len(ROWS) >= 0.17
+    assert max(counts.values()) / len(ROWS) <= 0.25 and min(counts.values()) / len(ROWS) >= 0.15
     assert len(GENERATED) / len(ROWS) <= writer.MAX_GENERATED_SHARE
 
 

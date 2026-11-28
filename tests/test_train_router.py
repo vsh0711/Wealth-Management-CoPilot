@@ -91,10 +91,19 @@ def test_rewrite_of_an_unknown_prompt_is_an_error(tmp_path):
         train.seed_rows(labels)
 
 
-@pytest.mark.parametrize("column", ["intent", "risk", "language"])
+@pytest.mark.parametrize("column", ["intent", "language"])
 def test_training_mix_is_close_to_the_held_out_mix(column):
     test = [r for r in HELD["router"] if r["split"] == "test"]
     assert train.distribution_gap(ROWS, test, column) <= 0.06
+
+
+def test_v1_matched_the_risk_mix_and_v2_adds_weight_to_risky_kinds():
+    test = [r for r in HELD["router"] if r["split"] == "test"]
+    first = [json.loads(line) for line in (train.TRAIN_DIR / "v1" / "router_train.jsonl")
+             .read_text(encoding="utf-8").splitlines()]
+    assert train.distribution_gap(first, test, "risk") <= 0.06
+    share = lambda rows: sum(r["risk"] != "none" for r in rows) / len(rows)
+    assert share(ROWS) > share(first)
 
 
 def test_similar_spelling_is_dropped_for_hindi_and_hinglish_only():
@@ -193,7 +202,7 @@ def test_manifest_records_how_the_set_was_checked():
     assert "coding assistant" in MANIFEST["author"]
     assert MANIFEST["review"]["approved_by"] == "user"
     assert MANIFEST["review"]["human_reviewed"] == "True"
-    assert "confirmed they reviewed" in MANIFEST["review"]["scope"]
+    assert "approved" in MANIFEST["review"]["scope"]
     listed = json.loads((FOLDER / "router_dropped.json").read_text(encoding="utf-8"))
     assert sum(MANIFEST["dropped"].values()) == len(listed)
 

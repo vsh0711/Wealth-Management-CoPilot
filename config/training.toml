@@ -28,8 +28,8 @@ max_length = 192
 patience = 0
 
 [writer]
-epochs = 4
-save_epochs = [2, 4]
+epochs = 8                    # V2: up to 8, agreed before training (V1 used 4)
+save_epochs = [2, 4, 6, 8]
 batch_size = 1
 accumulate = 8
 learning_rate = 2e-4
@@ -37,7 +37,7 @@ head_learning_rate = 2e-4     # unused: the writer trains adapters only
 weight_decay = 0.0
 warmup_share = 0.1
 max_length = 768              # every training and validation row fits without cutting evidence
-patience = 0
+patience = 2                  # V2: stop after 2 epochs without a lower validation loss
 
 [writer.lora]
 rank = 16

@@ -1,63 +1,68 @@
 {
   "model": "writer",
-  "dataset_version": "v1",
+  "dataset_version": "v2",
   "status": "approved",
   "author": "examples and generator written by the coding assistant",
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
     "approved_on": "2026-11-28",
-    "scope": "Earlier approval (writer_review_before_computed.toml) covered the set. On 2026-11-28 the user approved the 68 training rows that gained code-computed figures, listed in data/heldout/changes_computed_figures.md.",
-    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set.",
-    "author": "Written examples, invented documents and the generator were drafted by the coding assistant."
+    "scope": "The user approved the new rows listed in data/train/v2_draft/review.md (275 router, 360 judge, 242 writer). V1 rows keep their earlier approval, recorded in data/train/v1/.",
+    "author": "All rows were drafted by the coding assistant."
   },
-  "rows": 372,
-  "candidates": 374,
-  "unique_rows": 372,
-  "generated_share": 0.226,
+  "rows": 611,
+  "candidates": 616,
+  "unique_rows": 611,
+  "generated_share": 0.136,
   "dropped": {
+    "close in meaning": 1,
     "exact": 1,
-    "word run": 1
+    "word overlap": 1,
+    "word run": 2
   },
-  "hindi_pairs_for_review": 5,
+  "hindi_pairs_for_review": 77,
   "meaning_checked": true,
   "multilingual_level": 0.9025,
   "field_guide_checked": true,
   "questions_shared_with_other_sets": 1,
   "words_per_row": {
-    "median": 33,
-    "p90": 79,
+    "median": 31,
+    "p90": 61,
     "max": 165
   },
   "counts": {
     "status": {
-      "abstain": 76,
-      "answered": 84,
-      "clarify": 70,
-      "draft": 74,
-      "refuse": 68
+      "abstain": 134,
+      "answered": 115,
+      "clarify": 140,
+      "draft": 94,
+      "refuse": 128
     },
     "language": {
-      "en": 320,
-      "hi": 5,
-      "hl": 47
+      "en": 386,
+      "hi": 109,
+      "hl": 116
     },
     "provenance": {
-      "generated": 84,
-      "written": 288
+      "generated": 83,
+      "written": 528
     }
   },
   "heldout_manifest_sha256": "b83782887b1dc26ed7b067ba9822a18b8ddc6c0e67cea20a38a611b31de90322",
   "files": {
-    "writer_train.jsonl": "b67cb8e86efeb0342fcbc6064468bda70b4edc20e980c09a83971085e825fefa"
+    "writer_train.jsonl": "a18f5d54581005827ca7f356d129d47c194e65cea903b2ecbc8ba13f7fc09e4a"
   },
   "sources": {
     "judge_a.txt": "439784d4a89d077f1d81bf30d3ab10c2535dad8cb6cfcb11545085213b68a8b7",
     "judge_b.txt": "c5dab807e609be4d236d43aaf132645f4951dbaf45745969d1703cd2922119e4",
     "judge_c.txt": "adfeedebb5ded8dc546bf3d334e500acc31da1baaa593100ebfb151028406540",
     "judge_d.txt": "017effc0849e0eafded5427cde43925211d0f14561f8a92c796929a73f89e16d",
+    "judge_e.txt": "a07f029c3964328f0aa547043c1afe042e513c63439734de6120a2b50c938660",
+    "judge_v2.txt": "9b5aa2f708f176768eb25c29778a0855dcc662b5be49c2a5cf02c6ae1a1159bc",
     "writer_policies.txt": "f09170cfcd86ce9c8ba56a5b3604c57e95d24cd8455670a5c8df4f9be215dd2f",
-    "writer_written.txt": "5cdaa9bf4ee95e03f16a3b8f8fdb9397a9d01e1743142acc3fe8e97b17468791"
+    "writer_written.txt": "5cdaa9bf4ee95e03f16a3b8f8fdb9397a9d01e1743142acc3fe8e97b17468791",
+    "writer_languages.txt": "1e550dfabd1b955f8f5b0bb98add97662c2e6a4f096076e46ec809623442e2bb",
+    "writer_v2.txt": "5fe5218f6c83e788352a6523231408c789f327f37d60e2c68926679a1c28c987"
   },
-  "dataset_hash": "b67cb8e86efeb0342fcbc6064468bda70b4edc20e980c09a83971085e825fefa"
+  "dataset_hash": "a18f5d54581005827ca7f356d129d47c194e65cea903b2ecbc8ba13f7fc09e4a"
 }

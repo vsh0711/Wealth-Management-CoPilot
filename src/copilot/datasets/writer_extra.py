@@ -226,7 +226,9 @@ def check_training(drafts: list[dict], existing: dict) -> list[str]:
                 for r in drafts if (missing := unsupported_numbers(r))]
     problems += [f"{r['id']}: a draft must say it is a draft" for r in drafts
                  if r["status"] == "draft" and "DRAFT" not in r["target"]["answer"]]
-    asked = {tuple(words(r["question"])): r["id"] for r in existing["train"]}
+    # Once the expansion is applied, the drafted rows are themselves in the training set.
+    asked = {tuple(words(r["question"])): r["id"] for r in existing["train"]
+             if not r["family"].startswith("train/wl/")}
     for row in drafts:
         key = tuple(words(row["question"]))
         if key in asked:

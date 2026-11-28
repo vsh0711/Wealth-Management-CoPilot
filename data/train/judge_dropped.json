@@ -3,5 +3,20 @@
   "family": "train/TR-024/4",
   "question": "What is needed before a supplier lunch?",
   "reason": "word run with J-test-065"
+ },
+ {
+  "family": "train/TR-038/3",
+  "question": "प्राथमिकता कम करने का अधिकार किसके पास है?",
+  "reason": "word run with writer_val_extra W-valx-019"
+ },
+ {
+  "family": "train/TR-040/2",
+  "question": "Urgent retrieval ke liye kiski approval chahiye?",
+  "reason": "word run with writer_val_extra W-valx-014"
+ },
+ {
+  "family": "train/TR-076/9",
+  "question": "तीन बार जवाब न मिलने पर अनुरोध का क्या होता है?",
+  "reason": "word run with writer_val_extra W-valx-018"
  }
 ]

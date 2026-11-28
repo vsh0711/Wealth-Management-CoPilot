@@ -1,0 +1,6 @@
+# Who reviewed the V2 training rows. Copied into each training manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-28
+scope = "The user approved the new rows listed in data/train/v2_draft/review.md (275 router, 360 judge, 242 writer). V1 rows keep their earlier approval, recorded in data/train/v1/."
+author = "All rows were drafted by the coding assistant."

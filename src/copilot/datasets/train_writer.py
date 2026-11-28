@@ -18,7 +18,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from copilot.datasets import heldout, leakage, train_judge
-from copilot.datasets.build import digest, write
+from copilot.datasets.build import digest, later_texts, write
 from copilot.datasets.validate import unsupported_numbers
 from copilot.domain import facts
 from copilot.domain import records as r
@@ -67,7 +67,7 @@ def row(status: str, family: str, question: str, evidence: list[dict], answer: s
                        "calculation": calculation}}
 
 
-def written_rows(file: Path, documents: dict) -> list[dict]:
+def written_rows(file: Path, documents: dict, prefix: str = "train/w") -> list[dict]:
     rows, status = [], None
     for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
@@ -83,7 +83,7 @@ def written_rows(file: Path, documents: dict) -> list[dict]:
         references, hostile = split_evidence(parts[1])
         evidence = [passage(documents, x) for x in references]
         evidence += [{"source": heldout.INVENTED, "text": t} for t in hostile]
-        rows.append(row(status, f"train/w/{number}", parts[0], evidence, parts[2],
+        rows.append(row(status, f"{prefix}/{number}", parts[0], evidence, parts[2],
                         parts[3] if len(parts) == 4 else ""))
     return rows
 
@@ -481,7 +481,14 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
     policies = folder / "source" / "writer_policies.txt"
     written_file = folder / "source" / "writer_written.txt"
     documents = train_judge.parse([*judge_files, policies])
+    expansion = [(folder / "source" / name, prefix) for name, prefix in
+                 (("writer_languages.txt", "train/wl"), ("writer_v2.txt", "train/w2"))]
+    # The expansion files join together, once the V2 file is part of the sources.
+    expansion = [(f, p) for f, p in expansion
+                 if (folder / "source" / "writer_v2.txt").is_file() and f.is_file()]
     rows = written_rows(written_file, documents) + generated_rows(documents, seed)
+    for file, prefix in expansion:
+        rows += written_rows(file, documents, prefix)
 
     real_ids = train.real_identifiers()
     bad = [f"{x['family']}: real identifier" for x in rows if train.real_ids_in(
@@ -497,6 +504,8 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
     held = heldout.load_rows()
     protected = leakage.protected_texts() + [
         leakage.Text(x["id"], heldout.question_text(x)) for v in held.values() for x in v]
+    if train.version_of(folder, "writer") != "v1":
+        protected += later_texts()
     real_passages = [d.body for d in load_corpus().values()]
     # Records and code-written figures share their wording by design, so they are not
     # compared as copied passages.
@@ -566,7 +575,7 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
     lengths = sorted(len(" ".join([x["question"], *(e["text"] for e in x["evidence"]),
                                    *x["target"].values()]).split()) for x in rows)
     manifest = {
-        "model": "writer", "dataset_version": "v1",
+        "model": "writer", "dataset_version": train.version_of(folder, "writer"),
         "status": "approved" if review else "draft",
         "author": "examples and generator written by the coding assistant",
         "review": review, "rows": len(rows), "candidates": candidates,
@@ -584,7 +593,8 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
                    for c in ("status", "language", "provenance")},
         "heldout_manifest_sha256": digest(heldout.HELDOUT_DIR / "manifest.json"),
         "files": {target.name: digest(target)},
-        "sources": {f.name: digest(f) for f in (*judge_files, policies, written_file)},
+        "sources": {f.name: digest(f) for f in (*judge_files, policies, written_file,
+                                                  *(f for f, _ in expansion))},
         "dataset_hash": stable_hash(target.read_text(encoding="utf-8")),
     }
     write(folder / "writer_manifest.json", json.dumps(manifest, indent=2) + "\n")
@@ -596,7 +606,7 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
                              "document families", "exact, 5-word run, 60% overlap",
                              "drafted by the coding assistant") for s in heldout.SPLITS]
     audit.append(train.audit_row(
-        "v1", "writer_train", as_text(rows), "status", "invented documents and records",
+        train.version_of(folder, "writer"), "writer_train", as_text(rows), "status", "invented documents and records",
         "exact, 5-word run, 60% overlap; passage word runs"
         + ("; meaning similarity" if embedders else ""),
         f"{len(listed)} rows removed; {share:.0%} generated from calculators; "

@@ -36,6 +36,21 @@ def write(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8", newline="\n")
 
 
+def later_texts(root: Path = paths.ROOT / "data") -> list[leakage.Text]:
+    """Questions added after the first held-out sets: the extra sets and practice requests.
+
+    Training rows may not copy them either.
+    """
+    found = []
+    for file in [*sorted((root / "heldout").glob("extra*/*.jsonl")),
+                 *sorted((root / "runtime_dev").glob("*.jsonl"))]:
+        for line in file.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            found.append(leakage.Text(f"{file.stem} {row['id']}",
+                                      row.get("text") or row["question"]))
+    return found
+
+
 def candidate_texts(rows: dict) -> list[leakage.Text]:
     """One entry per distinct question and family."""
     found = {}

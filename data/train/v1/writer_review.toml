@@ -1,0 +1,7 @@
+# Review record for the writer training set. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-28
+scope = "Earlier approval (writer_review_before_computed.toml) covered the set. On 2026-11-28 the user approved the 68 training rows that gained code-computed figures, listed in data/heldout/changes_computed_figures.md."
+hindi_check = "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set."
+author = "Written examples, invented documents and the generator were drafted by the coding assistant."

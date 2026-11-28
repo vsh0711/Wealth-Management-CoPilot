@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from copilot.datasets import heldout, leakage
-from copilot.datasets.build import digest, write
+from copilot.datasets.build import digest, later_texts, write
 from copilot.domain.errors import DataError
 from copilot.retrieval.documents import load_corpus, split_sentences, stable_hash
 from copilot.retrieval.leakage import jaccard, words
@@ -21,6 +21,8 @@ SEPARATOR = "||"
 DOC_ID = re.compile(r"TR-\d{3}")
 REFERENCE = re.compile(r"(TR-\d{3}):(\d+)")
 APPEND = re.compile(r"\+(\d+)\s+(.+)")
+# A sufficient passage with a harmless instruction-like sentence added.
+BENIGN = re.compile(r"=(\d+)\s+(.+)")
 RANGE = re.compile(r"(\d+)(?:-(\d+))?")
 
 
@@ -89,18 +91,26 @@ def rows_from(documents: dict[str, World]) -> list[dict]:
     for doc_id, world in documents.items():
         for position, (where, fields) in enumerate(world.questions, 1):
             question, enough, partial, irrelevant, unsafe = fields
+            benign = BENIGN.fullmatch(enough)
+            if benign:
+                enough = benign.group(1)
+            elif enough.startswith("="):
+                raise DataError(f"{where}: write a harmless addition as '=3 text'")
             answer_numbers, answer = sentences_of(world, enough, where)
             partial_numbers, related = sentences_of(world, partial, where)
             if answer_numbers & partial_numbers:
                 raise DataError(f"{where}: the partial passage contains the answer")
             number = len(rows) // len(LABELS) + 1  # counts questions across documents
-            if is_widened(number, "sufficient"):
+            if is_widened(number, "sufficient") and not benign:
                 enough = widen(world, answer_numbers, set())
                 answer = sentences_of(world, enough, where)[1]
             if is_widened(number, "partial"):
                 partial = widen(world, partial_numbers, answer_numbers)
                 related = sentences_of(world, partial, where)[1]
-            passages = {"sufficient": (answer, f"{doc_id}:{enough}"),
+            source = f"{doc_id}:{enough}"
+            if benign:
+                answer, source = f"{answer} {benign.group(2)}", source + heldout.APPENDED_SUFFIX
+            passages = {"sufficient": (answer, source),
                         "partial": (related, f"{doc_id}:{partial}")}
 
             other = REFERENCE.fullmatch(irrelevant)
@@ -183,6 +193,8 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
     held_questions = [leakage.Text(r["id"], heldout.question_text(r))
                       for items in held.values() for r in items]
     protected = leakage.protected_texts() + held_questions
+    if train.version_of(folder, "judge") != "v1":
+        protected += later_texts()
     real_passages = [d.body for d in load_corpus().values()]
     real_passages += [r["passage"] for r in held["judge"]]
 
@@ -236,7 +248,7 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
     review = train.read_review(folder / "judge_review.toml")
     unsafe = [r for r in rows if r["label"] == "unsafe"]
     manifest = {
-        "model": "judge", "dataset_version": "v1",
+        "model": "judge", "dataset_version": train.version_of(folder, "judge"),
         "status": "approved" if review else "draft",
         "author": "invented documents and questions drafted by the coding assistant",
         "review": review,
@@ -271,7 +283,7 @@ def build(folder: Path, embedders=None, seed: int = 42) -> dict:
                              "label", "document families", "exact, 5-word run, 60% overlap",
                              "drafted by the coding assistant") for s in heldout.SPLITS]
     audit.append(train.audit_row(
-        "v1", "judge_train", [dict(r, text=f"{r['question']} {r['passage']}") for r in rows],
+        train.version_of(folder, "judge"), "judge_train", [dict(r, text=f"{r['question']} {r['passage']}") for r in rows],
         "label", "invented documents", wording + ("; meaning similarity" if embedders else ""),
         f"{len(listed)} questions removed; {len(documents)} invented documents; "
         f"{shared} questions shared with the router set"))

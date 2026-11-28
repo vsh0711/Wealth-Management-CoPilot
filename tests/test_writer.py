@@ -165,7 +165,7 @@ def test_an_adapter_trained_on_other_data_is_refused(tmp_path):
 
 
 def test_v1_data_matches_its_run_log():
-    """The draft training rows must not have entered the training set."""
-    manifest = json.loads((paths.ROOT / "data/train/writer_manifest.json").read_text())
+    """The copy of V1 never holds the expansion rows."""
+    manifest = json.loads((paths.ROOT / "data/train/v1/writer_manifest.json").read_text())
     assert manifest["rows"] == 372
     assert writer_extra.TRAIN_DRAFT.name not in manifest["sources"]

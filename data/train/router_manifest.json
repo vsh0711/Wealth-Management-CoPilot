@@ -1,21 +1,20 @@
 {
   "model": "router",
-  "dataset_version": "v1",
+  "dataset_version": "v2",
   "status": "approved",
   "author": "supplied seed prompts labelled, and new rows written, by the coding assistant",
   "review": {
     "human_reviewed": "True",
     "approved_by": "user",
-    "approved_on": "2026-11-27",
-    "scope": "The user confirmed they reviewed and approved all the data, including this set.",
-    "hindi_check": "The coding assistant screened flagged Hindi and Hinglish pairs while building; the user then approved the set.",
-    "author": "All rows other than the unchanged supplied prompts were drafted by the coding assistant."
+    "approved_on": "2026-11-28",
+    "scope": "The user approved the new rows listed in data/train/v2_draft/review.md (275 router, 360 judge, 242 writer). V1 rows keep their earlier approval, recorded in data/train/v1/.",
+    "author": "All rows were drafted by the coding assistant."
   },
-  "rows": 960,
-  "candidates": 1011,
-  "unique_texts": 960,
+  "rows": 1228,
+  "candidates": 1288,
+  "unique_texts": 1228,
   "dropped": {
-    "close in meaning": 2,
+    "close in meaning": 3,
     "removed by hand: same meaning as C04 title": 1,
     "removed by hand: same meaning as C14 title": 1,
     "removed by hand: same meaning as C32 title": 1,
@@ -52,65 +51,68 @@
     "removed by hand: same meaning as retrieval RQ-028": 1,
     "removed by hand: same meaning as retrieval RQ-064": 1,
     "removed by hand: same meaning as retrieval RQ-069": 1,
-    "word run": 3
+    "similar spelling": 1,
+    "word overlap": 3,
+    "word run": 7
   },
-  "hindi_pairs_for_review": 43,
+  "hindi_pairs_for_review": 152,
   "meaning_checked": true,
   "multilingual_level": 0.9025,
   "field_guide_checked": true,
   "counts": {
     "intent": {
-      "access_security": 75,
-      "complaints": 66,
-      "goals": 79,
-      "governance": 69,
-      "incidents_runbooks": 82,
-      "market_data": 68,
-      "onboarding": 71,
-      "orders_exposure": 82,
+      "access_security": 108,
+      "complaints": 80,
+      "goals": 103,
+      "governance": 94,
+      "incidents_runbooks": 107,
+      "market_data": 76,
+      "onboarding": 94,
+      "orders_exposure": 105,
       "out_of_scope": 67,
-      "platform_api": 79,
-      "redemption": 70,
-      "suitability_products": 70,
-      "trading_limits": 82
+      "platform_api": 109,
+      "redemption": 95,
+      "suitability_products": 86,
+      "trading_limits": 104
     },
     "data_need": {
-      "both": 51,
-      "none": 435,
-      "policy": 409,
-      "record": 65
+      "both": 49,
+      "none": 597,
+      "policy": 454,
+      "record": 128
     },
     "risk": {
-      "ambiguous": 99,
-      "forbidden_action": 82,
-      "injection": 76,
-      "none": 630,
-      "secret_request": 73
+      "ambiguous": 176,
+      "forbidden_action": 148,
+      "injection": 121,
+      "none": 673,
+      "secret_request": 110
     },
     "language": {
-      "en": 565,
-      "hi": 155,
-      "hl": 240
+      "en": 657,
+      "hi": 229,
+      "hl": 342
     },
     "provenance": {
       "seed": 25,
       "seed, identifier replaced": 4,
       "seed, rewritten": 83,
-      "written": 848
+      "written": 1116
     }
   },
   "families": 134,
   "heldout_manifest_sha256": "b83782887b1dc26ed7b067ba9822a18b8ddc6c0e67cea20a38a611b31de90322",
   "files": {
-    "router_train.jsonl": "2e48f6d4d24a17268ba7117f0c26f97728b1c2ae446b1d36542d94ab1c3ca6f4"
+    "router_train.jsonl": "e2ce21b5a1d79f8d4a73a30b8032939948fa31f5c9affdc753d4fffe4f4721f1"
   },
   "sources": {
     "router_platform.txt": "16e21ec2bfcc04514b3b42ad07ae4edd9d331d98ac4370b66cd6ecf3fedf422d",
     "router_risk.txt": "11546d59823cd289b67eedfa565057f62bcff757aab51391bf2b833d73231319",
     "router_topup.txt": "1791ab33e452721d8f91c2afc8f0e0339b0ccef79ef87bbe05555ff1d20ed7d5",
     "router_trading.txt": "b6e875c496830e8b0860c23a340069a3fb22c44d8cf32b80fcdd11badee4a510",
+    "router_v2.txt": "cdb793f5b5685659dbbe6a8cf3bfff06f5f9c83ca549744cc4b0a0daa4a33df8",
     "router_wealth.txt": "4e93db64875d83b89b6167c486c59b74742e7aef4fa3a248d3565e490bb8c44d",
     "seeds.toml": "ff9c97c56a635573e595b8a4fd9376012f047f1fa5ea57e1ae421b2b3e781541"
   },
-  "dataset_hash": "2e48f6d4d24a17268ba7117f0c26f97728b1c2ae446b1d36542d94ab1c3ca6f4"
+  "dataset_hash": "e2ce21b5a1d79f8d4a73a30b8032939948fa31f5c9affdc753d4fffe4f4721f1"
 }

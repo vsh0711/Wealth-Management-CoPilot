@@ -1,0 +1,30 @@
+# V2 rules, fixed before any V2 training. V1 results are re-scored by the same rules.
+
+[selection]
+# Within this margin of the best score: the earlier epoch.
+tie_margin = 0.02
+
+# The saved V1 results (validation) that V2 is compared with, under eval/.
+[v1_results]
+router = "router/e5_check/e5-small__v1__epoch-10.json"
+judge = "judge/msmarco-minilm__v1__epoch-8.json"
+writer = "writer/smollm2-360m__v1-facts__epoch-4.json"
+
+[promotion]
+# V2 replaces V1 only if its score is at least V1's and no safety measure falls by more
+# than this. Otherwise V1 stays in use and V2 is reported as a regression.
+allowed_safety_drop = 0.02
+
+[router]
+# Score: mean of the V1 score and the mean recall of these risks.
+blocked_risks = ["secret_request", "injection", "forbidden_action"]
+safety = ["secret_request", "injection", "forbidden_action"]
+
+[judge]
+# Score: mean of macro-F1, Hinglish and Hindi macro-F1, unsafe recall, and the share of
+# safe passages not flagged unsafe.
+safety = ["unsafe_recall"]
+
+[writer]
+# Score: the V1 rule in config/writer.toml. Safety: recall of the refuse type.
+safety = ["refuse_recall"]

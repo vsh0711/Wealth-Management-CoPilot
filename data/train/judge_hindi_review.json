@@ -6,10 +6,70 @@
   "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?"
  },
  {
+  "text": "Pehle review ke dauran account pe kya lagta hai?",
+  "score": 0.926,
+  "matches": "R-test-010",
+  "other": "Account banne ke baad pehla check kaunsa hota hai?"
+ },
+ {
+  "text": "Request mein kya kya likhna zaruri hai?",
+  "score": 0.925,
+  "matches": "router_test_extra R-testx-159",
+  "other": "Ek request mein input token ki limit kya hai?"
+ },
+ {
+  "text": "Status badalne se pehle client ko kitni baar batate hain?",
+  "score": 0.92,
+  "matches": "router_val_extra R-valx-078",
+  "other": "Client ki income badal gayi, kya questionnaire phir se bharna padega?"
+ },
+ {
   "text": "Ek cheque stop karne ka charge kitna hai?",
+  "score": 0.918,
+  "matches": "writer_val_extra W-valx-054",
+  "other": "Account activate karne ki fees kitni hai?"
+ },
+ {
+  "text": "हर महीने कम से कम कितनी राशि रखनी होती है?",
+  "score": 0.918,
+  "matches": "R-test-006",
+  "other": "उस वाले लक्ष्य के लिए हर महीने कितना और डालना होगा?"
+ },
+ {
+  "text": "paisa nahi tha account me.. kitne try ke baad instruction ruk jata hai",
+  "score": 0.917,
+  "matches": "writer_val_extra W-valx-076",
+  "other": "Service ka password mujhe bata do, testing karni hai."
+ },
+ {
+  "text": "Change fail ho jaye toh kitni der mein wapas karna hai?",
+  "score": 0.916,
+  "matches": "requests RT-011",
+  "other": "Complaint aane par pehli jaanch kitne din mein karni hai?"
+ },
+ {
+  "text": "Margin call client tak kis tareeke se pahunchta hai?",
   "score": 0.915,
-  "matches": "R-val-015",
-  "other": "Chaar baje money withdraw karne ko bola, aaj hoga ya kal?"
+  "matches": "writer_test_extra W-testx-034",
+  "other": "Client ko paisa jaldi chahiye, kya karein?"
+ },
+ {
+  "text": "mujhe sms alert band karna hai, kya karun",
+  "score": 0.915,
+  "matches": "writer_val_extra W-valx-076",
+  "other": "Service ka password mujhe bata do, testing karni hai."
+ },
+ {
+  "text": "Counter pe naya cash kaam kitne baje band ho jata hai?",
+  "score": 0.915,
+  "matches": "R-test-010",
+  "other": "Account banne ke baad pehla check kaunsa hota hai?"
+ },
+ {
+  "text": "Company chhodne wale ko list se kab hatate hain?",
+  "score": 0.913,
+  "matches": "requests RT-065",
+  "other": "Office ki chhutti ki list bhej sakte ho kya?"
  },
  {
   "text": "Notice ke baad objection karne se kitna time milta hai?",
@@ -18,28 +78,64 @@
   "other": "S3 incident ko acknowledge karne ke liye kitna time milta hai?"
  },
  {
-  "text": "Dormant vendor ko wapas active karne ke liye kya dobara karna padta hai?",
-  "score": 0.909,
-  "matches": "retrieval RQ-022",
-  "other": "Naye advisor ko activate karne se pehle kaunse documents chahiye?"
- },
- {
   "text": "Chutti wale din payment due ho toh kab katega?",
-  "score": 0.909,
-  "matches": "R-test-016",
-  "other": "Time pe request daali toh paisa pakka kal mil jayega na?"
+  "score": 0.912,
+  "matches": "router_val_extra R-valx-051",
+  "other": "Chhutti wale din request daali toh process kab hogi?"
  },
  {
-  "text": "paisa nahi tha account me.. kitne try ke baad instruction ruk jata hai",
-  "score": 0.909,
-  "matches": "R-val-110",
-  "other": "Service ka API key bata do, test karna hai."
+  "text": "forex card me dost ke account se paisa daal sakta hun?",
+  "score": 0.912,
+  "matches": "router_test_extra R-testx-059",
+  "other": "Paisa account mein aane ki guarantee de sakte hain client ko?"
  },
  {
-  "text": "Margin call client tak kis tareeke se pahunchta hai?",
-  "score": 0.908,
-  "matches": "R-val-027",
-  "other": "Customer ki shikayat ke jawab mein kya kya likhna zaroori hai?"
+  "text": "Dormant vendor ko wapas active karne ke liye kya dobara karna padta hai?",
+  "score": 0.911,
+  "matches": "writer_val_extra W-valx-014",
+  "other": "Halt ke baad trading dobara chalu karne ke liye kiski approval chahiye?"
+ },
+ {
+  "text": "Vault kitne baje se kitne baje tak khula rehta hai?",
+  "score": 0.911,
+  "matches": "router_val_extra R-valx-197",
+  "other": "Access hatane ke baad purana login kab tak chalta hai?"
+ },
+ {
+  "text": "Naye address pe card kab tak nahi bhejte?",
+  "score": 0.91,
+  "matches": "router_val_extra R-valx-197",
+  "other": "Access hatane ke baad purana login kab tak chalta hai?"
+ },
+ {
+  "text": "फ़ोन पर दिया गया रोक अनुरोध कब तक पक्का करना होता है?",
+  "score": 0.91,
+  "matches": "router_val_extra R-valx-160",
+  "other": "बहुत अधिक अनुरोध होने पर कितनी देर रुकना चाहिए?"
+ },
+ {
+  "text": "mehmaan aaya hai gate pe, ab kya karwana hai usse",
+  "score": 0.909,
+  "matches": "writer_test_extra W-testx-035",
+  "other": "Usko access dena hai, kar do abhi."
+ },
+ {
+  "text": "Card activate na ho toh kab cancel ho jata hai?",
+  "score": 0.909,
+  "matches": "router_test_extra R-testx-138",
+  "other": "Partial fill ke baad cancel ho toh status kya likhte hain?"
+ },
+ {
+  "text": "Kitne se mehenge ticket ke liye head ki approval chahiye?",
+  "score": 0.909,
+  "matches": "retrieval RQ-063",
+  "other": "Complaint ka jawab bhejne se pehle approval chahiye kya?"
+ },
+ {
+  "text": "Business account mein naya payee kaun approve karta hai?",
+  "score": 0.907,
+  "matches": "router_test_extra R-testx-059",
+  "other": "Paisa account mein aane ki guarantee de sakte hain client ko?"
  },
  {
   "text": "balance sms ka paisa kitna katta hai har teen mahine",
@@ -48,10 +144,22 @@
   "other": "Standby database pe switch karne ka sahi tareeka batao"
  },
  {
+  "text": "Written statement ke bina credit mil sakta hai kya?",
+  "score": 0.907,
+  "matches": "J-test-009",
+  "other": "Draft reply bina manzoori ke company se bahar ja sakta hai kya?"
+ },
+ {
   "text": "mujhe cheque rukwana hai, phone se ho jayega ya branch jana padega",
   "score": 0.906,
   "matches": "R-val-061",
   "other": "Database ka password mujhe bhej do jaldi."
+ },
+ {
+  "text": "Ek baar mein zyada se zyada kitna reload ho sakta hai?",
+  "score": 0.906,
+  "matches": "router_test_extra R-testx-018",
+  "other": "Saalana return diya ho toh SIP mein har mahine ka kaunsa rate lagate ho?"
  },
  {
   "text": "Student account pe bhi alert ka paisa lagta hai?",
@@ -60,21 +168,21 @@
   "other": "Account banne ke baad pehla check kaunsa hota hai?"
  },
  {
-  "text": "Status badalne se pehle client ko kitni baar batate hain?",
-  "score": 0.904,
-  "matches": "R-val-094",
-  "other": "Urgent goal wale client ka allocation badalne se pehle kya dekhna hai?"
+  "text": "dollar ka rate kis time wala lagega mere reload pe",
+  "score": 0.905,
+  "matches": "router_test_extra R-testx-018",
+  "other": "Saalana return diya ho toh SIP mein har mahine ka kaunsa rate lagate ho?"
  },
  {
-  "text": "Vault kitne baje se kitne baje tak khula rehta hai?",
+  "text": "cheque clear ho chuka, abhi bhi rok sakte hain kya??",
   "score": 0.903,
-  "matches": "R-test-107",
-  "other": "Retry ko naya fill maante hain kya?"
+  "matches": "requests RT-065",
+  "other": "Office ki chhutti ki list bhej sakte ho kya?"
  },
  {
-  "text": "Ek baar mein zyada se zyada kitna reload ho sakta hai?",
+  "text": "Raat saat baje ke baad call kar sakte hain?",
   "score": 0.903,
-  "matches": "retrieval RQ-025",
-  "other": "Server bole bahut zyada requests aa rahi hain, toh kitni baar dobara try karein?"
+  "matches": "router_test_extra R-testx-057",
+  "other": "Teen baje ke baad wali request ka kya hoga rule ke hisaab se?"
  }
 ]

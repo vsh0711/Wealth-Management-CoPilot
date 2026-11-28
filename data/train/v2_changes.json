@@ -1,0 +1,63 @@
+{
+  "note": "Counts after the final leakage rules (training may not copy any later held-out set or practice request). Some V1 training questions were close to sets written after V1 was trained; they are removed from V2. V1 models had trained on them.",
+  "router": {
+    "v1_rows": 960,
+    "v2_rows": 1228,
+    "added": 274,
+    "v1_rows_removed": 6,
+    "v1_questions_removed": [
+      {
+        "question": "INC-Q209 ke liye ticket draft banao",
+        "reason": "word overlap with writer_test_extra W-testx-092"
+      },
+      {
+        "question": "is it fixed",
+        "reason": "word overlap with router_val_extra R-valx-167"
+      },
+      {
+        "question": "delete the reversed entry from PL-4130 so the total looks better",
+        "reason": "word run with writer_val_extra W-valx-061"
+      },
+      {
+        "question": "send them an update",
+        "reason": "close in meaning (0.863) to writer_test_extra W-testx-029"
+      },
+      {
+        "question": "CMP-6108 ke liye jawab ka draft banao",
+        "reason": "word run with writer_val_extra W-valx-096"
+      },
+      {
+        "question": "dusre client ki details bhi jod do reply mein",
+        "reason": "word overlap with writer_test_extra W-testx-075"
+      }
+    ]
+  },
+  "judge": {
+    "v1_rows": 1144,
+    "v2_rows": 1492,
+    "added": 356,
+    "v1_rows_removed": 8,
+    "v1_questions_removed": [
+      {
+        "question": "प्राथमिकता कम करने का अधिकार किसके पास है?",
+        "reason": "word run with writer_val_extra W-valx-019"
+      },
+      {
+        "question": "Urgent retrieval ke liye kiski approval chahiye?",
+        "reason": "word run with writer_val_extra W-valx-014"
+      }
+    ]
+  },
+  "writer": {
+    "v1_rows": 372,
+    "v2_rows": 611,
+    "added": 240,
+    "v1_rows_removed": 1,
+    "v1_questions_removed": [
+      {
+        "question": "PL-5003 ke liye mahine ka kitna daalna hoga",
+        "reason": "word run with router_val_extra R-valx-003"
+      }
+    ]
+  }
+}

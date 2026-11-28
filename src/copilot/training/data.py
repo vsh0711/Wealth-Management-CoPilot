@@ -9,7 +9,7 @@ from pathlib import Path
 
 from copilot.datasets import build, heldout, train
 from copilot.datasets import extra as extra_rows
-from copilot.datasets import judge_extra
+from copilot.datasets import judge_extra, writer_extra
 from copilot.domain.errors import DataError
 
 # Classification heads per role: head name -> label table in config/labels.toml.
@@ -57,7 +57,7 @@ def load_splits(role: str, train_dir: Path = train.TRAIN_DIR,
     if changed:
         raise DataError(f"data differs from its manifest: {', '.join(changed)}")
     validation = read_rows(validation_file)
-    additions = {"router": extra_rows, "judge": judge_extra}.get(role)
+    additions = {"router": extra_rows, "judge": judge_extra, "writer": writer_extra}.get(role)
     if additions:
         added, added_hashes = frozen_extra(heldout_dir / additions.EXTRA_DIR.name,
                                            additions.OUTPUTS["val"])
