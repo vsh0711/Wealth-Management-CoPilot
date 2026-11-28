@@ -137,6 +137,8 @@ thresholds or rules. A later retrained version could not claim an untouched test
 
 No change helped enough to be installed: see `runtime/answering/summary.md`.
 
-## Not done
+## Judged writer answers
 
-- Writer V2 answers have not been judged by hand (V1 had 30).
+The same 30 questions as for V1, marked by the coding assistant at the user's request on
+29 November: truthful 22 (V1 17), useful 16 (V1 13), both 14 (V1 10). See
+`writer/review_v2_answers.md`.

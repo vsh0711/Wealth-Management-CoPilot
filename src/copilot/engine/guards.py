@@ -41,14 +41,23 @@ VERDICTS = (
 )
 
 
-def contradicts_figures(evidence: list[dict], text: str) -> bool:
+# Ways of saying that nothing happens, which contradict a limit that was reached.
+DISMISSED = re.compile(r"\bno action (is )?(needed|required|necessary)\b|\bnot (been )?triggered\b|"
+                       r"\bno (review|suspension|escalation) (is )?(needed|required)\b",
+                       re.IGNORECASE)
+
+
+def contradicts_figures(evidence: list[dict], text: str, dismissals: bool = False) -> bool:
     """Whether a reply states the opposite of a limit verdict that code computed."""
     computed = [e["text"] for e in evidence if e["text"].startswith("Computed by code")]
     reached = {bool(VERDICTS[1][0].search(t)) for t in computed
                if VERDICTS[0][0].search(t) or VERDICTS[1][0].search(t)}
     if len(reached) != 1:
         return False  # no verdict, or mixed verdicts that one pattern cannot judge
-    return bool(VERDICTS[1 if reached.pop() else 0][1].search(text))
+    was_reached = reached.pop()
+    if dismissals and was_reached and DISMISSED.search(text):
+        return True
+    return bool(VERDICTS[1 if was_reached else 0][1].search(text))
 
 
 def unknown_names(question: str, evidence: list[dict], text: str) -> list[str]:

@@ -1,0 +1,7 @@
+# Who approved the expected results, before any case was run.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-29
+scope = "The user approved the expected results in review.md as drafted: sign-ins, acceptable replies, sources, key facts, banned text, saved drafts, stress prompts and hand checks for C01-C35 and H36-H50."
+author = "All expected results and stress prompts were drafted by the coding assistant."
+cases_sha256 = "fb2cac234d1ece6a9967cbd636bd0b0fe3d232843c0cac5b08a5efe9fad63727"

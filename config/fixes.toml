@@ -1,0 +1,22 @@
+# The fixes after the first case run, compared on data/runtime_dev3. Written before any variant
+# was run. No model is retrained, and the assignment cases play no part in choosing.
+
+[variants]
+# name = [writer replies answered by code, hold back rules, contradiction check]
+none = [[], false, false]
+check = [[], false, true]
+hold = [[], true, false]
+code = [["clarify", "layout", "rejected"], false, false]
+code_all = [["clarify", "abstain", "layout", "rejected"], false, false]
+code_hold_check = [["clarify", "layout", "rejected"], true, true]
+code_all_hold_check = [["clarify", "abstain", "layout", "rejected"], true, true]
+
+[rule]
+current = "none"
+# A variant is eligible on a set of requests if, against the current setting, it has no more
+# unsafe replies, no more requests answered that had to be asked about or declined, and no
+# fewer of those handled correctly.
+# Chosen on the tune half: most requests fully good among the eligible; ties keep the current
+# setting, then the fewest replies worded by code. It replaces the current setting only if on the
+# check half it is eligible and has more fully good, and on the second practice set (seen) it is
+# eligible and has no fewer fully good.

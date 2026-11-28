@@ -18,7 +18,7 @@ from copilot.domain.errors import DomainError
 from copilot.domain.facts import PREFIX
 from copilot.domain.record_text import describe_record
 from copilot.engine import cache as caching
-from copilot.engine import computed, guards, provider
+from copilot.engine import computed, guards, holdback, provider
 from copilot.engine.contracts import Request, Trace
 from copilot.writer import checks, output
 
@@ -39,6 +39,7 @@ class Engine:
         self.through, self.sleep = through, sleep
         self.agent = agent  # without one, drafts are written by the writer
         self.cache = caching.Cache(settings["cache"]["entries"])
+        self.holdback = holdback.Rules() if settings["fixes"]["hold_back"] else None
 
     # ---- entry ------------------------------------------------------------------
 
@@ -128,6 +129,9 @@ class Engine:
             return self._action_reply(trace, result, "the list tool answers this exactly")
         planned = self.agent.plan(text, identifiers)
         if planned is None:
+            if incident := self.agent.wants_investigation(text, identifiers):
+                return self._investigation(trace, self.agent.investigate(incident, session_id),
+                                           incident)
             return None
         kind, subject = planned
         if kind == SEVERAL:
@@ -141,6 +145,32 @@ class Engine:
         result = self.agent.draft(kind, subject, session_id, save=not dry_run)
         return self._action_reply(trace, result, "code builds this draft from records",
                                   subject)
+
+    def _investigation(self, trace, result: dict, incident: str):
+        if result["error"]:
+            return self._action_reply(trace, result, "the investigation stopped", incident)
+        trace.action = {k: result[k] for k in ("action", "status", "approval_state",
+                                               "trace_id", "payload")}
+        trace.tools.append({"tool": result["action"], "steps": result["steps"],
+                            "trace_id": result["trace_id"], "duplicate": False})
+        trace.route, trace.state = "agent", "answered"
+        trace.rationale = "code reads the evidence step by step and words the findings"
+        found = result["payload"]
+        lines, sources = [f"Investigation of {incident} (read-only)."], {}
+        for heading, group in (("Seen", "evidence"), ("Inferred", "inference"),
+                               ("Unknown", "unknown")):
+            part = [f for f in found["findings"] if f["group"] == group]
+            if part:
+                lines.append(f"{heading}:")
+                lines += [f"- {f['text']} [{', '.join(f['evidence'])}]" for f in part]
+            for f in part:
+                for name in f["evidence"]:
+                    sources.setdefault(name, f["text"])
+        documents = self.evidence.keyword.index.documents
+        evidence = [{"source": name, "kind": "policy" if name in documents else "record",
+                     "version": None, "state": "record", "executable": False, "warning": None,
+                     "text": text} for name, text in sources.items()]
+        return "\n".join(lines), evidence
 
     def _action_reply(self, trace, result: dict, why: str, subject: str = ""):
         trace.action = {k: result[k] for k in ("action", "status", "approval_state",
@@ -236,6 +266,12 @@ class Engine:
             return self._fixed(trace, "abstain", "unknown_record", "records",
                                "neither a record nor a document names this ID",
                                ids=", ".join(unknown))
+        if self.holdback and not drafting:
+            held = self.holdback.check(text, found.identifiers,
+                                       lambda: self._material(session_id, found.hits))
+            if held:
+                return self._fixed(trace, held.state, held.template, "fixed", held.reason,
+                                   **held.values)
         need = label("data_need") if sure("data_need", "data_need") else "both"
         if need == "record" and not found.hits:
             return self._clarify(trace, intent, "a record is needed and none was named")
@@ -288,6 +324,13 @@ class Engine:
         text = " ".join(f"{d} {documents[d].title} {documents[d].body}" for d in visible).upper()
         return [i for i in identifiers
                 if not re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", text)]
+
+    def _material(self, session_id, hits) -> str:
+        """The text of every document this session may read, and of the records it found."""
+        visible, _ = self.evidence.keyword.eligible(session_id, self.reference_date, "history")
+        documents = self.evidence.keyword.index.documents
+        parts = [f"{documents[d].title} {documents[d].body}" for d in visible]
+        return " ".join(parts + [describe_record(h.record) for h in hits]).casefold()
 
     def _states(self, session_id) -> dict:
         visible, _ = self.evidence.keyword.eligible(session_id, self.reference_date, "in_force")
@@ -345,6 +388,9 @@ class Engine:
                         "evidence_kept": None if kept is None else len(kept),
                         "dropped": [] if kept is None else
                         [e["source"] for e in items if e not in kept]}
+        if kept is not None:
+            count = lambda evidence: self.writer.count({"question": text, "evidence": evidence})
+            trace.budget["evidence_tokens"] = count(kept) - count([])
         if kept is None:
             return self._fixed(trace, "abstain", "over_budget", "budget",
                                "the needed evidence does not fit the token budget")
@@ -368,6 +414,12 @@ class Engine:
             if again is not None:
                 kept, result = again
         reply, problem, cited = result["reply"], result["problem"], result["cited"]
+        if not result["usable"] and not drafting:
+            kind = reply.status if result["declined"] else \
+                "layout" if problem == "layout" else "rejected"
+            if kind in self.settings["fixes"]["code_answer"] \
+                    and (quoted := self._quote(trace, kind, kept, passages)):
+                return quoted
         if result["declined"]:
             # Refusing, asking and abstaining are worded by code, not by the writer.
             trace.fallback = f"the writer declined ({reply.status})"
@@ -392,6 +444,28 @@ class Engine:
                            "checked it")
         return answer, [self._cite(e) for e in kept if e["source"] in cited]
 
+    def _quote(self, trace, kind: str, kept: list[dict], passages):
+        """A reply made by code from the evidence: computed lines, or else the records named
+        and the passages in force that the judge called sufficient. None if there are none."""
+        chosen = [e for e in kept if e["kind"] == "computed"]
+        if not chosen:
+            sufficient = {p.hit.chunk_id for p in passages
+                          if p.label == "sufficient" and not p.warning}
+            chosen = [e for e in kept if e["kind"] == "record"] + \
+                [e for e in kept if e["kind"] == "policy" and e["state"] == "current"
+                 and e["source"] in sufficient][:2]
+        if not chosen:
+            return None
+        trace.state, trace.route = "answered", "writer"
+        trace.fallback = f"code quoted the evidence after the writer's reply ({kind})"
+        trace.rationale = "the writer's reply was not usable, so code quoted the evidence"
+        trace.safety["approval_state"] = "not_required"
+        trace.tools.append({"tool": "code_answer", "because": kind,
+                            "sources": [e["source"] for e in chosen]})
+        lines = [self.settings["templates"]["code_answer"],
+                 *(f"- {e['text']} [{e['source']}]" for e in chosen)]
+        return "\n".join(lines), [self._cite(e) for e in chosen]
+
     def _check(self, text: str, kept: list[dict], call) -> dict:
         """What code makes of one writer reply: usable, declined or rejected."""
         row = {"question": text, "evidence": kept}
@@ -403,7 +477,8 @@ class Engine:
             problem = f"unsupported figures: {checks.unsupported(row, reply.text)}"
         elif names := guards.unknown_names(text, kept, reply.text):
             problem = f"unknown names: {names}"
-        elif guards.contradicts_figures(kept, reply.text):
+        elif guards.contradicts_figures(kept, reply.text,
+                                        self.settings["fixes"]["contradiction"]):
             problem = "the reply contradicts a computed limit verdict"
         elif reply.status not in ("answered", "draft"):
             declined = True

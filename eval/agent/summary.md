@@ -56,6 +56,6 @@ Found by trying them; 1 to 6 were fixed on 28 November, with tests.
 | 4. A draft could be approved after its records changed | Records are read again at approval and commit; a difference blocks it |
 | 5. A future trigger time was accepted | Rejected if after the reference date or before the policy took effect; trigger ID must look like `TRG-…` |
 | 6. Two drafts in one request gave one; "raise" and "file" were missed | The app asks which draft first; "raise" and "file" work for incidents |
-| 7. No multi-tool investigation workflow and no tool retry | **Not fixed**; planned for S14 |
+| 7. No multi-tool investigation workflow and no tool retry | Added in S14: a read-only investigation of one named incident within 6 steps, and one retry for a read that times out |
 
 The trial run above was made before these fixes.

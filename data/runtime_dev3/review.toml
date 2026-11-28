@@ -1,0 +1,6 @@
+# Who reviewed the third practice set. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-29
+scope = "The user approved the 80 practice requests in review.md and the pass rule in config/fixes.toml."
+author = "All requests were drafted by the coding assistant after seeing which assignment cases failed."

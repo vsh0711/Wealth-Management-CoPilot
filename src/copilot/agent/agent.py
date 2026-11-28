@@ -8,7 +8,7 @@ import re
 import uuid
 from datetime import datetime, time, timezone
 
-from copilot.agent import drafts, schema
+from copilot.agent import drafts, investigate, schema
 from copilot.agent.store import APPROVED, COMMITTED, DENIED, PENDING, InvalidTransition
 from copilot.agent.tools import ToolFailure
 from copilot.engine.contracts import load_schema, violations
@@ -70,6 +70,29 @@ class Agent:
         if named:
             return named[0]
         return (unnamed[0], None) if unnamed and not identifiers else None
+
+    def wants_investigation(self, text: str, identifiers) -> str | None:
+        """The incident to look into, when the request names one and asks for that."""
+        if not investigate.ASKED.search(text):
+            return None
+        named = [i.upper() for i in identifiers
+                 if i.upper() in self.tools.data.tables["incidents"]]
+        return named[0] if len(named) == 1 else None
+
+    def investigate(self, incident_id: str, session_id: str) -> dict:
+        """Read-only: nothing is drafted or changed."""
+        trace_id, steps = self.new_id(), Steps(self.settings["limits"]["steps"])
+        try:
+            payload = investigate.run(self.tools, session_id, incident_id, steps)
+        except ToolFailure as failure:
+            if steps.done and steps.done[-1]["status"] == "started":
+                steps.done[-1]["status"] = failure.code
+            self.store.log(trace_id, "refused", session_id, code=failure.code,
+                           action=investigate.KIND)
+            return self._result(investigate.KIND, failure.code, "not_required", trace_id, {},
+                                steps, error=failure.code)
+        return self._result(investigate.KIND, "completed", "not_required", trace_id, payload,
+                            steps)
 
     def wants_rejected_list(self, text: str, identifiers) -> bool:
         return not identifiers and bool(REJECTED_LIST.search(text))

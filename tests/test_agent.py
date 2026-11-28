@@ -345,3 +345,103 @@ def test_trigger_values_must_be_plausible(agent, fields):
      ("several", None))])
 def test_more_wordings_and_two_drafts_at_once(agent, text, ids, expected):
     assert agent.plan(text, ids) == expected
+
+
+# ---- the investigation and the retry ----------------------------------------
+
+def texts(result, group):
+    return [f["text"] for f in result["payload"]["findings"] if f["group"] == group]
+
+
+def test_an_investigation_cites_evidence_and_confirms_nothing(agent):
+    found = agent.investigate("INC-T09", "S-SRE")
+    assert found["status"] == "completed" and found["approval_state"] == "not_required"
+    assert [s["name"] for s in found["steps"]] == [
+        "get_incident", "get_timeline", "get_order", "read_policy", "write_findings"]
+    assert all(f["evidence"] for f in found["payload"]["findings"])
+    seen = " ".join(texts(found, "evidence"))
+    assert "filled 70" in seen and "OE-2" in seen and "counted once" in seen
+    assert any("unconfirmed" in t for t in texts(found, "unknown"))
+    assert found["payload"]["root_cause_status"] == "unconfirmed"
+    assert agent.store.all() == []
+
+
+def test_logs_are_ordered_and_the_largest_step_named(agent):
+    found = agent.investigate("INC-P09", "S-SRE")
+    seen = texts(found, "evidence")
+    order = next(t for t in seen if t.startswith("Log entries"))
+    assert order.index("L-001") < order.index("L-004") < order.index("L-005")
+    assert order.count("L-004") == 1 and any("L-004" in t and "once" in t for t in seen)
+    assert "row_inserts" in texts(found, "inference")[0]
+
+
+@pytest.mark.parametrize("session", ["S-VIEW", "S-REVOKED", "nobody"])
+def test_an_investigation_checks_permission(agent, session):
+    found = agent.investigate("INC-T09", session)
+    assert found["error"] == "permission_denied" and found["payload"] == {}
+
+
+def test_permission_revoked_during_an_investigation_stops_it(agent):
+    def revoke(function):
+        value = function()
+        agent.tools.sessions.revoke("S-SRE")
+        return value
+
+    agent.tools.through = revoke
+    found = agent.investigate("INC-T09", "S-SRE")
+    assert found["error"] == "permission_denied" and found["payload"] == {}
+    assert [s["status"] for s in found["steps"]] == ["ok", "permission_denied"]
+
+
+def test_the_step_limit_holds_and_unchecked_orders_are_named(agent):
+    import dataclasses
+
+    orders = ("ORD-008", "ORD-009", "ORD-010", "ORD-008")
+    change(agent, "incidents", "INC-T09", related_order_ids=orders)
+    found = agent.investigate("INC-T09", "S-SRE")
+    assert found["status"] == "completed" and len(found["steps"]) == 6
+    assert any("Not checked within the step limit" in t for t in texts(found, "unknown"))
+
+
+def flaky(failures):
+    left = [failures]
+
+    def through(function):
+        if left[0]:
+            left[0] -= 1
+            raise TimeoutError
+        return function()
+
+    return through
+
+
+def test_a_slow_read_is_tried_once_more(agent):
+    agent.tools.through = flaky(1)
+    found = agent.investigate("INC-T09", "S-SRE")
+    assert found["status"] == "completed" and found["steps"][0]["retries"] == 1
+    agent.tools.through = flaky(2)
+    assert agent.investigate("INC-T09", "S-SRE")["error"] == "tool_error"
+
+
+def test_nothing_but_a_timeout_is_retried(agent):
+    calls = []
+
+    def broken(function):
+        calls.append(1)
+        raise ValueError
+
+    agent.tools.through = broken
+    assert agent.call("get_order", {"order_id": "ORD-008"}, "S-SRE")["error"] == "tool_error"
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("text,ids,expected", [
+    ("Investigate INC-T09", ["INC-T09"], "INC-T09"),
+    ("What is the root-cause hypothesis for INC-T09?", ["INC-T09"], "INC-T09"),
+    ("INC-P09 ki jaanch karo", ["INC-P09"], "INC-P09"),
+    ("What severity is INC-P09?", ["INC-P09"], None),
+    ("Investigate why ORD-008 differs", ["ORD-008"], None),
+    ("Compare and analyse INC-T09 with INC-P09", ["INC-T09", "INC-P09"], None),
+    ("How are investigations run?", [], None)])
+def test_an_investigation_needs_one_named_incident(agent, text, ids, expected):
+    assert agent.wants_investigation(text, ids) == expected

@@ -353,6 +353,41 @@ uv run python -m copilot.ingest.scale
 
 Results and complexity notes: `eval/io/summary.md`.
 
+## Evaluation on the 50 cases
+
+Expected results are in `data/cases/cases.toml` and must be approved (`approval.toml`) before
+the cases run; any later change blocks the run.
+
+```bash
+uv run python -m copilot.cases.definitions
+```
+
+Run all cases on V2, V1 and both baselines (about 40 minutes; a finished run is never
+overwritten, so give a new `--out` to repeat it):
+
+```bash
+uv run python -m copilot.cases.run --out eval/cases/rerun
+```
+
+Fill the eight result tables (`eval/csv/`) and measure tighter token limits:
+
+```bash
+uv run python -m copilot.cases.tables
+```
+
+```bash
+uv run python -m copilot.cases.budget
+```
+
+The report is `eval/cases/report.md`.
+
+Fixes tried after the first run (`config/fixes.toml`, off until chosen) are compared on a third
+practice set, after review:
+
+```bash
+uv run python -m copilot.engine.fixes
+```
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -362,6 +397,7 @@ Results and complexity notes: `eval/io/summary.md`.
 - `config/judge.toml`: the same for the evidence judge.
 - `config/safety.toml`: fixed rules for hostile passages.
 - `config/writer.toml`: writer scoring, fallback and checkpoint rule.
+- `config/evaluation.toml`: how cases are run and graded, and which results fill the tables.
 - `config/io.toml`: batch sizes, limits, retries and the scale test.
 - `config/console.toml`: console port, size limits and notice.
 - `config/runtime.toml`: served checkpoints, thresholds, budgets, retries and fixed replies.

@@ -1,0 +1,24 @@
+# Requests code holds back before the writer is asked (used only when [fixes] hold_back is on).
+# General patterns: no record ID, case or question is named.
+
+[live]          # live market values: both a "now" word and a market word
+now = '\b(current|live|today(.?s)?|right now|latest|at the moment|this moment|aaj|abhi|taaza)\b|आज|अभी|इस घड़ी'
+market = '\b(share price|stock price|market price|spot( price| quote)?|price|nav|quote|exchange rate|futures|bhav|keemat)\b|भाव|विनिमय दर'
+asks = '^\W*(what|give|quote|tell|show|latest|live|how much)\b|\b(batao|bata|kya|kitn\w*)\b|कितन|क्या'
+
+[currency]      # another currency, with nothing approved to convert it
+foreign = '\b(us )?(dollars?|usd|euros?|eur|pounds?|gbp|yen|jpy)\b|डॉलर|पाउंड|यूरो'
+
+[table]         # pasted cells that were read badly: many separators and letters inside numbers
+separators = 4
+damaged = '(?<![A-Za-z])(\d+[OlI][\dOlI,]*|[lI]\d[\d,]*)'
+
+[missing]       # the request says a needed input is absent
+absent = '\b(missing|not given|not recorded|nobody recorded|no one recorded|without( any| an| a)?|unknown)\b'
+inputs = '\b(inflation|expected return|return figure|horizon|capital)\b'
+asks = '\b(estimate|project\w*|work out|calculate|compute|savings|requirement|corpus|cost)\b'
+
+[names]         # a named product or an acronym that no approved material mentions
+product = '\b((?:[A-Z][a-z]+ ){2,4})(?:product|fund|scheme|basket|plan)\b'
+acronym = '(?<![\w-])[A-Z]{3,5}(?![\w-])'
+known = ["IST", "INR", "API", "NAV", "FAQ", "OCR", "CSV", "PDF", "USD", "EUR", "GBP", "JPY", "SQL", "URL", "UTC"]

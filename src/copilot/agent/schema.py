@@ -17,16 +17,18 @@ INPUTS = {
     "get_order": shape(order_id=TEXT),
     "list_rejected_orders": shape(),
     "get_incident": shape(incident_id=TEXT),
+    "get_timeline": shape(incident_id=TEXT),
     "get_complaint": shape(complaint_id=TEXT),
 }
 OUTPUTS = {
     "get_plan": shape(plan_id=TEXT, client_id=TEXT, record=TEXT),
     "get_trading_status": shape(subject_id=TEXT, pod_id=TEXT, checks=ITEMS),
     "get_order": shape(order_id=TEXT, filled={"type": "integer", "minimum": 0}, summary=TEXT,
-                       event_ids=LIST),
+                       event_ids=LIST, repeated_events=LIST),
     "list_rejected_orders": shape(orders=ITEMS),
     "get_incident": shape(incident_id=TEXT, severity=TEXT, summary=TEXT, status=TEXT,
-                          evidence_ids=LIST),
+                          order_ids=LIST, evidence_ids=LIST),
+    "get_timeline": shape(incident_id=TEXT, entries=ITEMS, contributors=ITEMS, repeated=LIST),
     "get_complaint": shape(complaint_id=TEXT, issue=TEXT, status=TEXT, owner_team=TEXT,
                            resolution=TEXT, tenant=TEXT),
 }

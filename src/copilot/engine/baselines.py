@@ -52,7 +52,7 @@ class SingleBaseline(Engine):
         cited = checks.citations(kept, reply.text, 0.3)
         return reply.text, [self._cite(e) for e in kept if e["source"] in cited]
 
-    def handle(self, body):
+    def handle(self, body, fresh: bool = False, simulated: str | None = None):
         began = time.perf_counter()
         request = Request.parse(body)
         trace = Trace(request.request_id)

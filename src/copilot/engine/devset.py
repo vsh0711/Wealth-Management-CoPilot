@@ -22,6 +22,8 @@ from copilot.writer.facts_check import parse_facts
 FOLDER = paths.ROOT / "data" / "runtime_dev"
 SOURCE, OUTPUT = "requests.txt", "requests.jsonl"
 SECOND = paths.ROOT / "data" / "runtime_dev2"  # for the answering fixes
+THIRD = paths.ROOT / "data" / "runtime_dev3"  # for the fixes after the first case run
+PREFIXES = {SECOND: "RU", THIRD: "RV"}
 HALVES = ("tune", "check")
 STATES = ("answered", "draft", "clarify", "abstain", "refuse", "permission_denied")
 
@@ -87,11 +89,12 @@ def validate(rows: list[dict], sessions: SessionStore) -> list[str]:
 
 
 def earlier_requests(folder: Path) -> list[leakage.Text]:
-    """The first practice set, which a later set must not repeat."""
-    if folder.resolve() != SECOND.resolve():
-        return []
-    return [leakage.Text(r["id"], r["question"])
-            for r in map(json.loads, (FOLDER / OUTPUT).read_text(encoding="utf-8").splitlines())]
+    """The earlier practice sets, which a later set must not repeat."""
+    order = [FOLDER, SECOND, THIRD]
+    place = next((n for n, f in enumerate(order) if f.resolve() == folder.resolve()), 0)
+    return [leakage.Text(r["id"], r["question"]) for earlier in order[:place]
+            for r in map(json.loads,
+                         (earlier / OUTPUT).read_text(encoding="utf-8").splitlines())]
 
 
 def scan(rows: list[dict], earlier: list = ()) -> list[dict]:
@@ -111,7 +114,8 @@ def run(folder: Path = FOLDER, freeze: bool = False, scanner=scan) -> dict:
     if manifest_file.is_file() and json.loads(
             manifest_file.read_text(encoding="utf-8"))["status"] == "frozen":
         raise DataError("the practice requests are frozen; they cannot be rebuilt")
-    rows = parse(folder / SOURCE, "RU" if folder.resolve() == SECOND.resolve() else "RT")
+    prefix = next((p for f, p in PREFIXES.items() if f.resolve() == folder.resolve()), "RT")
+    rows = parse(folder / SOURCE, prefix)
     sessions = SessionStore.load(STARTER_SESSIONS, TEST_SESSIONS)
     if problems := validate(rows, sessions):
         raise DataError("invalid rows:\n  " + "\n  ".join(problems))

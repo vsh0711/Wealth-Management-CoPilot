@@ -1,0 +1,42 @@
+# How the cases are run and graded (S14). Fixed before any case is run.
+
+[run]
+repeats = 3          # each single-prompt case is timed this often; replies must not differ
+burst_concurrency = 4
+stream_events = 20000
+
+# V1 is served as it was before V2: its checkpoints, calibration and fitted settings
+# (eval/runtime/v1_same_code/comparison.json). V2 is config/runtime.toml.
+[v1.artifacts]
+router = "v1/epoch-10"
+judge = "v1/epoch-8"
+writer = "v1-facts/epoch-4"
+router_calibration = "eval/router/mac/e5-small__v1__epoch-10.json"
+judge_calibration = "eval/judge/mac/msmarco-minilm__v1__epoch-8.json"
+
+[v1.thresholds]
+data_need = 0.6
+
+[v1.retrieval]
+passages_to_writer = 3
+
+# Token limits tried on the second practice set (already seen), V2 only.
+[budget]
+limits = [1024, 768, 512, 384, 256]
+
+# Table 02: version = [validation result under eval/, training run folder, checkpoint]
+[tables.router]
+V0 = ["router/e5-small__V0.json"]
+V1 = ["router/e5_check/e5-small__v1__epoch-10.json", "router/e5_check/run", "epoch-10"]
+V2 = ["router/mac/e5-small__v2__epoch-10.json", "router/runs/e5-small/v2", "epoch-10"]
+
+[tables.judge]
+V0 = ["judge/msmarco-minilm__V0.json"]
+V1 = ["judge/mac/msmarco-minilm__v1__epoch-8.json", "judge/runs/msmarco-minilm/v1", "epoch-8"]
+V2 = ["judge/mac/msmarco-minilm__v2__epoch-8.json", "judge/runs/msmarco-minilm/v2", "epoch-8"]
+
+[tables.writer]
+V0-plain = ["writer/smollm2-360m__V0-plain.json"]
+V0-instructed = ["writer/smollm2-360m__V0-instructed.json"]
+V1 = ["writer/smollm2-360m__v1-facts__epoch-4.json", "writer/runs/v1-facts", "epoch-4"]
+V2 = ["writer/mac/smollm2-360m__v2__epoch-4.json", "writer/runs/v2", "epoch-4"]

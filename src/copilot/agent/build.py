@@ -31,7 +31,9 @@ def build_agent(store=None, sessions=None, data=None) -> Agent:
     sessions = sessions or SessionStore.load(STARTER_SESSIONS, TEST_SESSIONS)
     data = data or load_dataset()
     documents = load_corpus()
+    settings = load_agent_settings()
     tools = Tools(data, sessions, documents,
-                  in_force(documents, sessions, project.reference_date))
-    return Agent(load_agent_settings(), tools, store or Store(STORE_FILE),
+                  in_force(documents, sessions, project.reference_date),
+                  retries=settings["limits"]["read_retries"])
+    return Agent(settings, tools, store or Store(STORE_FILE),
                  today=project.reference_date)

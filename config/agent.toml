@@ -3,6 +3,7 @@
 
 [limits]
 steps = 6                       # tool calls and writes in one run (KN-023)
+read_retries = 1                # a read that times out is tried once more
 
 [actions.trade_alert]
 words = '\b(alert|halt notice|no-trade|halt)\b|अलर्ट'

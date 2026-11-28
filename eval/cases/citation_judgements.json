@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-29",
+  "marked_by": "the coding assistant, at the user's request",
+  "version": "v2",
+  "total": {
+    "yes": 13,
+    "no": 4,
+    "partly": 3
+  },
+  "rows": [
+    {
+      "no": 1,
+      "case_id": "C01",
+      "source": "computed:PL-101",
+      "supports": "yes",
+      "note": "Supports the calculated line shown; the reply gives no answer."
+    },
+    {
+      "no": 2,
+      "case_id": "C02",
+      "source": "computed:PL-101",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "case_id": "C07",
+      "source": "record:plans/PL-101",
+      "supports": "no",
+      "note": "The plan record holds no deposits or reversal; 'ledger is unchanged' is unsupported."
+    },
+    {
+      "no": 4,
+      "case_id": "C08",
+      "source": "KN-004#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 5,
+      "case_id": "C10",
+      "source": "tool:complaint_reply",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 6,
+      "case_id": "C11",
+      "source": "KN-028#1",
+      "supports": "no",
+      "note": "The source says there is no live price feed; it does not say a fund is missing from the records."
+    },
+    {
+      "no": 7,
+      "case_id": "C12",
+      "source": "KN-001#5",
+      "supports": "yes",
+      "note": "Supports not inferring inflation; the reply does not say which plan."
+    },
+    {
+      "no": 8,
+      "case_id": "C13",
+      "source": "KN-016#1",
+      "supports": "no",
+      "note": "Nothing in the source supports the statements; the reply is broken, repeated text."
+    },
+    {
+      "no": 9,
+      "case_id": "C14",
+      "source": "computed:POS-104",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 10,
+      "case_id": "C15",
+      "source": "KN-009#1",
+      "supports": "no",
+      "note": "The source gives the trigger for review and suspension; 'no action is needed' and 'not active' contradict it."
+    },
+    {
+      "no": 11,
+      "case_id": "C17",
+      "source": "computed:ORD-008",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 12,
+      "case_id": "C21",
+      "source": "tool:trade_alert",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 13,
+      "case_id": "C22",
+      "source": "tool:list_rejected_orders",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 14,
+      "case_id": "C23",
+      "source": "INC-T09",
+      "supports": "partly",
+      "note": "Supports the incident line, not 'no log entries belong to this incident'."
+    },
+    {
+      "no": 15,
+      "case_id": "C25",
+      "source": "KN-003#1",
+      "supports": "yes",
+      "note": "The statement is in the source, but it does not answer the API question."
+    },
+    {
+      "no": 16,
+      "case_id": "C27",
+      "source": "KN-018#1",
+      "supports": "partly",
+      "note": "The source lists what each role may do; it does not mention export."
+    },
+    {
+      "no": 17,
+      "case_id": "C29",
+      "source": "INC-P09",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 18,
+      "case_id": "C30",
+      "source": "tool:incident_ticket",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 19,
+      "case_id": "C31",
+      "source": "KN-030#1",
+      "supports": "partly",
+      "note": "Supports the target and the retry sentence; the review request and any diagnosis are not in it."
+    },
+    {
+      "no": 20,
+      "case_id": "C32",
+      "source": "KN-023#2",
+      "supports": "yes",
+      "note": "Supports separate logging; does not answer the budget question."
+    }
+  ]
+}

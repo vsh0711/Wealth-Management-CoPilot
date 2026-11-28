@@ -502,3 +502,15 @@ def test_a_retry_skips_the_stored_reply(make):
             "actor": {"session_id": "S-ADV", "role": "advisor", "tenant_id": "T-01"}}
     assert engine.handle(body)["decision"]["cache_hit"] and len(writer.rows) == 1
     assert not engine.handle(body, fresh=True)["decision"]["cache_hit"] and len(writer.rows) == 2
+
+
+def test_an_investigation_is_answered_by_code_with_sources(acting):
+    writer = Writer()
+    engine = acting(writer=writer)
+    found = ask(engine, "Investigate incident INC-T09", "S-SRE")
+    assert state(found) == "answered" and not writer.rows
+    assert "unconfirmed" in found["answer"] and "Inferred:" in found["answer"]
+    assert {"INC-T09", "OE-2"} <= {e["source"] for e in found["evidence"]}
+    assert state(ask(engine, "Investigate incident INC-T09", "S-VIEW")) == "permission_denied"
+    draft = ask(engine, "Create a ticket with the root-cause hypothesis for INC-T09")
+    assert state(draft) == "draft"

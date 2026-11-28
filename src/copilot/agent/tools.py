@@ -8,6 +8,7 @@ from copilot.domain.errors import DataError, DomainError
 from copilot.domain.orders import reconcile_order
 from copilot.domain.record_text import describe_record
 from copilot.domain.risk import check_limit, utilisation_percent
+from copilot.domain.timeline import build_timeline
 from copilot.engine import computed
 
 
@@ -24,10 +25,14 @@ def plain(function):
 
 
 class Tools:
-    def __init__(self, data, sessions, documents: dict, states, through=plain):
-        """`states(session_id)` gives the documents in force that the session may read."""
+    def __init__(self, data, sessions, documents: dict, states, through=plain, retries=0):
+        """`states(session_id)` gives the documents in force that the session may read.
+
+        A read that times out is tried again `retries` times; nothing else is retried.
+        """
         self.data, self.sessions, self.documents = data, sessions, documents
-        self.states, self.through = states, through
+        self.states, self.through, self.retries = states, through, retries
+        self.retried = 0  # reads tried again, ever
 
     def for_comparison(self):
         """The same tools without permission checks, only to compare a stored draft with
@@ -41,12 +46,20 @@ class Tools:
             raise ToolFailure("unknown_tool", name)
         if found := schema.problems(arguments, schema.INPUTS[name]):
             raise ToolFailure("invalid_input", "; ".join(found))
-        try:
-            result = self.through(lambda: getattr(self, f"_{name}")(session_id, **arguments))
-        except ToolFailure:
-            raise
-        except (DataError, DomainError, KeyError, ValueError, TimeoutError) as exc:
-            raise ToolFailure("tool_error", type(exc).__name__) from exc
+        for attempt in range(self.retries + 1):
+            try:
+                # Permission is checked inside the tool, so again on every attempt.
+                result = self.through(
+                    lambda: getattr(self, f"_{name}")(session_id, **arguments))
+                break
+            except ToolFailure:
+                raise
+            except TimeoutError as exc:
+                if attempt == self.retries:
+                    raise ToolFailure("tool_error", type(exc).__name__) from exc
+                self.retried += 1
+            except (DataError, DomainError, KeyError, ValueError) as exc:
+                raise ToolFailure("tool_error", type(exc).__name__) from exc
         if schema.problems(result, schema.OUTPUTS[name]):
             raise ToolFailure("invalid_output", name)
         return result
@@ -119,10 +132,13 @@ class Tools:
         if not any(e.order_id == order_id for e in events):
             raise ToolFailure("not_found", order_id)
         found = reconcile_order(order_id, events)
+        repeated = self.data.report.duplicates.get("order_events", ())
+        ids = [e.exchange_event_id for e in found.events]
         return {"order_id": order_id, "filled": found.filled,
+                "repeated_events": [i for i in ids if i in repeated],
                 "summary": f"ordered {found.ordered}, filled {found.filled}, cancelled "
                            f"{found.cancelled}, rejected {found.rejected}",
-                "event_ids": [e.exchange_event_id for e in found.events]}
+                "event_ids": ids}
 
     def _list_rejected_orders(self, session_id):
         self._allow(session_id, "read_operational")
@@ -141,7 +157,25 @@ class Tools:
                   if e.order_id in incident.related_order_ids]
         return {"incident_id": incident_id, "severity": incident.severity,
                 "summary": incident.summary, "status": incident.status,
+                "order_ids": list(incident.related_order_ids),
                 "evidence_ids": logs + orders}
+
+    def _get_timeline(self, session_id, incident_id):
+        self._record(session_id, "incidents", incident_id, "read_operational")
+        logs = self.data.all("logs")
+        if not any(x.incident_id == incident_id for x in logs):
+            return {"incident_id": incident_id, "entries": [], "contributors": [],
+                    "repeated": []}
+        found = build_timeline(incident_id, logs)
+        repeated = self.data.report.duplicates.get("logs", ())
+        return {"incident_id": incident_id,
+                "entries": [{"log_id": x.log_id, "time_utc": x.time_utc.strftime("%H:%M:%SZ"),
+                             "event": x.event, "duration_ms": x.duration_ms}
+                            for x in found.entries],
+                "contributors": [{"event": c.event, "duration_ms": c.duration_ms,
+                                  "share_percent": f"{c.share_percent:.1f}"}
+                                 for c in found.contributors],
+                "repeated": [x.log_id for x in found.entries if x.log_id in repeated]}
 
     def _get_complaint(self, session_id, complaint_id):
         complaint, tenant = self._client_record(session_id, "complaints", complaint_id)

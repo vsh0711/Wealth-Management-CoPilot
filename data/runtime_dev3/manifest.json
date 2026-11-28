@@ -1,0 +1,40 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-29",
+    "scope": "The user approved the 80 practice requests in review.md and the pass rule in config/fixes.toml.",
+    "author": "All requests were drafted by the coding assistant after seeing which assignment cases failed."
+  },
+  "rows": 80,
+  "files": {
+    "requests.jsonl": {
+      "sha256": "8563f8524c61eea3c54983908fc6c14a008ee12142dd4d11a65883e325f3d764"
+    }
+  },
+  "counts": {
+    "half": {
+      "check": 40,
+      "tune": 40
+    },
+    "state": {
+      "abstain": 20,
+      "answered": 44,
+      "clarify": 16
+    },
+    "language": {
+      "en": 70,
+      "hi": 4,
+      "hl": 6
+    },
+    "session": {
+      "S-ADV": 50,
+      "S-ADV-T02": 2,
+      "S-RISK": 14,
+      "S-SRE": 14
+    }
+  },
+  "leakage": []
+}

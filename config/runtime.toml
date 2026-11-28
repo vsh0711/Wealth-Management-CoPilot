@@ -34,6 +34,16 @@ adequate = ["sufficient", "partial"]
 retry_on = []
 retry_passages = 1
 
+[fixes]
+# Tried after the first case run (config/fixes.toml). All off until chosen by that rule.
+# code_answer: writer replies ("clarify", "abstain", "layout", "rejected") replaced by a quote
+#   of the evidence, if code has computed figures, a named record or a sufficient passage.
+# hold_back: ask or decline by the rules in config/holdback.toml before the writer.
+# contradiction: also reject "no action needed" after a limit was reached.
+code_answer = []
+hold_back = false
+contradiction = false
+
 [budget]
 input_tokens = 4096   # KN-023 defaults
 output_tokens = 512
@@ -63,6 +73,12 @@ provider_failed = "The model provider did not respond. Nothing was changed."
 draft_mark = "DRAFT, pending approval, not sent."
 draft_decided = "Action {action} is already {state}, so no new draft was made. Nothing was sent."
 draft_preview = "DRAFT preview (dry run). Nothing was saved or sent."
+code_answer = "From the approved material:"
+holdback_table = "The pasted cells look unreliable, so I will not total them. Please send the figures cleanly."
+holdback_currency = "I have no approved exchange rate, so I cannot compare or convert currencies."
+holdback_live = "No approved source gives live market values, so I cannot answer this."
+holdback_product = "No approved source mentions {term}, so I cannot describe it."
+holdback_acronym = "The approved material does not say what {term} means. Which do you mean?"
 clarify_one_draft = "I make one draft at a time. Which one do you want first, and for which ID?"
 over_budget = "This request does not fit the token budget."
 no_trigger = "No limit is breached for {subject}, so there is nothing to draft an alert about."
