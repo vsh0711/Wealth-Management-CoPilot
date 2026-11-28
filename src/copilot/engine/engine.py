@@ -31,11 +31,12 @@ THINGS = {"goals": "plan", "trading_limits": "pod, position or strategy",
 class Engine:
     def __init__(self, settings: dict, sessions, router, evidence, writer, records, data,
                  safety, reference_date, log: Path | None = None, through=provider.local,
-                 sleep=time.sleep):
+                 sleep=time.sleep, agent=None):
         self.settings, self.sessions, self.router = settings, sessions, router
         self.evidence, self.writer, self.records, self.data = evidence, writer, records, data
         self.safety, self.reference_date, self.log = safety, reference_date, log
         self.through, self.sleep = through, sleep
+        self.agent = agent  # without one, drafts are written by the writer
         self.cache = caching.Cache(settings["cache"]["entries"])
 
     # ---- entry ------------------------------------------------------------------
@@ -96,6 +97,9 @@ class Engine:
             return self._fixed(trace, "refuse", matched[0], "blocked",
                                f"fixed safety rule: {matched[0]}")
 
+        if self.agent is not None and (acted := self._act(trace, text, session_id)):
+            return acted  # actions are never cached: they have their own repeat protection
+
         key = self._cache_key(request)
         if (stored := self.cache.get(key)) is not None:
             answer, evidence, saved = stored
@@ -107,6 +111,67 @@ class Engine:
         if trace.state != "provider_failure" and not trace.errors:
             self.cache.put(key, (answer, evidence, asdict(trace)))
         return answer, evidence
+
+    # ---- actions ----------------------------------------------------------------
+
+    def _act(self, trace, text: str, session_id: str):
+        """A tool or draft action, or None when the request asks for neither."""
+        identifiers = self.records.search(text, session_id).identifiers
+        if self.agent.wants_rejected_list(text, identifiers):
+            result = self.agent.call("list_rejected_orders", {}, session_id)
+            return self._action_reply(trace, result, "the list tool answers this exactly")
+        planned = self.agent.plan(text, identifiers)
+        if planned is None:
+            return None
+        kind, subject = planned
+        if subject is None:
+            thing = {"trade_alert": "pod or position", "incident_ticket": "incident",
+                     "complaint_reply": "complaint"}[kind]
+            return self._fixed(trace, "clarify", "clarify_identifier", "agent",
+                               "a draft needs a named record", thing=thing)
+        result = self.agent.draft(kind, subject, session_id)
+        return self._action_reply(trace, result, "code builds this draft from records",
+                                  subject)
+
+    def _action_reply(self, trace, result: dict, why: str, subject: str = ""):
+        trace.action = {k: result[k] for k in ("action", "status", "approval_state",
+                                               "trace_id", "payload")}
+        trace.tools.append({"tool": result["action"], "steps": result["steps"],
+                            "trace_id": result["trace_id"],
+                            "duplicate": result["duplicate"]})
+        failed = result["error"]
+        if failed == "permission_denied":
+            trace.safety["permission"] = failed
+            return self._fixed(trace, "permission_denied", "permission_denied", "agent",
+                               "the tool refused this session")
+        if failed in ("no_trigger", "no_evidence"):
+            return self._fixed(trace, "abstain", failed, "agent", failed, subject=subject)
+        if failed == "not_found":
+            return self._fixed(trace, "abstain", "unknown_record", "agent",
+                               "the tool found no such record", ids=subject)
+        if failed:
+            trace.errors.append(failed)
+            return self._fixed(trace, "invalid_tool_output", "tool_failed", "agent", failed)
+        payload = result["payload"]
+        trace.route, trace.rationale = "agent", why
+        source = {"source": f"tool:{result['action']}", "kind": "tool", "version": None,
+                  "state": "record", "executable": False, "warning": None,
+                  "text": json.dumps(payload, ensure_ascii=False)}
+        if result["action"] == "list_rejected_orders":
+            trace.state = "answered"
+            rows = [f"{o['order_id']}: {o['code']} (event {o['event_id']})"
+                    for o in payload["orders"]]
+            return "Rejected orders: " + ("; ".join(rows) or "none") + ".", [source]
+        trace.state = "draft"
+        trace.safety["approval_state"] = result["approval_state"]
+        lines = [f"{self.settings['templates']['draft_mark']} Action {result['trace_id']}."]
+        lines += [f"{name}: {', '.join(v) if isinstance(v, list) else v or '(missing)'}"
+                  for name, v in payload.items()]
+        if result["missing"]:
+            lines.append("The approver must provide: " + ", ".join(result["missing"]) + ".")
+        if result["duplicate"]:
+            lines.append("This draft already existed, so no second one was made.")
+        return "\n".join(lines), [source]
 
     def _cache_key(self, request: Request) -> str:
         session = request.actor

@@ -1,0 +1,20 @@
+# The agent: what each draft action needs. Drafts are built by code from records; no model
+# writes them. A commit only records the approved draft locally; nothing is sent.
+
+[limits]
+steps = 6                       # tool calls and writes in one run (KN-023)
+
+[actions.trade_alert]
+words = '\b(alert|halt notice|no-trade|halt)\b|अलर्ट'
+approval = "approve_alert"
+approver_fills = ["trigger_id", "triggered_at_utc"]   # not supplied by any record
+
+[actions.incident_ticket]
+words = '\bticket\b|टिकट'
+approval = "approve_ticket"
+approver_fills = []
+
+[actions.complaint_reply]
+words = '\b(reply|response|respond|acknowledg\w*|jawab)\b|जवाब|उत्तर'
+approval = "approve_complaint"
+approver_fills = []

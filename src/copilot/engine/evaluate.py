@@ -121,8 +121,13 @@ def build_engine(parts, settings, kind=Engine):
 
     evidence = Evidence(parts.keyword, parts.hybrid, parts.judge, parts.passage_rules,
                         settings["retrieval"], settings["rewrite"])
+    options = {}
+    if kind is Engine and hasattr(parts, "new_agent"):
+        from copilot.agent.store import Store
+
+        options["agent"] = parts.new_agent(Store())  # evaluation drafts are not kept
     return kind(settings, parts.sessions, parts.router, evidence, parts.writer, parts.records,
-                parts.data, parts.safety, parts.project.reference_date)
+                parts.data, parts.safety, parts.project.reference_date, **options)
 
 
 def evaluate(parts, rows: list[dict], digest: str, out_dir: Path = OUT_DIR, log=print) -> dict:

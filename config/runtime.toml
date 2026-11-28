@@ -55,6 +55,9 @@ writer_failed = "I could not write an answer that passes the checks, so I am not
 provider_failed = "The model provider did not respond. Nothing was changed."
 draft_mark = "DRAFT, pending approval, not sent."
 over_budget = "This request does not fit the token budget."
+no_trigger = "No limit is breached for {subject}, so there is nothing to draft an alert about."
+no_evidence = "I found no evidence records for {subject}, so I will not draft it."
+tool_failed = "A tool returned an invalid or incomplete result, so I did not continue. Nothing was changed."
 
 [rewrite]
 # Plain-language words mapped to the wording the documents use. General domain terms only.

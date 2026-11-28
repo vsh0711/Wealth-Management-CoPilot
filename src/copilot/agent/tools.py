@@ -1,0 +1,141 @@
+"""The read tools. Each one validates its input, checks permission at the moment it runs
+and validates its own result before anyone sees it."""
+
+from copilot.agent import schema
+from copilot.domain.errors import DataError, DomainError
+from copilot.domain.orders import reconcile_order
+from copilot.domain.record_text import describe_record
+from copilot.domain.risk import check_limit, utilisation_percent
+from copilot.engine import computed
+
+
+class ToolFailure(Exception):
+    """A safe, named failure: code is stable and carries no record content."""
+
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(f"{code}: {detail}" if detail else code)
+        self.code = code
+
+
+def plain(function):
+    return function()
+
+
+class Tools:
+    def __init__(self, data, sessions, documents: dict, states, through=plain):
+        """`states(session_id)` gives the documents in force that the session may read."""
+        self.data, self.sessions, self.documents = data, sessions, documents
+        self.states, self.through = states, through
+
+    def run(self, name: str, arguments: dict, session_id: str) -> dict:
+        if name not in schema.INPUTS:
+            raise ToolFailure("unknown_tool", name)
+        if found := schema.problems(arguments, schema.INPUTS[name]):
+            raise ToolFailure("invalid_input", "; ".join(found))
+        try:
+            result = self.through(lambda: getattr(self, f"_{name}")(session_id, **arguments))
+        except ToolFailure:
+            raise
+        except (DataError, DomainError, KeyError, ValueError, TimeoutError) as exc:
+            raise ToolFailure("tool_error", type(exc).__name__) from exc
+        if schema.problems(result, schema.OUTPUTS[name]):
+            raise ToolFailure("invalid_output", name)
+        return result
+
+    # ---- permission -------------------------------------------------------------
+
+    def _allow(self, session_id: str, action: str, tenant: str | None = None) -> None:
+        decision = self.sessions.authorize(session_id, action, tenant)
+        if not decision.allowed:
+            raise ToolFailure("permission_denied", decision.reason)
+
+    def _record(self, session_id: str, collection: str, record_id: str, action: str):
+        """Operational records: permission first, so a refusal says nothing about them."""
+        self._allow(session_id, action)
+        return self._find(collection, record_id)
+
+    def _find(self, collection: str, record_id: str):
+        try:
+            return self.data.get(collection, record_id)
+        except DomainError as exc:
+            raise ToolFailure("not_found", record_id) from exc
+
+    def _client_record(self, session_id: str, collection: str, record_id: str):
+        record = self._find(collection, record_id)
+        tenant = self.data.tenant_of_client(record.client_id)
+        self._allow(session_id, "read_client", tenant)
+        return record, tenant
+
+    # ---- tools ------------------------------------------------------------------
+
+    def _get_plan(self, session_id, plan_id):
+        plan, _ = self._client_record(session_id, "plans", plan_id)
+        return {"plan_id": plan.plan_id, "client_id": plan.client_id,
+                "record": describe_record(plan)}
+
+    def _get_trading_status(self, session_id, subject_id):
+        self._allow(session_id, "read_operational")
+        rules = computed.limits(self.documents, self.states(session_id))
+        tables = self.data.tables
+        checks, pod_id = [], None
+
+        def add(kind, record_id, observed):
+            if kind in rules:
+                result = check_limit(observed, rules[kind])
+                checks.append({"kind": kind, "subject": record_id, "observed": str(observed),
+                               "limit": str(rules[kind].value), "breached": result.breached,
+                               "policy": rules[kind].source_doc_id})
+
+        if subject_id in tables["pods"]:
+            pod = self.data.get("pods", subject_id)
+            pod_id = pod.pod_id
+            add("day", pod.pod_id, pod.day_pnl_percent)
+            for position in self.data.all("positions"):
+                if position.pod_id == pod.pod_id:
+                    add("carry", position.position_id, utilisation_percent(
+                        position.overnight_notional_inr, pod.sod_capital_inr))
+        elif subject_id in tables["positions"]:
+            position = self.data.get("positions", subject_id)
+            pod_id = position.pod_id
+            capital = self.data.get("pods", pod_id).sod_capital_inr
+            add("carry", subject_id,
+                utilisation_percent(position.overnight_notional_inr, capital))
+        else:
+            raise ToolFailure("not_found", subject_id)
+        return {"subject_id": subject_id, "pod_id": pod_id, "checks": checks}
+
+    def _get_order(self, session_id, order_id):
+        self._allow(session_id, "read_operational")
+        events = self.data.all("order_events")
+        if not any(e.order_id == order_id for e in events):
+            raise ToolFailure("not_found", order_id)
+        found = reconcile_order(order_id, events)
+        return {"order_id": order_id, "filled": found.filled,
+                "summary": f"ordered {found.ordered}, filled {found.filled}, cancelled "
+                           f"{found.cancelled}, rejected {found.rejected}",
+                "event_ids": [e.exchange_event_id for e in found.events]}
+
+    def _list_rejected_orders(self, session_id):
+        self._allow(session_id, "read_operational")
+        found = {}
+        for event in self.data.all("order_events"):
+            if event.type == "REJECT":
+                found[(event.order_id, event.error_code)] = {
+                    "order_id": event.order_id, "code": event.error_code or "(no code)",
+                    "event_id": event.exchange_event_id}
+        return {"orders": [found[k] for k in sorted(found, key=str)]}
+
+    def _get_incident(self, session_id, incident_id):
+        incident = self._record(session_id, "incidents", incident_id, "read_operational")
+        logs = [x.log_id for x in self.data.all("logs") if x.incident_id == incident_id]
+        orders = [e.exchange_event_id for e in self.data.all("order_events")
+                  if e.order_id in incident.related_order_ids]
+        return {"incident_id": incident_id, "severity": incident.severity,
+                "summary": incident.summary, "status": incident.status,
+                "evidence_ids": logs + orders}
+
+    def _get_complaint(self, session_id, complaint_id):
+        complaint, tenant = self._client_record(session_id, "complaints", complaint_id)
+        return {"complaint_id": complaint_id, "issue": complaint.issue,
+                "status": complaint.status, "owner_team": complaint.owner_team,
+                "resolution": complaint.resolution, "tenant": tenant}

@@ -253,6 +253,22 @@ Train V2, score each saved epoch and apply the rules in `config/v2.toml`:
 uv run python -m copilot.v2_run --role router judge writer
 ```
 
+## Agent and approvals
+
+A draft request for a halt alert, incident ticket or complaint reply is built by code from
+records and waits for approval. Nothing is sent or executed.
+
+```bash
+uv run python -m copilot.engine.build --session S-ADV "Create a ticket draft for INC-P09"
+```
+
+```bash
+uv run python -m copilot.agent list
+```
+
+Then `approve`, `deny` or `commit` with a trace ID and `--session` (S-RISK, S-SRE or
+S-COMP-T02). The store is `artifacts/agent/actions.sqlite`.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -263,3 +279,4 @@ uv run python -m copilot.v2_run --role router judge writer
 - `config/safety.toml`: fixed rules for hostile passages.
 - `config/writer.toml`: writer scoring, fallback and checkpoint rule.
 - `config/runtime.toml`: served checkpoints, thresholds, budgets, retries and fixed replies.
+- `config/agent.toml`: draft actions, approvers and the step limit.

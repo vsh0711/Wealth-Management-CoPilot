@@ -62,9 +62,15 @@ class Parts:
     def engine(self, log=TRACE_LOG, **options) -> Engine:
         evidence = Evidence(self.keyword, self.hybrid, self.judge, self.passage_rules,
                             self.settings["retrieval"], self.settings["rewrite"])
+        options.setdefault("agent", self.new_agent())
         return Engine(self.settings, self.sessions, self.router, evidence, self.writer,
                       self.records, self.data, self.safety, self.project.reference_date,
                       log, **options)
+
+    def new_agent(self, store=None):
+        from copilot.agent.build import build_agent
+
+        return build_agent(store, self.sessions, self.data)
 
     def actor(self, session_id: str) -> dict:
         """The actor block for a known session, for local use only."""

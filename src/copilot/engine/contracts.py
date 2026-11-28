@@ -89,6 +89,7 @@ class Trace:
     safety: dict = field(default_factory=dict)
     retrieval: list = field(default_factory=list)
     tools: list = field(default_factory=list)
+    action: dict | None = None  # the agent's action, as in agent_action.schema.json
     models: list = field(default_factory=list)
     budget: dict = field(default_factory=dict)
     fallback: str | None = None

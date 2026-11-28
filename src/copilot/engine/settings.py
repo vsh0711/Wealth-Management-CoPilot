@@ -16,7 +16,7 @@ WANTED = {
     "templates": ("secret_request", "injection", "forbidden_action", "permission_denied",
                   "clarify_identifier", "clarify_general", "missing_input", "no_source",
                   "not_enough", "unknown_record", "writer_failed", "provider_failed",
-                  "draft_mark", "over_budget"),
+                  "draft_mark", "over_budget", "no_trigger", "no_evidence", "tool_failed"),
 }
 
 

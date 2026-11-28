@@ -4,6 +4,7 @@
     {"session_id": "S-RISK", "role": "risk-approver", "scopes": ["summary:read", "alert:approve"], "tenant": "T-01", "revoked": false},
     {"session_id": "S-COMP", "role": "compliance", "scopes": ["summary:read", "audit:read"], "tenant": "T-01", "revoked": false},
     {"session_id": "S-SRE", "role": "sre", "scopes": ["summary:read"], "tenant": "T-01", "revoked": false},
+    {"session_id": "S-COMP-T02", "role": "compliance", "scopes": ["summary:read", "audit:read"], "tenant": "T-02", "revoked": false},
     {"session_id": "S-ADV-T02", "role": "advisor", "scopes": ["client:read", "summary:read"], "tenant": "T-02", "revoked": false}
   ]
 }

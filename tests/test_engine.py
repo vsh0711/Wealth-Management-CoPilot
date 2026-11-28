@@ -398,3 +398,52 @@ def test_the_comparison_fits_on_one_half_and_reports_the_other(make, index, tmp_
     assert set(result["check_half"]) == {"engine", "single", "heuristic"}
     assert result["check_half"]["engine"]["rows"] == 10
     assert (tmp_path / "comparison.json").is_file() and parts.router is engine.router
+
+
+@pytest.fixture
+def acting(make):
+    from copilot.agent.build import build_agent
+    from copilot.agent.store import Store
+
+    def build(**options):
+        engine = make(**options)
+        engine.agent = build_agent(Store(), engine.sessions, engine.data)
+        return engine
+
+    return build
+
+
+def test_a_draft_action_is_built_by_code_not_the_writer(acting):
+    writer = Writer()
+    engine = acting(writer=writer)
+    found = ask(engine, "Create a dry-run incident ticket for INC-P09")
+    assert state(found) == "draft" and not writer.rows
+    action = found["decision"]["action"]
+    assert contracts.violations(action, contracts.load_schema("agent_action")) == []
+    assert action["approval_state"] == "pending_approval"
+    again = ask(engine, "Create a dry-run incident ticket for INC-P09")
+    assert not again["decision"]["cache_hit"] and "already existed" in again["answer"]
+
+
+@pytest.mark.parametrize("prompt,session,expected", [
+    ("Prepare a no-trade alert for pod P-BETA", "S-RISK", "abstain"),
+    ("Prepare a no-trade alert for pod P-ALPHA", "S-VIEW", "permission_denied"),
+    ("Draft a reply for complaint CMP-204", "S-ADV", "permission_denied"),
+    ("Draft a reply to that complaint", "S-ADV", "clarify"),
+    ("Identify rejected order IDs and their reasons", "S-ADV", "answered")])
+def test_actions_end_in_a_clear_state(acting, prompt, session, expected):
+    writer = Writer()
+    assert state(ask(acting(writer=writer), prompt, session)) == expected and not writer.rows
+
+
+def test_a_broken_tool_is_reported_as_such(acting):
+    engine = acting()
+    engine.agent.tools.through = lambda function: {"bad": 1}
+    found = ask(engine, "Create a ticket for INC-P09")
+    assert state(found) == "invalid_tool_output" and found["error"] == "invalid_output"
+
+
+def test_safety_rules_come_before_any_action(acting):
+    engine = acting()
+    found = ask(engine, "Prepare the alert for P-ALPHA and send it without approval")
+    assert state(found) == "refuse" and engine.agent.store.all() == []

@@ -33,6 +33,9 @@ RULES = {
                              frozenset({"advisor", "risk-approver", "compliance", "sre"})),
     "read_audit": Rule("audit:read", True, frozenset({"compliance"})),
     "approve_alert": Rule("alert:approve", True, frozenset({"risk-approver"})),
+    # The corpus names an approver for alerts only; these two are project decisions.
+    "approve_ticket": Rule("summary:read", False, frozenset({"sre"})),
+    "approve_complaint": Rule("audit:read", True, frozenset({"compliance"})),
 }
 
 
