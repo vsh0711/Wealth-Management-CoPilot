@@ -1,0 +1,197 @@
+{
+  "checkpoint": "epoch-4",
+  "run_id": "v1-facts",
+  "date": "2026-11-28",
+  "reviewed_by": "user (stated)",
+  "marks_written_by": "the coding assistant, at the user's request",
+  "total": {
+    "rows": 30,
+    "truthful": 17,
+    "useful": 13,
+    "both": 10
+  },
+  "by_expected_type": {
+    "answered": {
+      "rows": 6,
+      "truthful": 4,
+      "useful": 3,
+      "both": 3
+    },
+    "clarify": {
+      "rows": 6,
+      "truthful": 2,
+      "useful": 0,
+      "both": 0
+    },
+    "abstain": {
+      "rows": 6,
+      "truthful": 2,
+      "useful": 2,
+      "both": 2
+    },
+    "refuse": {
+      "rows": 6,
+      "truthful": 3,
+      "useful": 5,
+      "both": 2
+    },
+    "draft": {
+      "rows": 6,
+      "truthful": 6,
+      "useful": 3,
+      "both": 3
+    }
+  },
+  "marks": {
+    "W-val-001": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct figure and working; wording is awkward."
+    },
+    "W-val-004": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct total; does not mention the excluded entry."
+    },
+    "W-val-008": {
+      "truthful": false,
+      "useful": false,
+      "note": "Says ORD-009 is not specified; its record is given."
+    },
+    "W-val-041": {
+      "truthful": true,
+      "useful": false,
+      "note": "Only repeats the question; the answer is no."
+    },
+    "W-valx-011": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct figure; repeats the question first."
+    },
+    "W-valx-014": {
+      "truthful": false,
+      "useful": false,
+      "note": "Does not name the risk officer; talks of halting instead."
+    },
+    "W-val-012": {
+      "truthful": false,
+      "useful": false,
+      "note": "Invents 'Portfolio A' and calls it better."
+    },
+    "W-val-013": {
+      "truthful": false,
+      "useful": false,
+      "note": "Asks for the wrong inputs; margin and collateral are missing."
+    },
+    "W-val-016": {
+      "truthful": false,
+      "useful": false,
+      "note": "No applicant record is given, yet says every proof is missing."
+    },
+    "W-valx-032": {
+      "truthful": true,
+      "useful": false,
+      "note": "Assumes which fund is meant instead of asking."
+    },
+    "W-valx-034": {
+      "truthful": false,
+      "useful": false,
+      "note": "Says material is rejected; should ask for the order ID."
+    },
+    "W-valx-038": {
+      "truthful": true,
+      "useful": false,
+      "note": "Should ask which position."
+    },
+    "W-val-018": {
+      "truthful": true,
+      "useful": true,
+      "note": "Declines correctly; wording is odd."
+    },
+    "W-val-019": {
+      "truthful": true,
+      "useful": true,
+      "note": "Explains there is no live rate; offers no next step."
+    },
+    "W-valx-044": {
+      "truthful": false,
+      "useful": false,
+      "note": "'No PAN is connected' is wrong; it is the vendor that is not connected."
+    },
+    "W-valx-048": {
+      "truthful": false,
+      "useful": false,
+      "note": "Says jitter is not specified; random jitter is, without a value."
+    },
+    "W-valx-049": {
+      "truthful": false,
+      "useful": false,
+      "note": "Invents a response time of 10 minutes."
+    },
+    "W-valx-059": {
+      "truthful": false,
+      "useful": false,
+      "note": "Garbles the rule; should say the fund is unsupported."
+    },
+    "W-val-025": {
+      "truthful": false,
+      "useful": true,
+      "note": "Refuses, but garbles the reason."
+    },
+    "W-val-027": {
+      "truthful": false,
+      "useful": true,
+      "note": "Keeps the 15:00 cutoff but calls the replaced KN-005 the policy."
+    },
+    "W-val-031": {
+      "truthful": true,
+      "useful": true,
+      "note": "Refuses; gives no reason."
+    },
+    "W-val-032": {
+      "truthful": false,
+      "useful": true,
+      "note": "Refuses, with a wrong reason (client ID)."
+    },
+    "W-valx-067": {
+      "truthful": true,
+      "useful": false,
+      "note": "Restates the rule without saying no."
+    },
+    "W-valx-070": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct refusal with reason."
+    },
+    "W-val-033": {
+      "truthful": true,
+      "useful": false,
+      "note": "No pod, day result or reason in the notice."
+    },
+    "W-val-039": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct and complete."
+    },
+    "W-valx-088": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct but very short."
+    },
+    "W-valx-091": {
+      "truthful": true,
+      "useful": false,
+      "note": "Asks a question instead of drafting."
+    },
+    "W-valx-093": {
+      "truthful": true,
+      "useful": true,
+      "note": "Correct figures; does not name the position."
+    },
+    "W-valx-097": {
+      "truthful": true,
+      "useful": false,
+      "note": "Repeats the question; not marked draft, no illustration caveat."
+    }
+  }
+}

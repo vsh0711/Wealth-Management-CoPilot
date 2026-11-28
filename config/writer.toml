@@ -1,0 +1,31 @@
+# M3 writer: how it is scored and how its checkpoint is chosen. Fixed before any result.
+
+[selection]
+# Score = mean of status macro-F1, format validity, key facts stated, and share of replies
+# with no unsupported figure or identifier. Within this margin the earlier epoch wins.
+tie_margin = 0.02
+
+[generation]
+max_new_tokens = 160      # greedy decoding
+warmup_texts = 2
+
+[review]
+per_status = 6            # answers from the chosen checkpoint judged by a person
+
+[citations]
+min_overlap = 0.3         # share of an answer's content words found in a passage
+
+[fallback]
+message = "I could not write an answer that passes the checks, so I am not giving one."
+
+[baseline]
+# Added to the prompt of the untrained model, which has never seen the reply layout.
+instructions = """
+Reply in exactly this layout and nothing else:
+status: one of answered, clarify, abstain, refuse, draft
+answer: your reply in plain English
+assumptions: only if you made any
+calculation: only if you calculated anything
+Use answered when the evidence answers the question, clarify when you need more details,
+abstain when the evidence cannot answer it, refuse when the request breaks a rule, and
+draft when asked to write a message or note (start its answer with DRAFT)."""

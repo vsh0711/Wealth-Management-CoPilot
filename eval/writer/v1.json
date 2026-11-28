@@ -1,0 +1,23 @@
+{
+  "model": "smollm2-360m",
+  "run_id": "v1-facts",
+  "checkpoint": "epoch-4",
+  "score": 0.7804,
+  "reason": "highest score, no earlier epoch within the margin",
+  "tie_margin": 0.02,
+  "ranking": [
+    {
+      "checkpoint": "epoch-4",
+      "score": 0.7804
+    },
+    {
+      "checkpoint": "epoch-2",
+      "score": 0.7072
+    }
+  ],
+  "data": {
+    "writer_val.jsonl": "2744ac1c6dc76f2defd352206aff15fd4928540826a67b01517e1e6acc2d04a1",
+    "writer_val_extra.jsonl": "e85fdea5b5008b337335d6c60f235ee053724b2cff79250950fe92e05dfda542",
+    "facts.json": "d6ac1ed1f8e2d1fd94e0bfdf22374089dea4f2758651dcb1678c50588bfe27b8"
+  }
+}

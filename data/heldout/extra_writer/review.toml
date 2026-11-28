@@ -1,0 +1,6 @@
+# Who reviewed the extra writer rows. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-28
+scope = "The user approved the rows listed in review.md: 100 extra validation and 100 extra test rows, key facts for the 100 earlier rows, and 100 Hindi and Hinglish training rows not yet used."
+author = "All rows and key facts were drafted by the coding assistant."

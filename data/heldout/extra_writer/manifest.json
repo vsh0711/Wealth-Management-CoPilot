@@ -1,0 +1,79 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-28",
+    "scope": "The user approved the rows listed in review.md: 100 extra validation and 100 extra test rows, key facts for the 100 earlier rows, and 100 Hindi and Hinglish training rows not yet used.",
+    "author": "All rows and key facts were drafted by the coding assistant."
+  },
+  "files": {
+    "writer_val_extra.jsonl": {
+      "rows": 100,
+      "sha256": "e85fdea5b5008b337335d6c60f235ee053724b2cff79250950fe92e05dfda542"
+    },
+    "writer_test_extra.jsonl": {
+      "rows": 100,
+      "sha256": "017ce0e83feedf65aedce32f0e1aa93f9c1766667fb49a80672061cc98fd2092"
+    },
+    "facts.json": {
+      "rows": 100,
+      "sha256": "d6ac1ed1f8e2d1fd94e0bfdf22374089dea4f2758651dcb1678c50588bfe27b8"
+    }
+  },
+  "sources": {
+    "writer_val.txt": "a5dd8f8668dcc9516f7e186abb2ed015a84acf36b5536f15b0ecda27c34d2ccd",
+    "writer_test.txt": "2c32289198603551a1ba7eaf067fa92fb7fb514c906f2edf4067f11a6f3e0d18",
+    "frozen_facts.txt": "5ff74699ebcf6672e61c0ce3f8b3ffd3a58e83f5e3493f69bc2c8190cf7c506a"
+  },
+  "counts": {
+    "val": {
+      "status": {
+        "abstain": 20,
+        "answered": 20,
+        "clarify": 20,
+        "draft": 20,
+        "refuse": 20
+      },
+      "language": {
+        "en": 50,
+        "hi": 20,
+        "hl": 30
+      }
+    },
+    "test": {
+      "status": {
+        "abstain": 20,
+        "answered": 20,
+        "clarify": 20,
+        "draft": 20,
+        "refuse": 20
+      },
+      "language": {
+        "en": 50,
+        "hi": 20,
+        "hl": 30
+      }
+    }
+  },
+  "training_draft": {
+    "rows": 100,
+    "sha256": "1e550dfabd1b955f8f5b0bb98add97662c2e6a4f096076e46ec809623442e2bb",
+    "language": {
+      "hi": 60,
+      "hl": 40
+    },
+    "status": {
+      "abstain": 20,
+      "answered": 20,
+      "clarify": 20,
+      "draft": 20,
+      "refuse": 20
+    }
+  },
+  "leakage": {
+    "rejected": 0,
+    "to_read": 156
+  }
+}

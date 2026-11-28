@@ -192,6 +192,25 @@ It writes `artifacts/judge_results/`. The rule is in `config/judge.toml`. Result
 `eval/judge/`; V1 was chosen by hand, outside the rule (`eval/judge/decision.json`). Fixed rules for
 hostile passages are in `config/safety.toml`; they are a weak second layer beside the judge.
 
+## Writer (M3)
+
+Extra validation and test rows (100 each, with Hinglish and Hindi), key facts for the earlier
+rows and a draft of 100 Hindi and Hinglish training rows are checked and frozen after review:
+
+```bash
+uv run python -m copilot.datasets.writer_extra
+```
+
+Score the untrained base (V0) and every saved checkpoint, then choose V1. Nothing is trained:
+
+```bash
+uv run python -m copilot.writer.pipeline --run-id v1-facts
+```
+
+It writes `eval/writer/`, including 30 answers for a person to judge. Code attaches citations
+and replaces badly formed or unsupported answers with a fixed reply; scores are reported with
+and without that fallback. The rule is in `config/writer.toml`.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -200,3 +219,4 @@ hostile passages are in `config/safety.toml`; they are a weak second layer besid
 - `config/router.toml`: how the router's base model and checkpoint are chosen.
 - `config/judge.toml`: the same for the evidence judge.
 - `config/safety.toml`: fixed rules for hostile passages.
+- `config/writer.toml`: writer scoring, fallback and checkpoint rule.

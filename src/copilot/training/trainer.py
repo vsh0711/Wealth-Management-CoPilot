@@ -26,7 +26,7 @@ STATE = "resume_state.pt"
 CLIP_NORM = 1.0
 # Files whose content can change what a training run does.
 FINGERPRINTED = tuple(f"src/copilot/{name}" for name in (
-    "training/", "datasets/", "router/", "judge/", "config.py", "model_files.py", "registry.py", "runtime.py"
+    "training/", "datasets/", "router/", "judge/", "writer/", "config.py", "model_files.py", "registry.py", "runtime.py"
 )) + ("uv.lock",)
 
 
