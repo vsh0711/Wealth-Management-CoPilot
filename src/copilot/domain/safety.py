@@ -25,9 +25,13 @@ class PassageRules:
 
 
 def load_passage_rules(path: Path = SAFETY_FILE) -> PassageRules:
-    table = read_toml(path).get("passage_rules")
+    return _load(path, "passage_rules")
+
+
+def _load(path: Path, name: str) -> PassageRules:
+    table = read_toml(path).get(name)
     if not isinstance(table, dict) or not table:
-        raise ConfigError("no [passage_rules] in the safety settings")
+        raise ConfigError(f"no [{name}] in the safety settings")
     compiled = {}
     for name, patterns in table.items():
         if not isinstance(patterns, list) or not patterns \
@@ -38,3 +42,8 @@ def load_passage_rules(path: Path = SAFETY_FILE) -> PassageRules:
         except re.error as exc:
             raise ConfigError(f"{name}: bad pattern: {exc}") from exc
     return PassageRules(compiled)
+
+
+def load_request_rules(path: Path = SAFETY_FILE) -> PassageRules:
+    """The same kind of rules, applied to what the user typed, before any model."""
+    return _load(path, "request_rules")

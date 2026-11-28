@@ -1,0 +1,33 @@
+"""Load config/runtime.toml; every table and key is required."""
+
+from pathlib import Path
+
+from copilot import paths
+from copilot.config import ConfigError, read_toml
+
+RUNTIME_FILE = paths.CONFIG_DIR / "runtime.toml"
+WANTED = {
+    "artifacts": ("router", "judge", "writer", "router_calibration", "judge_calibration"),
+    "thresholds": ("risk", "ambiguous", "no_evidence_intent", "data_need", "language"),
+    "retrieval": ("rounds", "top_k", "passages_to_writer", "adequate"),
+    "budget": ("input_tokens", "output_tokens", "writer_input_tokens"),
+    "cache": ("entries",),
+    "provider": ("retries", "wait_budget_seconds", "backoff_seconds"),
+    "templates": ("secret_request", "injection", "forbidden_action", "permission_denied",
+                  "clarify_identifier", "clarify_general", "missing_input", "no_source",
+                  "not_enough", "unknown_record", "writer_failed", "provider_failed",
+                  "draft_mark", "over_budget"),
+}
+
+
+def load_runtime(path: Path = RUNTIME_FILE) -> dict:
+    found = read_toml(path)
+    for table, keys in WANTED.items():
+        missing = [k for k in keys if k not in found.get(table, {})]
+        if missing:
+            raise ConfigError(f"{path.name}: [{table}] lacks {', '.join(missing)}")
+    if not 1 <= found["retrieval"]["rounds"] <= 2:
+        raise ConfigError("retrieval rounds must be 1 or 2")
+    if not isinstance(found.get("rewrite"), dict):
+        raise ConfigError(f"{path.name}: [rewrite] is missing")
+    return found

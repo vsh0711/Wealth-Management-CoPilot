@@ -1,7 +1,6 @@
 """Read the compact source files of the validation and test sets into full rows."""
 
 import re
-from dataclasses import fields, is_dataclass
 from decimal import Decimal
 from pathlib import Path
 
@@ -13,6 +12,7 @@ from copilot.domain.errors import DataError
 from copilot.domain.goals import project_goal
 from copilot.domain.ledger import reconcile_ledger
 from copilot.domain.orders import reconcile_order
+from copilot.domain.record_text import describe_record
 from copilot.domain.risk import Limit, check_limit, utilisation_percent
 from copilot.domain.timeline import build_timeline
 from copilot.retrieval.documents import Document, load_corpus, split_sentences
@@ -112,19 +112,6 @@ def computed_fact(reference: str, measure: str, subject: str, level: str | None,
             raise DataError(f"unknown document in {reference}")
         return facts.effective_from(subject, corpus[subject].effective_date)
     raise DataError(f"unknown computed measure in {reference}")
-
-
-def describe_record(record) -> str:
-    assert is_dataclass(record)
-    parts = []
-    for field in fields(record):
-        value = getattr(record, field.name)
-        if hasattr(value, "isoformat"):
-            value = value.isoformat()
-        elif isinstance(value, tuple):
-            value = ", ".join(value)
-        parts.append(f"{field.name}={'missing' if value is None else value}")
-    return "; ".join(parts)
 
 
 def parse_router(path: Path) -> list[dict]:

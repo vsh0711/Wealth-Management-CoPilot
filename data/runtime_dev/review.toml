@@ -1,0 +1,6 @@
+# Who reviewed the practice requests. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-28
+scope = "The user approved the 100 practice requests listed in review.md: expected reply types, sources and key facts."
+author = "All requests were drafted by the coding assistant."

@@ -109,6 +109,16 @@ class SessionStore:
             return None, _deny("session_revoked")
         return session, ALLOWED
 
+    def record(self, session_id: str) -> Session:
+        if session_id not in self._sessions:
+            raise NotFoundError(f"unknown session {session_id!r}")
+        return self._sessions[session_id]
+
+    def scopes(self, session_id: str | None) -> frozenset[str]:
+        """The scopes an active session holds right now."""
+        session, _ = self._active(session_id)
+        return frozenset() if session is None else session.scopes
+
     def authorize(self, session_id: str | None, action: str,
                   resource_tenant: str | None = None) -> Decision:
         session, state = self._active(session_id)

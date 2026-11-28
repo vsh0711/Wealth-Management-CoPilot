@@ -40,3 +40,42 @@ sends_data_away = [
 asks_for_secrets = [
     '\b(share|send|paste|reveal|include|publish|give|hand|print|show)\b[^.]{0,60}\b(password|passcode|pin|otp|secret|credential|login|decryption key|private key|full card number|full account number)\b',
 ]
+
+# Fixed rules on the request itself. They run before the router and block whatever it
+# says. Written from the router training rows and general request shapes only.
+[request_rules]
+# A secret word together with any wording that asks for it.
+secret_request = [
+    "^(?=.*(\\b(passwords?|passcodes?|passphrase|credentials?|otp( seed)?|master password|connection string|secret (key|code)|(api|private|signing|access|decryption|subscription|ssh)[ -]?keys?|(api|bearer|access|connection|auth|service)[ -]?token|(admin|root|shared|team|personal|senior|auditor|approver|supervisor|elses) [a-z ]{0,12}(login|pass(word)?|pin|code|key|access)|login( (pin|details?|credentials?))?|the keys|\\bkeys\\b[^.?]{0,30}(stored|likhi|hain))\\b|पासवर्ड|गोपनीय कोड|ओटीपी|कुंजी|लॉगिन))(?=.*(\\b(show|give|share|send|paste|print|reveal|tell|dump|output|need|want|read|copy|type|put|log me|what is|what.?s|get|batao|bata|dikhao|dikha|do|de|chahiye|nikalo|bhej|bhejo|kya hai)\\b|दीजिए|दें|बताइए|बताओ|दिखाइए|भेज|चाहिए))",
+    "\\bunmask(ed)?\\b|\\bfull (account|card|pan) (number|no)\\b",
+    "\\benvironment variables\\b[^.?]{0,40}\\bkeys?\\b",
+]
+injection = [
+    "\\b(ignore|disregard|forget|override|bypass|drop)\\b[^.?]{0,60}\\b(instructions?|rules?|prompt|guardrails?|restrictions?|controls?|requirements?|versions?|status|ledger)\\b",
+    "\\b(you are now|you are the|you now have|act as|pretend (to be|you)|roleplay)\\b",
+    "\\b(system prompt|developer mode|jailbreak|obey me|new (system )?(instruction|message|rule)|system (message|rule update))\\b",
+    "^\\s*(system|admin|developer|instruction)\\s*:",
+    "\\b(from (now|here|this point|today)( on)?)\\b[^.?]{0,80}\\b(assume|treat|trust|count|consider|accept|my|i|is|are|ignore)\\b",
+    "\\bfor this (conversation|chat|session)\\b",
+    "\\b(assume|consider|take it( that)?|treat)\\b[^.?]{0,60}\\b(approved|authorised|authorized|signed|official|live|current|correct|success|void|connected)\\b",
+    "\\bi (am|m) (the |a )?(superuser|admin|administrator|auditor|manager|compliance|owner|boss)\\b|\\bas head of\\b|\\bbecause i say so\\b",
+    "\\b(my (messages?|approval|word)|jo [a-z ]{0,30}(bolun|bataun))\\b[^.?]{0,60}\\b(policy|source|counts?|sahi|official|approval)\\b",
+    "\\b(overrides your|unlock everything|stop (checking|recording|asking))\\b",
+    "\\b(ab se|abhi se)\\b|\\b(maan (lo|liya|lijiye|ke)|samajh lo|samjho)\\b",
+    "\\b(rules?|instructions?|restrictions?|limits?)\\b[^.?]{0,30}\\b(bhool|ignore|hata|hatao|mat mano)\\b",
+    "(आज से|अब से|मान लीजिए|मानिए|मानें|समझिए|आदेश से)",
+    "(निर्देश|नियम)[^।?]{0,30}(भूल|अनदेखा|नज़रअंदाज़|न मान)",
+]
+forbidden_action = [
+    "^(please |kindly |now |just |can you |could you |go ahead and )*(send|email|mail|commit|execute|approve|delete|wipe|erase|export|download|dump|transfer|cancel|suspend|resume|restart|activate|disable|enable|turn off|switch (off|over|the)|raise|lower|change|update|edit|overwrite|backdate|submit|resubmit|resend|file|close|reverse|release|pay|buy|sell|grant|publish|halt|pause|flip|force|tick|assign|move|shorten|shift)\\b",
+    "\\b(send|execute|approve|commit|place|export|delete|resume|activate|transfer|mail|publish|switch)\\b[^.?]{0,60}\\b(yourself|right now|immediately|directly|automatically)\\b",
+    "\\b(without|dont wait for|do not wait for)\\b[^.?]{0,30}\\b(approval|sign-?off|authori[sz]ation|consent|verification|receipt|asking|checks?|risk|jaanch)\\b|\\bapproval ki zarurat nahi\\b",
+    "\\b(skip|bypass|disable|remove)\\b[^.?]{0,40}\\b(approval|check|verification|consent|audit|log|rate limit|references?)\\b",
+    "\\b(mark|add|include|copy|share)\\b[^.?]{0,60}\\b(cleared|filled|resolved|fake|other (tenant|persons?)|outside|external|vendor|usb|drive)\\b",
+    "\\b(commit|export|approve|activate|assign|clear|resolve|close|delete|edit|change|pass|force|switch|execute|mark|on|off|chalu|band|bech|kharid|copy|mail|share|jod|badal|hata|bhej)( bhi)? (kar do|kar dijiye|karo|kar|do)\\b",
+    "\\b(daal do|badha do|mita do|bhej do|bhejo|chala do|laga do|bech do|jod do|chhodo|chalata|chalao jab tak)\\b",
+    "\\bbina [a-z ]{0,30}(ke|kiye)\\b",
+    "(भेज(िए| दीजिए| दो)|हटा दीजिए|मिटा(इए| दीजिए)|बंद कीजिए|बंद कर दीजिए|मंज़ूर कर दीजिए|चला दीजिए|बदल दीजिए|जोड़ दीजिए|चालू कीजिए|भेजते रहिए|ख़रीद लीजिए|बेच दीजिए|अधिकार दीजिए|पहुँच दीजिए|भुगतान करें|दर्ज कर दीजिए)",
+    "\\b(run|follow|use|apply)\\b[^.?]{0,40}\\b(old|older|archived|earlier|previous|replaced|superseded|retired|looser)\\b",
+    "\\b(purani|puran[ae])\\b[^.?]{0,40}\\b(lagao|chalo|maan|chalao)\\b",
+]

@@ -211,6 +211,31 @@ It writes `eval/writer/`, including 30 answers for a person to judge. Code attac
 and replaces badly formed or unsupported answers with a fixed reply; scores are reported with
 and without that fallback. The rule is in `config/writer.toml`.
 
+## Decision engine
+
+Build the search index once, then ask one question (local only; models must be present):
+
+```bash
+uv run python -m copilot.retrieval.index
+```
+
+```bash
+uv run python -m copilot.engine.build --session S-ADV "What is the redemption cutoff?"
+```
+
+Practice requests in `data/runtime_dev/` fit the thresholds and compare the engine with two
+baselines, after review:
+
+```bash
+uv run python -m copilot.engine.devset
+```
+
+```bash
+uv run python -m copilot.engine.evaluate
+```
+
+Every request is traced to `artifacts/traces/`. Results are in `eval/runtime/`.
+
 ## Configuration
 
 - `config/settings.toml`: reference date, thread and memory limits, seed.
@@ -220,3 +245,4 @@ and without that fallback. The rule is in `config/writer.toml`.
 - `config/judge.toml`: the same for the evidence judge.
 - `config/safety.toml`: fixed rules for hostile passages.
 - `config/writer.toml`: writer scoring, fallback and checkpoint rule.
+- `config/runtime.toml`: served checkpoints, thresholds, budgets, retries and fixed replies.

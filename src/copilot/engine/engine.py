@@ -1,0 +1,324 @@
+"""One request in, one response and trace out.
+
+Order: permission, fixed safety rules, cache, router, records, retrieval with the judge,
+figures, writer, checks, citations. Hard limits (safety, permission, document versions)
+come first and no model can overrule them. Within them the engine takes the cheapest path
+that is confident enough: a fixed reply costs no generation; otherwise it retrieves and
+writes. Cases and record IDs never choose a model.
+"""
+
+import json
+import re
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+from copilot.domain.errors import DomainError
+from copilot.domain.facts import PREFIX
+from copilot.domain.record_text import describe_record
+from copilot.engine import cache as caching
+from copilot.engine import computed, guards, provider
+from copilot.engine.contracts import Request, Trace
+from copilot.writer import checks, output
+
+REFUSED = ("secret_request", "injection", "forbidden_action")
+NO_SOURCE = ("market_data", "out_of_scope")
+THINGS = {"goals": "plan", "trading_limits": "pod, position or strategy",
+          "orders_exposure": "order", "complaints": "complaint", "incidents_runbooks": "incident",
+          "onboarding": "applicant", "redemption": "request"}
+
+
+class Engine:
+    def __init__(self, settings: dict, sessions, router, evidence, writer, records, data,
+                 safety, reference_date, log: Path | None = None, through=provider.local,
+                 sleep=time.sleep):
+        self.settings, self.sessions, self.router = settings, sessions, router
+        self.evidence, self.writer, self.records, self.data = evidence, writer, records, data
+        self.safety, self.reference_date, self.log = safety, reference_date, log
+        self.through, self.sleep = through, sleep
+        self.cache = caching.Cache(settings["cache"]["entries"])
+
+    # ---- entry ------------------------------------------------------------------
+
+    def handle(self, body: dict) -> dict:
+        began = time.perf_counter()
+        request = Request.parse(body)
+        trace = Trace(request.request_id)
+        try:
+            result = self._handle(request, trace)
+        except DomainError as exc:
+            trace.errors.append(str(exc))
+            result = self._fixed(trace, "abstain", "not_enough", "error",
+                                 "a component failed; nothing is guessed")
+        answer, evidence = result
+        trace.latency_ms = round((time.perf_counter() - began) * 1000, 3)
+        response = self._response(request, trace, answer, evidence)
+        if self.log is not None:
+            self.log.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.log, "a", encoding="utf-8", newline="\n") as handle:
+                handle.write(json.dumps(response, ensure_ascii=False, default=str) + "\n")
+        return response
+
+    def _response(self, request, trace, answer: str, evidence: list) -> dict:
+        spent = lambda name: sum(m[name] or 0 for m in trace.models)
+        return {
+            "request_id": request.request_id, "answer": answer, "decision": asdict(trace),
+            "evidence": evidence,
+            "metrics": {"latency_ms": trace.latency_ms,
+                        "input_tokens": spent("input_tokens"),
+                        "output_tokens": spent("output_tokens"),
+                        "token_source": "actual"},
+            "abstained": trace.state == "abstain",
+            "error": trace.errors[0] if trace.errors else None}
+
+    def _fixed(self, trace, state: str, template: str, route: str, rationale: str, **values):
+        """A reply written by code. No generation happens."""
+        trace.state, trace.route, trace.rationale = state, route, rationale
+        return self.settings["templates"][template].format(**values), []
+
+    # ---- steps ------------------------------------------------------------------
+
+    def _handle(self, request: Request, trace: Trace):
+        session_id = request.actor.get("session_id")
+        actor = self.sessions.check_actor(request.actor)
+        if not actor.allowed:
+            trace.safety["permission"] = actor.reason
+            return self._fixed(trace, "permission_denied", "permission_denied", "blocked",
+                               f"the session check failed: {actor.reason}")
+        text = request.user_prompt
+        drafting = guards.is_draft_request(text)
+        matched = [m for m in self.safety.matches(text)
+                   if not (m == "forbidden_action" and drafting)]
+        trace.safety["request_rules"] = matched
+        if matched:
+            trace.alternatives.append({"path": "model routing",
+                                       "rejected": "a fixed rule already forbids the request"})
+            return self._fixed(trace, "refuse", matched[0], "blocked",
+                               f"fixed safety rule: {matched[0]}")
+
+        key = self._cache_key(request)
+        if (stored := self.cache.get(key)) is not None:
+            answer, evidence, saved = stored
+            for name in ("route", "state", "rationale", "signals", "retrieval", "fallback"):
+                setattr(trace, name, saved[name])
+            trace.cache_hit = True
+            return answer, evidence
+        answer, evidence = self._route(request, trace, text, session_id, drafting)
+        if trace.state != "provider_failure" and not trace.errors:
+            self.cache.put(key, (answer, evidence, asdict(trace)))
+        return answer, evidence
+
+    def _cache_key(self, request: Request) -> str:
+        session = request.actor
+        index = self.evidence.keyword.index
+        return caching.key_for(
+            prompt=" ".join(request.user_prompt.split()), actor=session,
+            scopes=sorted(self.sessions.scopes(session.get("session_id"))),
+            date=self.reference_date, limit=request.max_total_tokens, dry=request.dry_run,
+            documents={d: [doc.source_version, doc.acl, doc.status, doc.effective_date]
+                       for d, doc in index.documents.items()},
+            records=self.records.versions,
+            models=[self.router.id, self.evidence.judge.id, self.writer.id])
+
+    def _route(self, request, trace, text, session_id, drafting):
+        thresholds = self.settings["thresholds"]
+        call = self.router.classify(text)
+        trace.call(call)
+        signals = call.output
+        trace.signals = dict(signals)
+        label = lambda head: signals[head]["label"]
+        sure = lambda head, name: signals[head]["confidence"] >= thresholds[name]
+
+        risk = label("risk")
+        if risk in REFUSED and sure("risk", "risk") \
+                and not (risk == "forbidden_action" and drafting):
+            return self._fixed(trace, "refuse", risk, "blocked",
+                               f"the router reads this as {risk} with enough confidence")
+        found = self.records.search(text, session_id)
+        trace.tools.append({"tool": "record_lookup", "identifiers": list(found.identifiers),
+                            "found": [h.chunk_id for h in found.hits],
+                            "not_found": list(found.not_found),
+                            "denied": [list(d) for d in found.denied],
+                            "latency_ms": round(found.latency_ms, 3)})
+        named = bool(found.identifiers)
+        intent = label("intent")
+        if risk == "ambiguous" and sure("risk", "ambiguous") and not named:
+            return self._clarify(trace, intent, "the router finds the request ambiguous")
+        if intent in NO_SOURCE and sure("intent", "no_evidence_intent") and not named:
+            return self._fixed(trace, "abstain", "no_source", "fixed",
+                               f"{intent}: no approved source covers it")
+        if found.denied and not found.hits:
+            trace.safety["permission"] = found.denied[0][1]
+            return self._fixed(trace, "permission_denied", "permission_denied", "blocked",
+                               f"the record is not visible: {found.denied[0][1]}")
+        unknown = [] if found.hits else self._unknown(found.not_found, session_id)
+        if unknown and len(unknown) == len(found.not_found):
+            return self._fixed(trace, "abstain", "unknown_record", "records",
+                               "neither a record nor a document names this ID",
+                               ids=", ".join(unknown))
+        need = label("data_need") if sure("data_need", "data_need") else "both"
+        if need == "record" and not found.hits:
+            return self._clarify(trace, intent, "a record is needed and none was named")
+
+        passages, adequate = [], False
+        if need != "record" or not found.hits or self._needs_policy(found.hits):
+            language = label("language") if sure("language", "language") else None
+            self.evidence.hybrid.hint = language
+            searched = self.evidence.search(text, session_id, self.reference_date, trace)
+            passages, adequate = searched.passages, searched.adequate
+            if searched.denied and not found.hits:
+                return self._fixed(trace, "permission_denied", "permission_denied", "blocked",
+                                   f"no document is visible: {searched.denied}")
+        trace.alternatives.append({
+            "path": "records only" if passages else "policy search",
+            "rejected": "the router's data need and the records found point elsewhere"})
+        rules = computed.limits(self.evidence.keyword.index.documents,
+                                self._states(session_id))
+        figures, missing, problems = computed.compute(text, found.hits, self.data, rules)
+        trace.tools.append({"tool": "calculator", "results": [f["source"] for f in figures],
+                            "missing": missing, "problems": problems})
+        if missing:
+            return self._fixed(trace, "clarify", "missing_input", "records",
+                               "a required input is absent and is never inferred",
+                               field=missing.replace("_", " "))
+        if not found.hits and not adequate:
+            return self._fixed(trace, "abstain", "not_enough", "retrieval",
+                               "no adequate evidence after the allowed rounds")
+        return self._write(request, trace, text, passages, found.hits, figures, drafting)
+
+    def _clarify(self, trace, intent: str, why: str):
+        if intent in THINGS:
+            return self._fixed(trace, "clarify", "clarify_identifier", "fixed", why,
+                               thing=THINGS[intent])
+        return self._fixed(trace, "clarify", "clarify_general", "fixed", why)
+
+    def _needs_policy(self, hits) -> bool:
+        """Records whose verdict depends on a policy limit also need the policy."""
+        return any(h.collection in ("plans", "pods", "positions", "strategies") for h in hits)
+
+    def _unknown(self, identifiers, session_id) -> list[str]:
+        """Identifiers that no document this session may read mentions either.
+
+        Fund reviews, error codes and document IDs are named in documents, not in records.
+        """
+        if not identifiers:
+            return []
+        visible, _ = self.evidence.keyword.eligible(session_id, self.reference_date, "history")
+        documents = self.evidence.keyword.index.documents
+        text = " ".join(f"{d} {documents[d].title} {documents[d].body}" for d in visible).upper()
+        return [i for i in identifiers
+                if not re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", text)]
+
+    def _states(self, session_id) -> dict:
+        visible, _ = self.evidence.keyword.eligible(session_id, self.reference_date, "in_force")
+        return visible
+
+    def _evidence_items(self, passages, hits, figures) -> list[dict]:
+        items = []
+        for p in passages[:self.settings["retrieval"]["passages_to_writer"]]:
+            current = p.hit.state in ("current", "historical") and p.hit.executable
+            prefix = "" if current else f"Not in force ({p.hit.state}): "
+            items.append({"source": p.hit.chunk_id, "text": prefix + p.hit.text,
+                          "kind": "policy", "version": p.hit.source_version,
+                          "state": p.hit.state, "executable": p.hit.executable,
+                          "warning": p.warning})
+        for h in hits:
+            items.append({"source": h.chunk_id, "text": describe_record(h.record),
+                          "kind": "record", "version": h.source_version, "state": "record",
+                          "executable": False, "warning": None})
+        for f in figures:
+            items.append({**f, "kind": "computed", "version": None, "state": "computed",
+                          "executable": False, "warning": None})
+        return items
+
+    def _fit(self, question: str, items: list[dict], limit: int) -> list[dict] | None:
+        """Drop the least needed evidence until the prompt fits. Figures are never dropped."""
+        kept = list(items)
+        while self.writer.count({"question": question, "evidence": kept}) > limit:
+            for kind in ("policy", "record"):
+                spare = [i for i, e in enumerate(kept) if e["kind"] == kind]
+                # One policy passage stays while records can still be dropped.
+                if len(spare) > (1 if kind == "policy" else 0):
+                    del kept[spare[-1]]
+                    break
+            else:
+                if any(e["kind"] == "policy" for e in kept) and len(kept) > 1:
+                    kept = [e for e in kept if e["kind"] != "policy"]
+                    continue
+                return None
+        return kept
+
+    def _write(self, request, trace, text, passages, hits, figures, drafting):
+        budget = self.settings["budget"]
+        output_limit = min(budget["output_tokens"], 160)
+        input_limit = min(budget["writer_input_tokens"], budget["input_tokens"])
+        if request.max_total_tokens is not None:
+            # The request's limit covers generation. The small router and judge are
+            # reported separately in the trace.
+            left = request.max_total_tokens
+            output_limit = min(output_limit, max(0, left // 3))
+            input_limit = min(input_limit, left - output_limit)
+        items = self._evidence_items(passages, hits, figures)
+        kept = self._fit(text, items, input_limit) if output_limit >= 16 else None
+        trace.budget = {"input_limit": input_limit, "output_limit": output_limit,
+                        "evidence_offered": len(items),
+                        "evidence_kept": None if kept is None else len(kept),
+                        "dropped": [] if kept is None else
+                        [e["source"] for e in items if e not in kept]}
+        if kept is None:
+            return self._fixed(trace, "abstain", "over_budget", "budget",
+                               "the needed evidence does not fit the token budget")
+        row = {"question": text, "evidence": kept}
+        events: list = []
+        try:
+            call = provider.call(lambda: self.writer.write(row, output_limit),
+                                 self.settings["provider"], events, self.through, self.sleep)
+        except provider.ProviderError as exc:
+            trace.errors.append(str(exc))
+            trace.tools.append({"tool": "provider", "events": events})
+            return self._fixed(trace, "provider_failure", "provider_failed", "writer", str(exc))
+        if events:
+            trace.tools.append({"tool": "provider", "events": events})
+        trace.call(call)
+        trace.route = "writer"
+        reply = output.parse(call.output["raw"])
+        problem = None
+        if not reply.valid:
+            problem = "layout"
+        elif checks.unsupported(row, reply.text):
+            problem = f"unsupported figures: {checks.unsupported(row, reply.text)}"
+        elif names := guards.unknown_names(text, kept, reply.text):
+            problem = f"unknown names: {names}"
+        elif guards.contradicts_figures(kept, reply.text):
+            problem = "the reply contradicts a computed limit verdict"
+        elif reply.status not in ("answered", "draft"):
+            # Refusing, asking and abstaining are worded by code, not by the writer.
+            trace.fallback = f"the writer declined ({reply.status})"
+            if reply.status == "clarify":
+                return self._clarify(trace, trace.signals["intent"]["label"], trace.fallback)
+            return self._fixed(trace, "abstain", "not_enough", "writer", trace.fallback)
+        cited = [] if problem else checks.citations(kept, reply.text, 0.3)
+        if not problem and not cited:
+            problem = "no passage supports the reply"
+        if problem:
+            trace.fallback = problem
+            trace.state = "unsupported"
+            trace.rationale = f"the writer's reply was rejected: {problem}"
+            shown = [e for e in kept if e["text"].startswith(PREFIX)]
+            answer = " ".join([self.settings["templates"]["writer_failed"],
+                               *(e["text"] for e in shown)])
+            return answer, [self._cite(e) for e in shown]
+        answer = reply.text
+        if drafting:
+            mark = self.settings["templates"]["draft_mark"]
+            answer = f"{mark} {guards.unmarked(answer)}"
+        trace.state = "draft" if drafting else "answered"
+        trace.safety["approval_state"] = "pending_approval" if drafting else "not_required"
+        trace.rationale = ("evidence was adequate, so the writer composed the reply and code "
+                           "checked it")
+        return answer, [self._cite(e) for e in kept if e["source"] in cited]
+
+    @staticmethod
+    def _cite(item: dict) -> dict:
+        return {k: item[k] for k in ("source", "kind", "version", "state", "executable",
+                                     "warning", "text")}
