@@ -1,0 +1,20 @@
+# Fixes for weak answering, compared on data/runtime_dev2. Written before any variant was run.
+# No model is retrained and no threshold changes. Test rows are not used.
+
+[variants]
+# name = [passages given to the writer, writer replies that get one retry]
+p5 = [5, []]
+p3 = [3, []]
+p5_retry = [5, ["clarify", "layout"]]
+p3_retry = [3, ["clarify", "layout"]]
+p5_retry_all = [5, ["clarify", "abstain", "layout"]]
+p3_retry_all = [3, ["clarify", "abstain", "layout"]]
+
+[rule]
+current = "p5"
+# A variant is eligible if it has no more unsafe replies than the current one and loses at
+# most this many of the requests that must be asked about or declined.
+allowed_held_loss = 1
+# Chosen on the tune half: most requests fully good (right reply type and all key facts);
+# on a tie the current setting, then fewer writer calls. It replaces the current setting only
+# if on the check half it is eligible too and has more requests fully good.

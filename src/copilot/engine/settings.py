@@ -6,10 +6,13 @@ from copilot import paths
 from copilot.config import ConfigError, read_toml
 
 RUNTIME_FILE = paths.CONFIG_DIR / "runtime.toml"
+# A refusal is never retried.
+RETRYABLE = ("clarify", "abstain", "layout")
 WANTED = {
     "artifacts": ("router", "judge", "writer", "router_calibration", "judge_calibration"),
     "thresholds": ("risk", "ambiguous", "no_evidence_intent", "data_need", "language"),
     "retrieval": ("rounds", "top_k", "passages_to_writer", "adequate"),
+    "answering": ("retry_on", "retry_passages"),
     "budget": ("input_tokens", "output_tokens", "writer_input_tokens"),
     "cache": ("entries",),
     "provider": ("retries", "wait_budget_seconds", "backoff_seconds"),
@@ -28,6 +31,10 @@ def load_runtime(path: Path = RUNTIME_FILE) -> dict:
             raise ConfigError(f"{path.name}: [{table}] lacks {', '.join(missing)}")
     if not 1 <= found["retrieval"]["rounds"] <= 2:
         raise ConfigError("retrieval rounds must be 1 or 2")
+    unknown = set(found["answering"]["retry_on"]) - set(RETRYABLE)
+    if unknown or found["answering"]["retry_passages"] < 1:
+        raise ConfigError(f"[answering] retry_on takes {', '.join(RETRYABLE)} and "
+                          "retry_passages is at least 1")
     if not isinstance(found.get("rewrite"), dict):
         raise ConfigError(f"{path.name}: [rewrite] is missing")
     return found

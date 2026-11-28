@@ -2,6 +2,7 @@
 
     uv run python -m copilot.engine.devset             # check the rows (draft)
     uv run python -m copilot.engine.devset --freeze    # only after a person approved them
+    uv run python -m copilot.engine.devset --folder data/runtime_dev2    # the second set
 """
 
 import argparse
@@ -20,11 +21,12 @@ from copilot.writer.facts_check import parse_facts
 
 FOLDER = paths.ROOT / "data" / "runtime_dev"
 SOURCE, OUTPUT = "requests.txt", "requests.jsonl"
+SECOND = paths.ROOT / "data" / "runtime_dev2"  # for the answering fixes
 HALVES = ("tune", "check")
 STATES = ("answered", "draft", "clarify", "abstain", "refuse", "permission_denied")
 
 
-def parse(file: Path) -> list[dict]:
+def parse(file: Path, prefix: str = "RT") -> list[dict]:
     rows = []
     for header, body in heldout._blocks(file):
         if len(header) != 4:
@@ -38,7 +40,7 @@ def parse(file: Path) -> list[dict]:
                      "facts": parse_facts(values["m"]) if "m" in values else [],
                      "language": heldout.language_of(values["q"])})
     for number, row in enumerate(rows, 1):
-        row["id"] = f"RT-{number:03d}"
+        row["id"] = f"{prefix}-{number:03d}"
     return rows
 
 
@@ -84,9 +86,17 @@ def validate(rows: list[dict], sessions: SessionStore) -> list[str]:
     return sorted(set(problems))
 
 
-def scan(rows: list[dict]) -> list[dict]:
+def earlier_requests(folder: Path) -> list[leakage.Text]:
+    """The first practice set, which a later set must not repeat."""
+    if folder.resolve() != SECOND.resolve():
+        return []
+    return [leakage.Text(r["id"], r["question"])
+            for r in map(json.loads, (FOLDER / OUTPUT).read_text(encoding="utf-8").splitlines())]
+
+
+def scan(rows: list[dict], earlier: list = ()) -> list[dict]:
     candidates = [leakage.Text(r["id"], r["question"], r["family"], r["half"]) for r in rows]
-    known = known_texts()
+    known = known_texts() + list(earlier)
     vocabulary = load_words()
     plain = lambda t: build.is_english(t, vocabulary)
     close = [t for t in known if not t.source.startswith("field guide")]
@@ -101,11 +111,12 @@ def run(folder: Path = FOLDER, freeze: bool = False, scanner=scan) -> dict:
     if manifest_file.is_file() and json.loads(
             manifest_file.read_text(encoding="utf-8"))["status"] == "frozen":
         raise DataError("the practice requests are frozen; they cannot be rebuilt")
-    rows = parse(folder / SOURCE)
+    rows = parse(folder / SOURCE, "RU" if folder.resolve() == SECOND.resolve() else "RT")
     sessions = SessionStore.load(STARTER_SESSIONS, TEST_SESSIONS)
     if problems := validate(rows, sessions):
         raise DataError("invalid rows:\n  " + "\n  ".join(problems))
-    rejected = scanner(rows)
+    earlier = earlier_requests(folder)
+    rejected = scanner(rows, earlier) if earlier else scanner(rows)
     review = build.read_review(folder)
     if freeze and (review is None or rejected):
         raise DataError("cannot freeze: needs an approval in review.toml and no leakage")
@@ -149,9 +160,10 @@ def load(folder: Path = FOLDER) -> tuple[list[dict], str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--freeze", action="store_true")
+    parser.add_argument("--folder", type=Path, default=FOLDER)
     args = parser.parse_args(argv)
     try:
-        manifest = run(freeze=args.freeze)
+        manifest = run(args.folder, args.freeze)
     except DataError as exc:
         print(exc)
         return 1

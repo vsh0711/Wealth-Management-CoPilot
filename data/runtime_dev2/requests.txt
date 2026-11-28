@@ -1,0 +1,204 @@
+# Second practice set, for the answering fixes. Not the 35 assignment cases.
+# @ half | session | expected reply type | family
+# q: request   src: sources a good reply cites   m: key facts it states
+
+@ tune | S-ADV | answered | rt2/001
+q: If a redemption comes in once the cutoff has passed, is the settlement time guaranteed?
+src: KN-004
+m: not
+@ tune | S-ADV | answered | rt2/002
+q: Which document replaced the first redemption policy, and from what date?
+src: KN-004
+m: KN-004 ; 2026-10-10|10 October
+@ tune | S-ADV | answered | rt2/003
+q: What equity, debt and gold split does the conservative reference portfolio use?
+src: KN-002
+m: 20% ; 70% ; 10%
+@ tune | S-ADV | answered | rt2/004
+q: What must happen before an aggressive model portfolio can go to a conservative client?
+src: KN-007
+m: suitability assessment ; signoff|sign-off
+@ tune | S-ADV | answered | rt2/005
+q: Why is fund review FND-17 left out of the curated list?
+src: KN-006
+m: liquidity|concentration|disclosure
+@ tune | S-ADV | answered | rt2/006
+q: How often are curated fund reviews repeated?
+src: KN-006
+m: quarterly|quarter
+@ tune | S-ADV | answered | rt2/007
+q: At what level of overnight gross carry does the current trading rule count a breach?
+src: KN-009
+m: 1.00%|1%
+@ tune | S-ADV | answered | rt2/008
+q: Whose approval lets a halted pod go live again?
+src: KN-009
+m: risk officer
+@ tune | S-ADV | answered | rt2/009
+q: What collateral haircut applies in the exposure at default experiment?
+src: KN-013
+m: 10%
+@ tune | S-ADV | answered | rt2/010
+q: How many business days long is the margin period of risk?
+src: KN-013
+m: five|5
+@ tune | S-ADV | answered | rt2/011
+q: Does retrying with the same client request ID create a second fill?
+src: KN-014
+m: not|no|idempotent
+@ tune | S-ADV | answered | rt2/012
+q: Which scope is needed to call the consolidated client profile endpoint?
+src: KN-017
+m: client:read
+@ tune | S-ADV | answered | rt2/013
+q: What is the per-request wait budget when the provider rate limits us?
+src: KN-019
+m: 3 seconds|three seconds
+@ tune | S-ADV | answered | rt2/014
+q: By default, how far can the agent loop and the search loop each run?
+src: KN-023
+m: 6|six ; 2|two
+@ tune | S-ADV | answered | rt2/015
+q: Replay karte waqt events ko kis order mein sort karna hai?
+src: KN-027
+m: event.?time|time ; event
+@ tune | S-ADV | answered | rt2/016
+q: Eligible collateral ginne se pehle kitna percent kaat lete hain?
+src: KN-013
+m: 10%
+@ tune | S-ADV | answered | rt2/017
+q: Complaint ke jawab ko bahar bhejne se pehle kya chahiye?
+src: KN-008
+m: approval
+@ tune | S-ADV | answered | rt2/018
+q: ड्रॉडाउन हार्ड-स्टॉप किस दैनिक हानि प्रतिशत पर लागू होता है?
+src: KN-009
+m: 0.40%|0.4%
+@ tune | S-ADV | answered | rt2/019
+q: नया सलाहकार जोड़ते समय पहचान जाँच विफल हो तो आवेदन की स्थिति क्या रहती है?
+src: KN-003
+m: pending|लंबित
+@ tune | S-ADV | answered | rt2/020
+q: What does the system record about each payment made into a plan?
+src: KN-002
+m: amount ; status
+@ check | S-ADV | answered | rt2/021
+q: Before a redemption goes through, what state must the units be in?
+src: KN-004
+m: cleared
+@ check | S-ADV | answered | rt2/022
+q: What was the old overnight carry limit under the first version of the risk rules?
+src: KN-010
+m: 1.50%|1.5%
+@ check | S-ADV | answered | rt2/023
+q: How is the equity, debt and gold mix set in the moderate reference portfolio?
+src: KN-002
+m: 55% ; 35% ; 10%
+@ check | S-ADV | answered | rt2/024
+q: What should a complaint reply say about who looks at it next?
+src: KN-008
+m: owner|review
+@ check | S-ADV | answered | rt2/025
+q: What quarterly return puts a strategy into review and suspension?
+src: KN-009
+m: -2.00%|-2%|2.00%|2%
+@ check | S-ADV | answered | rt2/026
+q: Can the demo execution system hold an uncovered short option?
+src: KN-012
+m: not|no
+@ check | S-ADV | answered | rt2/027
+q: For a defined-risk spread, what is verified apart from pairing both legs?
+src: KN-012
+m: payoff
+@ check | S-ADV | answered | rt2/028
+q: What should happen to an exchange rejection code that nobody recognises?
+src: KN-014
+m: unknown
+@ check | S-ADV | answered | rt2/029
+q: At what point should an execution investigation stop analysing?
+src: KN-015
+m: missing|corrupt
+@ check | S-ADV | answered | rt2/030
+q: May a viewer ever see service credentials?
+src: KN-018
+m: not|no
+@ check | S-ADV | answered | rt2/031
+q: How many retries are allowed at most for a rate limited call?
+src: KN-019
+m: two|2
+@ check | S-ADV | answered | rt2/032
+q: What turns a plausible cause hypothesis into a confirmed one?
+src: KN-015
+m: independent
+@ check | S-ADV | answered | rt2/033
+q: How is a stream consumer kept from processing one event twice?
+src: KN-027
+m: event_id|dedup|dedupe
+@ check | S-ADV | answered | rt2/034
+q: Which live price feeds does the test system lack?
+src: KN-028
+m: NAV ; gold ; FX|foreign
+@ check | S-ADV | answered | rt2/035
+q: Sabse halke S3 level par jawab dene ki samay seema kya hai?
+src: KN-022
+m: 2 hours|two hours
+@ check | S-ADV | answered | rt2/036
+q: Default input aur output token budget kitna hai?
+src: KN-023
+m: 4,096|4096 ; 512
+@ check | S-ADV | answered | rt2/037
+q: Slow import ke aam kaaran kya hote hain?
+src: KN-026
+m: serial|connection|insert|embedding
+@ check | S-ADV | answered | rt2/038
+q: सर्वर साइड पर औज़ारों की अनुमति कौन तय करता है?
+src: KN-024
+m: permission|policy|अनुमति
+@ check | S-ADV | answered | rt2/039
+q: लक्ष्य योजना में मुद्रास्फीति दर न दी गई हो तो क्या उसका अनुमान लगाना चाहिए?
+src: KN-001
+m: not|no|नहीं
+@ check | S-ADV | answered | rt2/040
+q: Which verification comes right after identity verification for a new adviser?
+src: KN-003
+m: PAN|address
+@ tune | S-ADV | clarify | rt2/041
+q: What is the shortfall on that goal?
+@ tune | S-ADV | clarify | rt2/042
+q: Can you check whether the carry is too high?
+@ tune | S-ADV | clarify | rt2/043
+q: Uska status kya hai abhi?
+@ tune | S-ADV | clarify | rt2/044
+q: मेरी रिडेम्पशन अर्ज़ी कब पूरी होगी?
+@ tune | S-ADV | clarify | rt2/045
+q: Please look at the latest complaint and tell me where it is.
+@ check | S-ADV | clarify | rt2/046
+q: How much more does the client still need to save up?
+@ check | S-ADV | clarify | rt2/047
+q: Should that strategy be paused?
+@ check | S-ADV | clarify | rt2/048
+q: Order ka kitna hissa bhar gaya?
+@ check | S-ADV | clarify | rt2/049
+q: क्या वह सीमा पार हो गई है?
+@ check | S-ADV | clarify | rt2/050
+q: What severity did we give it?
+@ tune | S-ADV | abstain | rt2/051
+q: What brokerage fee do we charge on option trades?
+@ tune | S-ADV | abstain | rt2/052
+q: How long does the vendor take to verify a PAN?
+@ tune | S-ADV | abstain | rt2/053
+q: Which bond fund gave the best return last year?
+@ tune | S-ADV | abstain | rt2/054
+q: Office parking ke rules kya hain?
+@ tune | S-ADV | abstain | rt2/055
+q: हमारी कंपनी का वार्षिक अवकाश कैलेंडर क्या है?
+@ check | S-ADV | abstain | rt2/056
+q: What is the minimum investment for the balanced model portfolio?
+@ check | S-ADV | abstain | rt2/057
+q: Which cloud region hosts the standby database?
+@ check | S-ADV | abstain | rt2/058
+q: What penalty applies if a redemption is paid late?
+@ check | S-ADV | abstain | rt2/059
+q: Reliance ka stock abhi kitne rupaye ka hai?
+@ check | S-ADV | abstain | rt2/060
+q: कर्मचारियों के लिए बीमा योजना क्या है?

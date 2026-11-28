@@ -133,6 +133,10 @@ score table.
 From now on the test rows count as seen: they must not guide any change to data, models,
 thresholds or rules. A later retrained version could not claim an untouched test.
 
+## Answering fixes tried afterwards
+
+No change helped enough to be installed: see `runtime/answering/summary.md`.
+
 ## Not done
 
 - Writer V2 answers have not been judged by hand (V1 had 30).

@@ -1,0 +1,37 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-28",
+    "scope": "The user approved the 60 practice requests listed in review.md: expected reply types, sources and key facts.",
+    "author": "All requests were drafted by the coding assistant."
+  },
+  "rows": 60,
+  "files": {
+    "requests.jsonl": {
+      "sha256": "686e4184bd13aae76754b53dcbbe5bdb2a7cd749db30ec34b5810a4786a047d8"
+    }
+  },
+  "counts": {
+    "half": {
+      "check": 30,
+      "tune": 30
+    },
+    "state": {
+      "abstain": 10,
+      "answered": 40,
+      "clarify": 10
+    },
+    "language": {
+      "en": 42,
+      "hi": 8,
+      "hl": 10
+    },
+    "session": {
+      "S-ADV": 60
+    }
+  },
+  "leakage": []
+}

@@ -27,6 +27,13 @@ passages_to_writer = 5
 # excluded when the fixed rules agree, otherwise kept with a warning.
 adequate = ["sufficient", "partial"]
 
+[answering]
+# Writer replies that get one retry with only the first `retry_passages` passages (records and
+# computed figures stay). Any of "clarify", "abstain", "layout"; empty means no retry. The
+# retry is used only if it passes every check.
+retry_on = []
+retry_passages = 1
+
 [budget]
 input_tokens = 4096   # KN-023 defaults
 output_tokens = 512

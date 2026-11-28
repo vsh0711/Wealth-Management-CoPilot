@@ -346,25 +346,19 @@ class Engine:
             trace.tools.append({"tool": "provider", "events": events})
         trace.call(call)
         trace.route = "writer"
-        reply = output.parse(call.output["raw"])
-        problem = None
-        if not reply.valid:
-            problem = "layout"
-        elif checks.unsupported(row, reply.text):
-            problem = f"unsupported figures: {checks.unsupported(row, reply.text)}"
-        elif names := guards.unknown_names(text, kept, reply.text):
-            problem = f"unknown names: {names}"
-        elif guards.contradicts_figures(kept, reply.text):
-            problem = "the reply contradicts a computed limit verdict"
-        elif reply.status not in ("answered", "draft"):
+        result = self._check(text, kept, call)
+        if result["kind"] in self.settings["answering"]["retry_on"]:
+            again = self._retry(request, trace, text, kept, result["kind"], output_limit,
+                                input_limit)
+            if again is not None:
+                kept, result = again
+        reply, problem, cited = result["reply"], result["problem"], result["cited"]
+        if result["declined"]:
             # Refusing, asking and abstaining are worded by code, not by the writer.
             trace.fallback = f"the writer declined ({reply.status})"
             if reply.status == "clarify":
                 return self._clarify(trace, trace.signals["intent"]["label"], trace.fallback)
             return self._fixed(trace, "abstain", "not_enough", "writer", trace.fallback)
-        cited = [] if problem else checks.citations(kept, reply.text, 0.3)
-        if not problem and not cited:
-            problem = "no passage supports the reply"
         if problem:
             trace.fallback = problem
             trace.state = "unsupported"
@@ -382,6 +376,63 @@ class Engine:
         trace.rationale = ("evidence was adequate, so the writer composed the reply and code "
                            "checked it")
         return answer, [self._cite(e) for e in kept if e["source"] in cited]
+
+    def _check(self, text: str, kept: list[dict], call) -> dict:
+        """What code makes of one writer reply: usable, declined or rejected."""
+        row = {"question": text, "evidence": kept}
+        reply = output.parse(call.output["raw"])
+        problem, declined, cited = None, False, []
+        if not reply.valid:
+            problem = "layout"
+        elif checks.unsupported(row, reply.text):
+            problem = f"unsupported figures: {checks.unsupported(row, reply.text)}"
+        elif names := guards.unknown_names(text, kept, reply.text):
+            problem = f"unknown names: {names}"
+        elif guards.contradicts_figures(kept, reply.text):
+            problem = "the reply contradicts a computed limit verdict"
+        elif reply.status not in ("answered", "draft"):
+            declined = True
+        else:
+            cited = checks.citations(kept, reply.text, 0.3)
+            if not cited:
+                problem = "no passage supports the reply"
+        kind = reply.status if declined else "layout" if problem == "layout" else None
+        return {"reply": reply, "problem": problem, "declined": declined, "cited": cited,
+                "kind": kind, "usable": not declined and problem is None}
+
+    def _retry(self, request, trace, text, kept, kind, output_limit, input_limit):
+        """One more writer call with fewer passages; used only if its reply passes."""
+        limit = self.settings["answering"]["retry_passages"]
+        policy = [e for e in kept if e["kind"] == "policy"]
+        fewer = [e for e in kept if e["kind"] != "policy" or e in policy[:limit]]
+        if len(fewer) == len(kept) or not fewer:
+            return None
+        row = {"question": text, "evidence": fewer}
+        if request.max_total_tokens is not None:
+            spent = sum((m["input_tokens"] or 0) + (m["output_tokens"] or 0)
+                        for m in trace.models if m["role"] == "writer")
+            left = request.max_total_tokens - spent - self.writer.count(row)
+            output_limit = min(output_limit, left)
+            if output_limit < 16:
+                return None
+        if self.writer.count(row) > input_limit:
+            return None
+        events: list = []
+        try:
+            call = provider.call(lambda: self.writer.write(row, output_limit),
+                                 self.settings["provider"], events, self.through, self.sleep)
+        except provider.ProviderError:
+            call = None  # the first reply still stands
+        if events:
+            trace.tools.append({"tool": "provider", "events": events})
+        result = None
+        if call is not None:
+            trace.call(call)
+            result = self._check(text, fewer, call)
+        used = bool(result and result["usable"])
+        trace.tools.append({"tool": "answer_retry", "because": kind,
+                            "passages": min(limit, len(policy)), "used": used})
+        return (fewer, result) if used else None
 
     @staticmethod
     def _cite(item: dict) -> dict:

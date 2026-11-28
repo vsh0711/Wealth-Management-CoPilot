@@ -236,6 +236,17 @@ uv run python -m copilot.engine.evaluate
 
 Every request is traced to `artifacts/traces/`. Results are in `eval/runtime/`.
 
+Fixes for weak answering (`config/answering.toml`) are compared on a second practice set,
+after review:
+
+```bash
+uv run python -m copilot.engine.devset --folder data/runtime_dev2
+```
+
+```bash
+uv run python -m copilot.engine.answering
+```
+
 ## V2 expansion
 
 Drafted rows are in `data/train/v2_draft/`. Check them in a scratch copy (nothing changes):
