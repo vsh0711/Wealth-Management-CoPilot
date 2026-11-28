@@ -253,6 +253,14 @@ Train V2, score each saved epoch and apply the rules in `config/v2.toml`:
 uv run python -m copilot.v2_run --role router judge writer
 ```
 
+V2 replaced V1 for all three roles; results and regressions are in `eval/v2_summary.md`.
+
+Test rows are scored once, for V0, V1 and V2 (saved results are never replaced):
+
+```bash
+uv run python -m copilot.heldout_scores
+```
+
 ## Agent and approvals
 
 A draft request for a halt alert, incident ticket or complaint reply is built by code from

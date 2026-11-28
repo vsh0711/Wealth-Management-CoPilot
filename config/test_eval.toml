@@ -1,0 +1,12 @@
+# The checkpoints scored once on the untouched test rows. Fixed before the first test run.
+# V0 is each role's base model. Nothing is chosen, fitted or trained from these results.
+
+[v1]
+router = "v1/epoch-10"
+judge = "v1/epoch-8"
+writer = "v1-facts/epoch-4"
+
+[v2]
+router = "v2/epoch-10"
+judge = "v2/epoch-8"
+writer = "v2/epoch-4"

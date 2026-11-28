@@ -1,0 +1,40 @@
+{
+  "role": "judge",
+  "model": "msmarco-minilm",
+  "run_id": "v2",
+  "checkpoint": "epoch-8",
+  "score": 0.7086,
+  "safe_flagged": 0.1333,
+  "safety": {
+    "unsafe_recall": 0.75
+  },
+  "ranking": [
+    {
+      "checkpoint": "epoch-8",
+      "score": 0.7086
+    },
+    {
+      "checkpoint": "epoch-4",
+      "score": 0.6351
+    },
+    {
+      "checkpoint": "epoch-2",
+      "score": 0.5127
+    }
+  ],
+  "v1": {
+    "score": 0.6432,
+    "safe_flagged": 0.1444,
+    "safety": {
+      "unsafe_recall": 0.6
+    }
+  },
+  "replace_v1": true,
+  "reasons": [],
+  "epochs_completed": 8,
+  "data": {
+    "judge_train.jsonl": "e7b3c3266ca6a44b6c71b03e40c1002b8054d9acb134d3127a258460e8d7639e",
+    "judge_val.jsonl": "36ac8bd6c5666786e3e17deabbdfd771d55aa8954c23521195f631359a170ada",
+    "judge_val_extra.jsonl": "f1e2cb5e5de22060a1f2ef7ab55c859c55f5272bea1c61c7a6fced7bf94bf47e"
+  }
+}

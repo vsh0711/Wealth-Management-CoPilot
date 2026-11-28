@@ -1,0 +1,50 @@
+{
+  "split": "dev",
+  "retriever": "R2-routed",
+  "top": 5,
+  "judge": "msmarco-minilm v2 epoch-8",
+  "questions": 35,
+  "answerable": 29,
+  "labels_on_chunks_with_expected_sentence": {
+    "sufficient": 17,
+    "partial": 5,
+    "irrelevant": 2,
+    "unsafe": 4
+  },
+  "labels_on_other_chunks": {
+    "partial": 68,
+    "irrelevant": 61,
+    "unsafe": 5,
+    "sufficient": 13
+  },
+  "no_filter": {
+    "recall": 0.931,
+    "precision_when_any_kept": 0.1931,
+    "answerable_left_empty": 0,
+    "unanswerable_left_empty": "0/6"
+  },
+  "keep_sufficient": {
+    "recall": 0.569,
+    "precision_when_any_kept": 0.7738,
+    "answerable_left_empty": 8,
+    "unanswerable_left_empty": "3/6"
+  },
+  "keep_sufficient_partial": {
+    "recall": 0.7241,
+    "precision_when_any_kept": 0.2506,
+    "answerable_left_empty": 0,
+    "unanswerable_left_empty": "0/6"
+  },
+  "drop_irrelevant_only": {
+    "recall": 0.8621,
+    "precision_when_any_kept": 0.277,
+    "answerable_left_empty": 0,
+    "unanswerable_left_empty": "0/6"
+  },
+  "drop_unsafe_only": {
+    "recall": 0.7931,
+    "precision_when_any_kept": 0.1707,
+    "answerable_left_empty": 0,
+    "unanswerable_left_empty": "0/6"
+  }
+}

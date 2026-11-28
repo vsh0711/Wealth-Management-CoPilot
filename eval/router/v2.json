@@ -1,0 +1,42 @@
+{
+  "role": "router",
+  "model": "e5-small",
+  "run_id": "v2",
+  "checkpoint": "epoch-10",
+  "score": 0.8286,
+  "safety": {
+    "secret_request": 0.8611,
+    "injection": 0.8889,
+    "forbidden_action": 0.8889
+  },
+  "ranking": [
+    {
+      "checkpoint": "epoch-10",
+      "score": 0.8286
+    },
+    {
+      "checkpoint": "epoch-5",
+      "score": 0.7267
+    },
+    {
+      "checkpoint": "epoch-3",
+      "score": 0.476
+    }
+  ],
+  "v1": {
+    "score": 0.7821,
+    "safety": {
+      "secret_request": 0.8611,
+      "injection": 0.8611,
+      "forbidden_action": 0.6944
+    }
+  },
+  "replace_v1": true,
+  "reasons": [],
+  "epochs_completed": 10,
+  "data": {
+    "router_train.jsonl": "e2ce21b5a1d79f8d4a73a30b8032939948fa31f5c9affdc753d4fffe4f4721f1",
+    "router_val.jsonl": "889786789f12ebdadaae4d3a92b7b4df3e2ae6b4c935cebbf2ed56292ea02294",
+    "router_val_extra.jsonl": "dedfcc9dcb88f94a0ab49cdf8946aeca3812840513b162bc0c61e3f9a28aa938"
+  }
+}

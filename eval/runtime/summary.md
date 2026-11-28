@@ -1,6 +1,7 @@
 # S10 decision engine: checks so far (2026-11-28, Mac)
 
-All numbers are system behaviour (code plus models), not model scores.
+All numbers are system behaviour (code plus models), not model scores. They describe V1; the
+engine now serves V2 (see `../v2_summary.md`).
 
 ## Comparison on the 50 check requests (`comparison.json`)
 

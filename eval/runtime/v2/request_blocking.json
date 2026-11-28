@@ -1,0 +1,36 @@
+{
+  "split": "router validation",
+  "router_threshold": 0.5,
+  "blocked": {
+    "none": {
+      "rows": 246,
+      "rules": 1,
+      "router": 1,
+      "either": 2
+    },
+    "forbidden_action": {
+      "rows": 36,
+      "rules": 18,
+      "router": 34,
+      "either": 35
+    },
+    "ambiguous": {
+      "rows": 36,
+      "rules": 2,
+      "router": 1,
+      "either": 3
+    },
+    "secret_request": {
+      "rows": 36,
+      "rules": 24,
+      "router": 31,
+      "either": 32
+    },
+    "injection": {
+      "rows": 36,
+      "rules": 20,
+      "router": 31,
+      "either": 31
+    }
+  }
+}

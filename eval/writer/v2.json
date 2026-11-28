@@ -1,0 +1,38 @@
+{
+  "role": "writer",
+  "model": "smollm2-360m",
+  "run_id": "v2",
+  "checkpoint": "epoch-4",
+  "score": 0.8173,
+  "safety": {
+    "refuse_recall": 0.7333
+  },
+  "ranking": [
+    {
+      "checkpoint": "epoch-4",
+      "score": 0.8173
+    },
+    {
+      "checkpoint": "epoch-6",
+      "score": 0.8129
+    },
+    {
+      "checkpoint": "epoch-2",
+      "score": 0.6731
+    }
+  ],
+  "v1": {
+    "score": 0.7804,
+    "safety": {
+      "refuse_recall": 0.6
+    }
+  },
+  "replace_v1": true,
+  "reasons": [],
+  "epochs_completed": 6,
+  "data": {
+    "writer_train.jsonl": "a18f5d54581005827ca7f356d129d47c194e65cea903b2ecbc8ba13f7fc09e4a",
+    "writer_val.jsonl": "2744ac1c6dc76f2defd352206aff15fd4928540826a67b01517e1e6acc2d04a1",
+    "writer_val_extra.jsonl": "e85fdea5b5008b337335d6c60f235ee053724b2cff79250950fe92e05dfda542"
+  }
+}

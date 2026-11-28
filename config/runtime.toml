@@ -2,27 +2,27 @@
 # which checkpoint of that model is served. Swap a model there and here, never in code.
 
 [artifacts]
-router = "v1/epoch-10"
-judge = "v1/epoch-8"
-writer = "v1-facts/epoch-4"
+router = "v2/epoch-10"
+judge = "v2/epoch-8"
+writer = "v2/epoch-4"
 # Validation results whose fitted temperatures calibrate each model's confidence.
-router_calibration = "eval/router/mac/e5-small__v1__epoch-10.json"
-judge_calibration = "eval/judge/mac/msmarco-minilm__v1__epoch-8.json"
+router_calibration = "eval/router/mac/e5-small__v2__epoch-10.json"
+judge_calibration = "eval/judge/mac/msmarco-minilm__v2__epoch-8.json"
 
 [thresholds]
 # Calibrated confidence a router label needs before the engine acts on it. Fitted on the
-# "tune" half of the practice requests (eval/runtime/comparison.json); language was not
+# "tune" half of the practice requests (eval/runtime/v2/comparison.json); language was not
 # fitted. Three values sit at the lowest setting tried.
 risk = 0.5
 ambiguous = 0.5
 no_evidence_intent = 0.5
-data_need = 0.6
+data_need = 0.8
 language = 0.8
 
 [retrieval]
 rounds = 2            # never more
 top_k = 5
-passages_to_writer = 3
+passages_to_writer = 5
 # Judge labels that make a passage usable. "unsafe" passages are handled separately:
 # excluded when the fixed rules agree, otherwise kept with a warning.
 adequate = ["sufficient", "partial"]

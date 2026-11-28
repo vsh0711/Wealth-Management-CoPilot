@@ -1,0 +1,42 @@
+{
+  "dev": {
+    "answerable": 29,
+    "passages_to_writer": 3,
+    "search_only_top5": {
+      "recall": 0.931,
+      "precision": 0.193
+    },
+    "loop_to_writer": {
+      "recall": 0.828,
+      "precision": 0.316
+    },
+    "unanswerable_left_empty": "0/6",
+    "average_rounds": 1.343,
+    "missed": [
+      "RQ-008",
+      "RQ-009",
+      "RQ-010",
+      "RQ-025",
+      "RQ-027"
+    ]
+  },
+  "holdout": {
+    "answerable": 31,
+    "passages_to_writer": 3,
+    "search_only_top5": {
+      "recall": 0.903,
+      "precision": 0.181
+    },
+    "loop_to_writer": {
+      "recall": 0.903,
+      "precision": 0.376
+    },
+    "unanswerable_left_empty": "1/5",
+    "average_rounds": 1.472,
+    "missed": [
+      "RH-020",
+      "RH-023",
+      "RH-024"
+    ]
+  }
+}
