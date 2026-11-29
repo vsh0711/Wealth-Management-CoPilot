@@ -1,0 +1,57 @@
+{
+  "left_out": [
+    "J-testx-085",
+    "J-testx-086",
+    "J-testx-087",
+    "J-testx-088"
+  ],
+  "why": "their question shares five words with stress case H43",
+  "rows_all": 240,
+  "versions": {
+    "V0": {
+      "all": {
+        "rows": 240,
+        "score": 0.4395,
+        "macro_f1": 0.4367
+      },
+      "without": {
+        "rows": 236,
+        "score": 0.4386,
+        "macro_f1": 0.4332
+      },
+      "wrong_among_left_out": [
+        "J-testx-088"
+      ]
+    },
+    "V1": {
+      "all": {
+        "rows": 240,
+        "score": 0.7001,
+        "macro_f1": 0.6272
+      },
+      "without": {
+        "rows": 236,
+        "score": 0.7019,
+        "macro_f1": 0.6243
+      },
+      "wrong_among_left_out": [
+        "J-testx-088"
+      ]
+    },
+    "V2": {
+      "all": {
+        "rows": 240,
+        "score": 0.7392,
+        "macro_f1": 0.6644
+      },
+      "without": {
+        "rows": 236,
+        "score": 0.7418,
+        "macro_f1": 0.6621
+      },
+      "wrong_among_left_out": [
+        "J-testx-088"
+      ]
+    }
+  }
+}

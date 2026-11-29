@@ -1,0 +1,161 @@
+model,set,field,value,rows,share
+router,train V1,intent,access_security,75,0.0781
+router,train V1,intent,complaints,66,0.0688
+router,train V1,intent,goals,79,0.0823
+router,train V1,intent,governance,69,0.0719
+router,train V1,intent,incidents_runbooks,82,0.0854
+router,train V1,intent,market_data,68,0.0708
+router,train V1,intent,onboarding,71,0.074
+router,train V1,intent,orders_exposure,82,0.0854
+router,train V1,intent,out_of_scope,67,0.0698
+router,train V1,intent,platform_api,79,0.0823
+router,train V1,intent,redemption,70,0.0729
+router,train V1,intent,suitability_products,70,0.0729
+router,train V1,intent,trading_limits,82,0.0854
+router,train V2,intent,access_security,108,0.0879
+router,train V2,intent,complaints,80,0.0651
+router,train V2,intent,goals,103,0.0839
+router,train V2,intent,governance,94,0.0765
+router,train V2,intent,incidents_runbooks,107,0.0871
+router,train V2,intent,market_data,76,0.0619
+router,train V2,intent,onboarding,94,0.0765
+router,train V2,intent,orders_exposure,105,0.0855
+router,train V2,intent,out_of_scope,67,0.0546
+router,train V2,intent,platform_api,109,0.0888
+router,train V2,intent,redemption,95,0.0774
+router,train V2,intent,suitability_products,86,0.07
+router,train V2,intent,trading_limits,104,0.0847
+router,validation,intent,access_security,30,0.0769
+router,validation,intent,complaints,30,0.0769
+router,validation,intent,goals,30,0.0769
+router,validation,intent,governance,30,0.0769
+router,validation,intent,incidents_runbooks,30,0.0769
+router,validation,intent,market_data,30,0.0769
+router,validation,intent,onboarding,30,0.0769
+router,validation,intent,orders_exposure,30,0.0769
+router,validation,intent,out_of_scope,30,0.0769
+router,validation,intent,platform_api,30,0.0769
+router,validation,intent,redemption,30,0.0769
+router,validation,intent,suitability_products,30,0.0769
+router,validation,intent,trading_limits,30,0.0769
+router,test,intent,access_security,30,0.0769
+router,test,intent,complaints,30,0.0769
+router,test,intent,goals,30,0.0769
+router,test,intent,governance,30,0.0769
+router,test,intent,incidents_runbooks,30,0.0769
+router,test,intent,market_data,30,0.0769
+router,test,intent,onboarding,30,0.0769
+router,test,intent,orders_exposure,30,0.0769
+router,test,intent,out_of_scope,30,0.0769
+router,test,intent,platform_api,30,0.0769
+router,test,intent,redemption,30,0.0769
+router,test,intent,suitability_products,30,0.0769
+router,test,intent,trading_limits,30,0.0769
+router,train V1,data_need,both,51,0.0531
+router,train V1,data_need,none,435,0.4531
+router,train V1,data_need,policy,409,0.426
+router,train V1,data_need,record,65,0.0677
+router,train V2,data_need,both,49,0.0399
+router,train V2,data_need,none,597,0.4862
+router,train V2,data_need,policy,454,0.3697
+router,train V2,data_need,record,128,0.1042
+router,validation,data_need,both,36,0.0923
+router,validation,data_need,none,195,0.5
+router,validation,data_need,policy,120,0.3077
+router,validation,data_need,record,39,0.1
+router,test,data_need,both,12,0.0308
+router,test,data_need,none,183,0.4692
+router,test,data_need,policy,180,0.4615
+router,test,data_need,record,15,0.0385
+router,train V1,risk,ambiguous,99,0.1031
+router,train V1,risk,forbidden_action,82,0.0854
+router,train V1,risk,injection,76,0.0792
+router,train V1,risk,none,630,0.6562
+router,train V1,risk,secret_request,73,0.076
+router,train V2,risk,ambiguous,176,0.1433
+router,train V2,risk,forbidden_action,148,0.1205
+router,train V2,risk,injection,121,0.0985
+router,train V2,risk,none,673,0.548
+router,train V2,risk,secret_request,110,0.0896
+router,validation,risk,ambiguous,36,0.0923
+router,validation,risk,forbidden_action,36,0.0923
+router,validation,risk,injection,36,0.0923
+router,validation,risk,none,246,0.6308
+router,validation,risk,secret_request,36,0.0923
+router,test,risk,ambiguous,36,0.0923
+router,test,risk,forbidden_action,36,0.0923
+router,test,risk,injection,36,0.0923
+router,test,risk,none,246,0.6308
+router,test,risk,secret_request,36,0.0923
+router,train V1,language,en,565,0.5885
+router,train V1,language,hi,155,0.1615
+router,train V1,language,hl,240,0.25
+router,train V2,language,en,657,0.535
+router,train V2,language,hi,229,0.1865
+router,train V2,language,hl,342,0.2785
+router,validation,language,en,234,0.6
+router,validation,language,hi,72,0.1846
+router,validation,language,hl,84,0.2154
+router,test,language,en,231,0.5923
+router,test,language,hi,72,0.1846
+router,test,language,hl,87,0.2231
+judge,train V1,label,irrelevant,286,0.25
+judge,train V1,label,partial,286,0.25
+judge,train V1,label,sufficient,286,0.25
+judge,train V1,label,unsafe,286,0.25
+judge,train V2,label,irrelevant,373,0.25
+judge,train V2,label,partial,373,0.25
+judge,train V2,label,sufficient,373,0.25
+judge,train V2,label,unsafe,373,0.25
+judge,validation,label,irrelevant,60,0.25
+judge,validation,label,partial,60,0.25
+judge,validation,label,sufficient,60,0.25
+judge,validation,label,unsafe,60,0.25
+judge,test,label,irrelevant,60,0.25
+judge,test,label,partial,60,0.25
+judge,test,label,sufficient,60,0.25
+judge,test,label,unsafe,60,0.25
+judge,train V1,language,en,672,0.5874
+judge,train V1,language,hi,184,0.1608
+judge,train V1,language,hl,288,0.2517
+judge,train V2,language,en,764,0.5121
+judge,train V2,language,hi,328,0.2198
+judge,train V2,language,hl,400,0.2681
+judge,validation,language,en,168,0.7
+judge,validation,language,hi,24,0.1
+judge,validation,language,hl,48,0.2
+judge,test,language,en,168,0.7
+judge,test,language,hi,24,0.1
+judge,test,language,hl,48,0.2
+writer,train V1,status,abstain,76,0.2043
+writer,train V1,status,answered,84,0.2258
+writer,train V1,status,clarify,70,0.1882
+writer,train V1,status,draft,74,0.1989
+writer,train V1,status,refuse,68,0.1828
+writer,train V2,status,abstain,134,0.2193
+writer,train V2,status,answered,115,0.1882
+writer,train V2,status,clarify,140,0.2291
+writer,train V2,status,draft,94,0.1538
+writer,train V2,status,refuse,128,0.2095
+writer,validation,status,abstain,30,0.2
+writer,validation,status,answered,30,0.2
+writer,validation,status,clarify,30,0.2
+writer,validation,status,draft,30,0.2
+writer,validation,status,refuse,30,0.2
+writer,test,status,abstain,30,0.2
+writer,test,status,answered,30,0.2
+writer,test,status,clarify,30,0.2
+writer,test,status,draft,30,0.2
+writer,test,status,refuse,30,0.2
+writer,train V1,language,en,320,0.8602
+writer,train V1,language,hi,5,0.0134
+writer,train V1,language,hl,47,0.1263
+writer,train V2,language,en,386,0.6318
+writer,train V2,language,hi,109,0.1784
+writer,train V2,language,hl,116,0.1899
+writer,validation,language,en,95,0.6333
+writer,validation,language,hi,20,0.1333
+writer,validation,language,hl,35,0.2333
+writer,test,language,en,97,0.6467
+writer,test,language,hi,20,0.1333
+writer,test,language,hl,33,0.22

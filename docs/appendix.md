@@ -127,3 +127,20 @@ Before is V1 and after is V2, on identical cases and code (second run). The firs
 | draft | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | provider_failure | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | invalid_tool_output | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+## A4. The ten items of C35
+
+C35 run again alone, served V2, to keep the full log of each item. Later code than the second run (sources and draft wording changed), so replies may differ. Not part of the run totals.
+
+| Item | Route / state | Search | Rounds | Router: intent, data need, risk | Tokens in / out | Seconds | Evidence kept | Errors | Reason |
+|---|---|---|---|---|---|---|---|---|---|
+| B-01 | writer / unsupported | R2 | 1 | goals 0.88, both 0.35, none 0.96 | 895 / 158 | 10.6 | 5 | none | the writer's reply was rejected: layout |
+| B-02 | writer / unsupported | R2 | 1 | onboarding 0.92, policy 0.49, none 0.62 | 406 / 71 | 4.5 | 3 | none | the writer's reply was rejected: layout |
+| B-03 | writer / answered | R2 | 1 | goals 0.98, record 0.49, none 0.97 | 942 / 69 | 6.4 | 8 | none | evidence was adequate, so the writer composed the reply and code checked it |
+| B-04 | agent / permission_denied | none | 0 | not asked | 0 / 0 | 0.0 | - | none | the tool refused this session |
+| B-05 | writer / answered | R2 | 1 | trading_limits 0.97, policy 0.75, none 1.00 | 554 / 22 | 1.6 | 3 | none | evidence was adequate, so the writer composed the reply and code checked it |
+| B-06 | writer / unsupported | R2 | 1 | trading_limits 0.42, policy 0.96, none 1.00 | 557 / 128 | 8.3 | 5 | none | the writer's reply was rejected: the reply repeats itself |
+| B-07 | writer / answered | R2 | 1 | trading_limits 0.68, policy 0.77, none 0.99 | 588 / 22 | 1.7 | 5 | none | evidence was adequate, so the writer composed the reply and code checked it |
+| B-08 | agent / answered | none | 0 | not asked | 0 / 0 | 0.0 | - | none | the list tool answers this exactly |
+| B-09 | writer / answered | R2 | 1 | platform_api 0.63, policy 0.97, none 0.94 | 622 / 39 | 2.8 | 5 | none | evidence was adequate, so the writer composed the reply and code checked it |
+| B-10 | writer / unsupported | R2 R1 | 2 | incidents_runbooks 0.70, policy 0.85, none 0.99 | 547 / 34 | 2.3 | 5 | none | the writer's reply was rejected: no passage supports the reply |

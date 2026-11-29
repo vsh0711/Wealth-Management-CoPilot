@@ -5,6 +5,8 @@ The local writer is the only real provider. The stub exists to test failure hand
 
 import random
 import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as NotYet
 
 
 class ProviderError(Exception):
@@ -39,6 +41,28 @@ class Stub:
 
 def local(function):
     return function()
+
+
+class Bounded:
+    """Run calls on one worker thread and stop waiting for one after a time limit.
+
+    A model's forward pass cannot be interrupted: an abandoned call finishes on its old
+    thread, and the next call gets a new one.
+    """
+
+    def __init__(self, seconds: float):
+        self.seconds, self._worker = seconds, None
+
+    def __call__(self, function):
+        if self._worker is None:
+            self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="classifier")
+        future = self._worker.submit(function)
+        try:
+            return future.result(timeout=self.seconds)
+        except NotYet:
+            self._worker.shutdown(wait=False, cancel_futures=True)
+            self._worker = None
+            raise ProviderTimeout(f"no result within {self.seconds} seconds") from None
 
 
 def call(function, settings: dict, events: list, through=local, sleep=time.sleep,

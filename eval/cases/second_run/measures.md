@@ -20,3 +20,5 @@ Route regret (v2): 5 of 50 cases (0.1) were failed by v2 and passed by another p
 | H38 | v1 |
 | H46 | v1 |
 | H47 | v1 |
+
+Read answers (v2, marked by the coding assistant): 14 of 18 writer replies shown as answers hold a false or unsupported statement (0.7778). The figure check above does not see these.

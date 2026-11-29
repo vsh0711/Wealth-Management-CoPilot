@@ -1,0 +1,90 @@
+ls: .venv: No such file or directory
+ls: artifacts: No such file or directory
+ls: models: No such file or directory
+== uv sync --locked
+ + transformers==5.22.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+-- exit 0 in 17s
+== uv run python -m copilot.model_files --role embedder
+minilm-embed: sentence-transformers/all-MiniLM-L6-v2@1110a243fd -> <folder>/models/minilm-embed (92 MB)
+e5-embed: intfloat/multilingual-e5-small@614241f622 -> <folder>/models/e5-embed (493 MB)
+-- exit 0 in 40s
+== uv run python -m copilot.model_files --model e5-small
+e5-small: intfloat/multilingual-e5-small@614241f622 -> <folder>/models/e5-embed (493 MB)
+-- exit 0 in 0s
+== uv run python -m copilot.model_files --model msmarco-minilm
+msmarco-minilm: cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c -> <folder>/models/msmarco-minilm (92 MB)
+-- exit 0 in 9s
+== uv run python -m copilot.model_files --model qwen2.5-0.5b
+qwen2.5-0.5b: Qwen/Qwen2.5-0.5B-Instruct@7ae557604a -> <folder>/models/qwen2.5-0.5b (1000 MB)
+-- exit 0 in 70s
+== downloaded
+1.6G	models
+470M	models/e5-embed
+ 87M	models/minilm-embed
+ 88M	models/msmarco-minilm
+953M	models/qwen2.5-0.5b
+== unzip -q copilot_weights.zip
+-- exit 0 in 4s
+== uv run python -m copilot.weights --check
+6 checkpoints match their run logs
+-- exit 0 in 1s
+== uv run python -m copilot.smoke
+[PASS] cpu           6 logical cores
+[PASS] ram           8.0 GiB total
+[PASS] disk          263.1 GiB free
+[PASS] torch         torch 2.15.0, 4 threads
+[PASS] libraries     transformers 5.22.2, peft 0.21.2
+Smoke test passed.
+-- exit 0 in 11s
+== uv run python -m copilot.retrieval.index
+indexed 70 chunks with minilm-embed, e5-embed into <folder>/artifacts/index
+-- exit 0 in 6s
+== uv run python -m copilot.engine.build --session S-ADV What is the redemption cutoff?
+[answered] The cutoff is at 15:00 IST on business days. After that, mark the request for the next processing window; this is not a guarantee of settlement time.
+why: evidence was adequate, so the writer composed the reply and code checked it
+sources: KN-004#1
+{'latency_ms': 3457.309, 'input_tokens': 441, 'output_tokens': 43, 'token_source': 'actual'}
+-- exit 0 in 13s
+== console
+-- console answered: exit 0
+== uv run python -m copilot.training.run --role router --smoke
+epoch 1/1: train 6.4763 val 6.3618 in 3s, peak 2.62 GiB
+e5-small: complete, 1 epoch(s), 0.042 training minutes, peak 2.623 GiB
+weights changed: 117,515,065 of 117,515,545 trainable
+full run estimate: about 8.3 minutes for 10 epochs
+log: <folder>/artifacts/runs/e5-small/smoke-20261129-224213/run.json
+-- exit 0 in 13s
+== uv run python -m copilot.training.run --role judge --smoke
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/1: train 1.4001 val 1.3802 in 1s, peak 1.29 GiB
+msmarco-minilm: complete, 1 epoch(s), 0.012 training minutes, peak 1.289 GiB
+weights changed: 22,566,498 of 22,566,916 trainable
+full run estimate: about 2.3 minutes for 8 epochs
+log: <folder>/artifacts/runs/msmarco-minilm/smoke-20261129-224226/run.json
+-- exit 0 in 8s
+== uv run python -m copilot.training.run --role writer --smoke
+epoch 1/1: train 3.6560 val 2.5819 in 10s, peak 3.98 GiB
+qwen2.5-0.5b: complete, 1 epoch(s), 0.174 training minutes, peak 3.976 GiB
+weights changed: 2,162,688 of 2,162,688 trainable
+full run estimate: about 58.7 minutes for 8 epochs
+log: <folder>/artifacts/runs/qwen2.5-0.5b/smoke-20261129-224234/run.json
+-- exit 0 in 26s
+== sizes
+1.6G	<folder>/models
+1.1G	<folder>/artifacts
+813M	<folder>/.venv
+813M	<caches>/uv
+300K	<caches>/hf
+== same files as this Mac's models
+minilm-embed identical
+e5-embed identical
+msmarco-minilm identical
+qwen2.5-0.5b identical
+DONE
+
+[exited with code 0]

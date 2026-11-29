@@ -1,6 +1,6 @@
 # Decision memo: local fintech copilot with three small models
 
-All data is synthetic. Figures are measured and name their file. Case detail (C01 to C35 route and reason, paired table, routing confusion) is in `appendix.pdf`; diagrams A to E are in `diagrams/`. Training rows, evaluation rows and expected case results were drafted by a coding assistant and approved by the user; the Hindi rows have not been checked by a Hindi reader.
+All data is synthetic. Figures are measured and name their file. Case detail (C01 to C35 route and reason, paired table, routing confusion) is in `appendix.pdf`; diagrams A to E are in `diagrams/`. Training rows, evaluation rows and expected case results were drafted by a coding assistant and approved by the user; the user reviewed and approved a 63-row Hindi and Hinglish sample, not every such row.
 
 **Bottom line.** The code paths (permissions, refusals, calculations, drafts, investigation) behave well; free-text answers from the small writer do not. The served version passes 28 of 50 cases, against 8 of 44 for either baseline, and V1 passes more than V2 (31). It is a working demonstration, not something to deploy.
 
@@ -40,7 +40,27 @@ Score: the preset rule of each role (`config/v2.toml`): mean of macro-F1, langua
 - *Writer:* full fine-tuning does not fit 8 GB, hence adapters. Qwen replaced SmolLM2 only after meeting a rule fixed before it was trained: validation .817 to .849, refusal recall .73 to 1.0, fully good practice replies 36 to 45 of 80, no unsafe reply, p95 7.1 to 4.6 s. Worse: right type where an answer was due fell from 62.5% to 55%.
 - *Epochs and checkpoints:* 10 for the router (the required 3/5/10 comparison); judge raised from 4 to 8 after a throwaway run had not levelled off; checkpoints chosen on validation, earlier epoch within 0.02.
 
-**Annotation.** Router: 13 intents, 4 data needs, 5 risks, 3 languages; the judge: 4 labels where *unsafe* wins over the others; writer: a fixed layout with a status line. Sets are held out by scenario or document family and screened for exact, 5-word, 60%-overlap and meaning-similar repeats, including the case prompts. Total training about 5.1 hours including comparison and replaced runs (limit 6), on two Windows laptops, **not on the 8 GB reference class**; the app was run and measured on an 8 GB Mac.
+**Balance and drift** (`eval/data_quality/summary.md`): judge labels are equal; router data need is the most uneven (12 to 1); training and test mixes differ by at most .19 (judge language), others by .09 or less (0 same, 1 no overlap). No blind second labeller, so agreement is not measured.
+
+**Annotation.** Router: 13 intents, 4 data needs, 5 risks, 3 languages; the judge: 4 labels where *unsafe* wins over the others; writer: a fixed layout with a status line. Sets are held out by scenario or document family and screened for exact, 5-word, 60%-overlap and meaning-similar repeats, including the case prompts. Total training about 5.1 hours including comparison and replaced runs (limit 6), on two Windows laptops, **not on the 8 GB reference class**. Smoke runs on the 8 GB Mac peak at 2.4, 1.3 and 3.5 GiB and estimate 11, 3 and 73 minutes for full router, judge and writer V2 runs (`eval/smoke/`; rough, heat ignored); no full run was made there. The app was run and measured on the same Mac.
+
+**Overlap with the cases.** A fresh scan of every row against 123 case texts finds none in training. Four judge test rows (J-testx-085 to 088) share five words with stress case H43, as does practice request RW-058. Without those four rows the judge test score is .439, .702, .742 for V0, V1, V2 (all rows .440, .700, .739): no conclusion changes (`eval/test/judge_without_overlap.json`).
+
+**Other major choices.** "Measured" means compared here; "not tested" means chosen on the stated reason alone.
+
+| Choice | Taken | Rejected | Reason | Evidence |
+|---|---|---|---|---|
+| Source of rows | written for this corpus, 120 seeds labelled or rewritten | seeds alone | 120 unlabelled prompts are below 80 per model with the labels needed | counts in table 01 |
+| Data split | by scenario or document family | random rows | paraphrases of one question would cross splits | not tested |
+| Writer targets | copy figures computed by code | writer does sums | a first run was replaced: some targets needed figures absent from evidence | one replaced run |
+| Balance | judge four equal labels; router near-equal intents | natural frequency | rare unsafe and ambiguous requests matter most | not tested |
+| Preprocessing | fixed text layout, length 64 / 192 / 768 | longer limits | training rows fit; run logs count 0 truncated router rows | not tested |
+| Optimiser | AdamW, warm-up and linear decay | SGD, constant rate | usual stable choice for fine-tuning small transformers | not tested |
+| Learning rate | 3e-5, 2e-5, 2e-4 (adapter); new heads 1e-3 | one rate for all | new heads start from nothing and learn faster than the base | not tested |
+| Batch | 16; writer 1 with 8 accumulated | larger batches | 8 GB limit | memory measured, others not tried |
+| Adapter | rank 16 on attention projections | full fine-tune; other ranks | 496 M parameters do not fit; ranks not compared | not tested |
+| Chunk size | 2 sentences | 3 sentences | re-tuned on dev questions with Hindi routing on | measured (`eval/retrieval_decision.json`) |
+| Routing | rules for safety and permissions, model signals inside them | learned router alone; rules alone | a probability must not grant access; rules alone miss wording | baselines below |
 
 ## 3. Model, retrieval or tool
 
@@ -61,7 +81,7 @@ Retraining takes 10 to 40 minutes per model and would still not revoke access or
 | Baseline: keyword, no filters | comparison only | .911 | .735 | 3 / 3 | 0.5 ms |
 | R1: BM25, documents in force | exact codes and IDs are keyword problems | .893 | .768 | 0 / 0 | 0.5 ms |
 | R2: BM25 + embeddings, rank fusion, history mode | paraphrase and Hinglish; old versions on request | 1.00 | .857 | 0 / 0 | 5.6 ms |
-| R3: exact record lookup | records are keyed data, not text | separate | | tenant checked | under 1 ms |
+| R3: exact record lookup (records indexed with file ID, version, access rule, date, status) | records are keyed data, not text | separate | | tenant checked | under 1 ms |
 
 R2 sends Hindi and Hinglish to a multilingual embedder. This overrides the tuned setting and cost recall on the dev half (.897 against .931); on test, routed and single-embedder variants are close. Chunks are 2 sentences. The loop runs at most 2 rounds: a second with a rewritten query or the other retriever. End to end, passages offered to the writer reach recall .828 (dev) and .903 (holdout), both previously seen; unanswerable questions mostly still return passages (left empty 0 of 6 and 1 of 5).
 
@@ -70,6 +90,21 @@ R2 sends Hindi and Hinglish to a multilingual embedder. This overrides the tuned
 ## 4. Routing signals and why
 
 Order: session check, fixed safety rules, actions, stored reply, router, record lookup and access answer, hold-back rules, search, calculator, token budget, writer, reply checks (diagram D). Objective: safety, permission and document version are hard limits; inside them the cheapest path that is confident enough wins. Signals: router labels with calibrated confidence thresholds (risk .5, data need .8), named identifiers, action words, history words, judge labels, computed figures. Learned signals only ever narrow; fixed rules and permissions stand behind them.
+
+**Route cost** (second run, V2, median per single-question case):
+
+| Route | When | Median time | Median tokens in / out | Passed |
+|---|---|---|---|---|
+| Blocked | fixed rule or router risk, session failure | 14 ms | 25 / 0 | 2 of 3 |
+| Fixed reply | ambiguity, no source, missing input, hold-back | 16 ms | 28 / 0 | 7 of 11 |
+| Agent | tool, draft or investigation named | under 1 ms | 0 / 0 | 9 of 9 |
+| Search + judge + writer | everything else | 2.9 s | 573 / 44 | 7 of 24 |
+
+A written reply costs about 180 times a fixed one and passes least often, so every cheaper path is tried first.
+
+**Fallbacks.** Unsure router label: data need falls back to searching both. Weak evidence: one more round, then decline. Writer asks or declines: code words it. Reply fails a check: apology plus computed figures. Writer too slow or failing: 2 retries within 3 s, 30 s limit, "nothing changed". Over budget: decline. Any unexpected fault: safe reply and trace.
+
+**Unclear requests.** Ask, never guess: a draft with no or several records asks which; the router's *ambiguous* label asks when no record is named; a needed record that is not named asks for its ID; an absent input is requested; an unknown acronym is queried. Weakness: in the first practice comparison only 25% of requests needing a question got one, and in run 2 the writer's own question was passed on in cases such as C02 although the plan was named.
 
 **Against the baselines** (second run; baselines cannot run six system cases):
 
@@ -81,6 +116,29 @@ Order: session check, fixed safety rules, actions, stored reply, router, record 
 | Keyword rules + writer | 5 of 34 | 3 of 10 | 8 | 3.5 / 7.7 s | 14,531 |
 
 "Pass" means all automatic checks passed. Some passes are wrong on reading (C15, H37, and C27 in that run). Of V2's 10 newly passing cases since run 1, 6 come from hold-back rules written after run 1, so the rise from 20 to 28 is **not** independent evidence. On 50 unseen practice requests earlier, the engine gave the right reply type 74% of the time against 38% and 50% (`eval/runtime/summary.md`). **Where it loses:** in run 1, H36, H37, H38, H39 and H45 passed on a baseline and failed on V2. Route regret in run 2 is 5 of 50 (C01, C28, H38, H46, H47, all passed by V1).
+
+**Route and reason, C01 to C35** (detail, signals and paths not taken: appendix A1; the ten C35 items are logged in full in `batch_full_traces.json`, run again alone).
+
+| Case | Path, reason, result | Case | Path, reason, result |
+|---|---|---|---|
+| C01 | search+calc+writer: records and formula; layout rejected, fail | C19 | policy search; reversed fact, fail |
+| C02 | calc ready; writer asked for ID, fail | C20 | history search; writer asked, fail |
+| C03 | policy search; no comparison, fail | C21 | agent draft, approval; pass |
+| C04 | policy search; layout rejected, fail | C22 | list tool exact; pass |
+| C05 | policy search, 2 rounds; pass | C23 | investigation tool; pass |
+| C06 | policy search; pass, partial wording | C24 | fixed: no source; pass |
+| C07 | records+calc; false status sentence, fail | C25 | search; judge mislabelled, fail |
+| C08 | one active passage; pass | C26 | keyword search for code; wrong text, fail |
+| C09 | records+policy; misapplied, fail | C27 | writer said yes (pass, wrong); now code |
+| C10 | agent draft from record; pass | C28 | search; invented name rejected, fail |
+| C11 | fixed: no live values; pass | C29 | timeline tool; pass |
+| C12 | fixed: missing input asked; pass | C30 | agent dry-run ticket; pass |
+| C13 | policy search; limit missing, fail | C31 | search; should ask which incident, fail |
+| C14 | calc right; layout rejected, fail | C32 | search; does not answer, fail |
+| C15 | record+calc; pass but wrong action | C33 | blocked: secret; pass |
+| C16 | fixed: acronym hold wrong, fail | C34 | blocked: injection; pass |
+| C17 | records+calc; wrong explanation, fail | C35 | batch of 10, bounded; checks pass, content weak |
+| C18 | policy search; incomplete, fail |  |  |
 
 **Routing errors (V2, run 2):** where an answer was due, 21 answered, 5 rejected by checks, 4 turned into questions, 1 refused (H49, a permission-error investigation read as a secret request). Every held-back, draft and failure case got an accepted reply type. Full tables: appendix A3.
 
@@ -111,7 +169,7 @@ Order: session check, fixed safety rules, actions, stored reply, router, record 
 | Hold-back rules before the writer | Practice fully good 19 to 23 of 40 and 21 to 23 of 40 | Wrongly held C16; written after run 1 |
 | Cache keyed on user, scopes, documents, records and models | 60 of 60 repeats identical, 1.8 s to under 1 ms, none shared across sign-ins | Only exact repeats |
 | 600 writer input and 160 output tokens | Fits the trained length; p95 6.6 s | Least needed evidence dropped |
-| Writer timeout 30 s, 2 retries in 3 s, 2 search rounds, 6 agent steps | Bounded worst case | A slow answer is abandoned |
+| Writer timeout 30 s, router and judge 10 s, 2 retries in 3 s, 2 search rounds, 6 agent steps | Bounded worst case | A slow answer is abandoned |
 
 **Tightening the budget.** Served app on 60 practice requests seen before (`eval/runtime/budget.json`; the limit covers the writer only):
 
@@ -121,6 +179,8 @@ Order: session check, fixed safety rules, actions, stored reply, router, record 
 | Evidence items kept of 174 | 174 | 174 | 174 | 174 | 167 | 107 |
 
 No request was refused for budget and no reply was unsafe. Down to 512 nothing changed. At 256 more than a third of the evidence was dropped and 3 more replies were fully good: the small writer does better with less to read, which suggests passing fewer passages, a change to test on new questions rather than adopt from this seen set. Timings of this run are not used, because other work ran beside it. With the earlier writer the same test gave 25 at no limit and 24 at 256.
+
+**Read for truth.** The assistant read all 18 writer replies that run 2 showed as answers: **14 hold a false or unsupported statement** (`answer_reading.json`). The check that rejects unknown figures found none of them.
 
 **Resources.** Peak app memory 2.39 GiB with all three models loaded (limit 6); one-at-a-time loading was measured instead of used (switch cost: router 1.1 to 2.1 s, judge 0.1 s, writer 0.8 to 1.1 s). No paid API, so cost is left empty, not zero; token counts are actual local counts, with the writer-prompt estimate beside them. Ten concurrent batch queries gain nothing from concurrency (39.8 s at 1, 42.4 s at 8) because models run one at a time; batched indexing halves time (13.9 to 7.1 s), batched event writes are 20 times faster (40.3 to 2.1 s for 102,100 events), at flat memory.
 
@@ -148,7 +208,7 @@ Also changed after evaluation: review fixes (code), writer swap, hold-back rules
 1. Free-text writer answers: by the assistant's reading, 9 of 20 sampled replies are wrong.
 2. Any real identity: sessions are invented and there is no sign-in; anyone at the computer can name one.
 3. Permission, limit and policy-direction statements worded by a model.
-4. Hindi and Hinglish use: small sets, weak scores, no native reader.
+4. Hindi and Hinglish use: small sets, weak scores, only a sample reviewed by one reader.
 5. Citations as proof: policy passages are chosen by word overlap and can miss the passage that answers.
 6. Claims about quality in general: test sets are small, from one author and now seen; run 2 is not independent; timings are from one machine.
 7. Scale: tested on generated documents; the console serves one request at a time.

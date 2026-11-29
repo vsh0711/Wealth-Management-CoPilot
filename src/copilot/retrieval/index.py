@@ -18,6 +18,7 @@ from copilot.domain.errors import DataError
 from copilot.retrieval.documents import (CORPUS_DIR, Chunk, Document, chunk_document,
                                          load_corpus)
 from copilot.retrieval.embed import Embedder
+from copilot.retrieval import record_rows
 
 INDEX_DIR = paths.ARTIFACTS_DIR / "index"
 DATABASE = "chunks.sqlite"
@@ -42,7 +43,10 @@ def vector_files(folder: Path, key: str) -> tuple[Path, Path]:
 
 
 def build_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
-                folder: Path = INDEX_DIR, corpus: Path = CORPUS_DIR) -> list[Chunk]:
+                folder: Path = INDEX_DIR, corpus: Path = CORPUS_DIR,
+                records: Path | None = None) -> list[Chunk]:
+    """`records` is the folder of JSON fixtures; by default the project's own when the
+    project's corpus is indexed."""
     documents = load_corpus(corpus)
     chunks = sorted((c for d in documents.values()
                      for c in chunk_document(d, sentences_per_chunk)),
@@ -61,6 +65,8 @@ def build_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
             db.executemany("INSERT INTO chunks VALUES (?,?,?,?,?,?,?)", [
                 (c.chunk_id, c.doc_id, c.title, c.text, c.content_hash, c.first_sentence,
                  c.last_sentence) for c in chunks])
+            if fixtures := fixture_folder(records, corpus):
+                record_rows.write(db, fixtures)
     finally:
         db.close()
 
@@ -72,6 +78,12 @@ def build_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
             "embedder": embedder.key, "revision": embedder.revision,
             "chunks": [[c.chunk_id, c.content_hash] for c in chunks]}), encoding="utf-8")
     return chunks
+
+
+def fixture_folder(records: Path | None, corpus: Path) -> Path | None:
+    if records is not None:
+        return records
+    return paths.STARTER_PACK / "data" if corpus == CORPUS_DIR else None
 
 
 def stamp(folder: Path = INDEX_DIR) -> tuple:
@@ -101,6 +113,8 @@ class Index:
         if stored != {k: d.source_version for k, d in self.documents.items()}:
             self.close()
             raise DataError("index is stale: documents changed since it was built")
+        # The ingested fixtures. Lookup reads the fixtures; this holds their source details.
+        self.records: dict[str, dict] = record_rows.read(self.db)
         self._vectors: dict[tuple[str, str], tuple[list[str], numpy.ndarray]] = {}
 
     def close(self) -> None:
@@ -190,7 +204,10 @@ def main(argv: list[str] | None = None) -> int:
         print(", ".join(f"{name} {value}" for name, value in found.items() if name != "bad"))
         return 0
     chunks = build_index(embedders, settings.sentences_per_chunk)
-    print(f"indexed {len(chunks)} chunks with {', '.join(keys)} into {INDEX_DIR}")
+    with sqlite3.connect(INDEX_DIR / DATABASE) as db:
+        ingested = len(record_rows.read(db))
+    print(f"indexed {len(chunks)} chunks with {', '.join(keys)} and {ingested} records into "
+          f"{INDEX_DIR}")
     return 0
 
 

@@ -19,7 +19,7 @@ WANTED = {
     "budget": ("input_tokens", "output_tokens", "writer_input_tokens"),
     "cache": ("entries",),
     "provider": ("retries", "wait_budget_seconds", "backoff_seconds",
-                 "timeout_seconds"),
+                 "timeout_seconds", "classifier_timeout_seconds"),
     "templates": ("secret_request", "injection", "forbidden_action", "permission_denied",
                   "clarify_identifier", "clarify_general", "missing_input", "no_source",
                   "not_enough", "unknown_record", "writer_failed", "provider_failed",

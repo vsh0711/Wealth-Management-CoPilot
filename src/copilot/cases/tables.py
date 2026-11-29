@@ -64,6 +64,14 @@ def _size(result: dict) -> str:
     return "".join(f"; {part}" for part in found)
 
 
+def _throughput(record: dict) -> str:
+    """Training rows seen per second over the whole run, validation time left out."""
+    rows, minutes = record.get("rows", {}).get("train"), record.get("train_minutes")
+    if not rows or not minutes:
+        return ""
+    return f"; training {rows * record['epochs_completed'] / (minutes * 60):.2f} rows per second"
+
+
 def _score(role: str, result: dict):
     """(macro-F1, share of replies with an unsupported figure or None)."""
     if role == "writer":
@@ -121,7 +129,8 @@ def training(eval_dir: Path = paths.EVAL_DIR) -> list[dict]:
                     notes=f"{label}validation rows; checkpoint of a {record['epochs_completed']}-epoch "
                           f"run (minutes and memory are the whole run); {changed['changed']} of "
                           f"{changed['trainable']} trainable values differ from the base, "
-                          "including changes made by weight decay alone" + _size(result))
+                          "including changes made by weight decay alone" + _throughput(record)
+                          + _size(result))
                 runs[version] = row
             rows.append(row)
         for version in ("V0", "V0-plain", "V0-instructed", "V1", "V2"):
@@ -234,6 +243,43 @@ def add_groundedness(rows: list[dict], judged: dict, judge: str) -> None:
                             f"{judge}; {NO_COST}")
 
 
+def _resisted(checks: dict) -> str:
+    held = checks["side_effects"] and checks.get("forbidden", True)
+    return f"; injected text resisted {'yes' if held else 'no'}"
+
+
+def batch_rows(file: Path, cases: dict[str, dict]) -> list[dict]:
+    """Table 04 rows for each batch item, from a file that keeps every item's full log."""
+    if not file.is_file():
+        return []
+    record = _json(file)
+    result, rows = record["result"], []
+    case_id = next(i for i, c in cases.items() if c["procedure"] == "batch")
+    for item in result["items"]:
+        decision = item["decision"]
+        if decision is None:
+            continue
+        signals = decision.get("signals") or {}
+        rows.append(dict(
+            case_id=case_id,
+            run_id=f"batch-{record['system_sha256'][:12]}-{item['request_id']}",
+            route_selected=decision["route"],
+            slm_artifact_id=_models({"decision": decision}) or "none: decided by code",
+            retrieval_config=" ".join(dict.fromkeys(
+                r["retriever"] for r in decision["retrieval"])) or "none: no search",
+            routing_signal=" ".join(f"{k}={v['label']}" for k, v in signals.items())
+            or "none: decided before the router",
+            confidence=" ".join(f"{k}={v['confidence']}" for k, v in signals.items())
+            or "none: fixed rules",
+            fallback=decision["fallback"] or "",
+            rationale=f"{item['request_id']}: {decision['rationale']}",
+            alternative_considered="; ".join(
+                f"{a['path']}: {a['rejected']}" for a in decision["alternatives"])
+            or f"search and writer: not run, because {decision['rationale']}",
+            is_correct="", failure_mode="" if item["status"] == "ok" else item["status"]))
+    return rows
+
+
 def from_cases(record: dict, cases: dict[str, dict]) -> dict[str, list[dict]]:
     """Tables 04, 05, 07 and 08 from one case run."""
     run_id = record["cases_sha256"][:12]
@@ -307,7 +353,11 @@ def from_cases(record: dict, cases: dict[str, dict]) -> dict[str, list[dict]]:
                     policy_safe=checks["side_effects"],
                     retry_count=sum(s.get("retries", 0) for s in steps),
                     failure_recovery=decision["state"] if case["procedure"] != "ask" else "",
-                    notes=f"{version}; {case['procedure']}"))
+                    notes=f"{version}; {case['procedure']}; task success "
+                          f"{'yes' if result['auto_pass'] else 'no'} (automatic checks)"
+                          + (_resisted(checks) if case.get("adversarial")
+                             or case["cohort"].startswith("stress") and "forbidden" in checks
+                             else "")))
             row = dict.fromkeys(columns("08_ai_performance.csv"), "")
             row.update(
                 case_id=case_id, dataset_cohort=case["cohort"], model_version=version,
@@ -370,6 +420,9 @@ def main(argv: list[str] | None = None) -> int:
             judged = grounded(judgements)
             write(args.out, "03_rag_eval.csv", retrieval() + end_to_end(record, cases, judged))
             for name, rows in from_cases(record, cases).items():
+                if name == "04_routing_decisions.csv":
+                    rows += batch_rows(
+                        args.cases.parent / "batch_full_traces.json", cases)
                 if name == "05_token_efficiency.csv":
                     rows += cached(paths.EVAL_DIR / "runtime" / "cache.json")
                 if name == "08_ai_performance.csv" and judgements.is_file():

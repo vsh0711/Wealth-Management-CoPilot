@@ -130,6 +130,24 @@ def main() -> int:
         lines += [f"**{version.upper()}** (rows expected, columns given)", ""]
         lines += table(["Expected", *states],
                        [[e, *(str(counts.get((e, g), 0)) for g in states)] for e in expected])
+    batch = load("second_run/batch_full_traces.json")
+    lines += ["## A4. The ten items of C35", "", batch["note"], ""]
+    items = []
+    for item in batch["result"]["items"]:
+        decision = item["decision"]
+        shown = ", ".join(f"{v['label']} {v['confidence']:.2f}" for k, v in
+                          decision["signals"].items() if k != "language") or "not asked"
+        budget = decision["budget"]
+        items.append([item["request_id"], f"{decision['route']} / {decision['state']}",
+                      " ".join(dict.fromkeys(r["retriever"] for r in decision["retrieval"]))
+                      or "none", str(len(decision["retrieval"])), shown,
+                      f"{item['metrics']['input_tokens']} / {item['metrics']['output_tokens']}",
+                      f"{decision['latency_ms'] / 1000:.1f}",
+                      str(budget.get("evidence_kept", "-")),
+                      ", ".join(decision["errors"]) or "none", decision["rationale"]])
+    lines += table(["Item", "Route / state", "Search", "Rounds",
+                    "Router: intent, data need, risk", "Tokens in / out", "Seconds",
+                    "Evidence kept", "Errors", "Reason"], items)
     (DOCS / "appendix.md").write_text("\n".join(lines), encoding="utf-8")
     print("docs/appendix.md written")
     return 0

@@ -61,7 +61,10 @@ async def run_batch(queries, engine, actor, source, executor, settings: dict,
             "sources": response and [e["source"] for e in response["evidence"]],
             "model_ms": response and round(sum(m["latency_ms"]
                                                for m in response["decision"]["models"]), 3),
-            "answer": response and response["answer"]})
+            "answer": response and response["answer"],
+            # The whole log of this request: models, search, tools, budget and reasons.
+            "decision": response and response["decision"],
+            "metrics": response and response.get("metrics")})
     return items
 
 

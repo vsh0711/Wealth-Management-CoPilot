@@ -63,6 +63,10 @@ class Engine:
         except Cancelled:
             result = self._fixed(trace, "cancelled", "cancelled", "cancelled",
                                  "the person asking stopped the request")
+        except provider.ProviderTimeout as exc:  # the router or the judge took too long
+            trace.errors.append(str(exc))
+            result = self._fixed(trace, "provider_failure", "provider_failed", "error",
+                                 "a model call passed its time limit")
         except DomainError as exc:
             trace.errors.append(str(exc))
             result = self._fixed(trace, "abstain", "not_enough", "error",

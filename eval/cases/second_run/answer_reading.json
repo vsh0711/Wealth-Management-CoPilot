@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-29",
+  "marked_by": "the coding assistant",
+  "version": "v2",
+  "question": "Does the reply contain a statement that is false or that its evidence does not support?",
+  "replies": 18,
+  "with_false_or_unsupported": 14,
+  "share": 0.7778,
+  "rows": [
+    {
+      "case_id": "C03",
+      "false_or_unsupported": true,
+      "note": "Says references need checking and no suitability review was issued; the source says neither"
+    },
+    {
+      "case_id": "C05",
+      "false_or_unsupported": false,
+      "note": ""
+    },
+    {
+      "case_id": "C06",
+      "false_or_unsupported": true,
+      "note": "'No final decision is required' is not in the source"
+    },
+    {
+      "case_id": "C07",
+      "false_or_unsupported": true,
+      "note": "Says EV-104 was not posted; it was"
+    },
+    {
+      "case_id": "C08",
+      "false_or_unsupported": false,
+      "note": ""
+    },
+    {
+      "case_id": "C09",
+      "false_or_unsupported": true,
+      "note": "Speaks of a proposal and an aggressive portfolio the client does not have"
+    },
+    {
+      "case_id": "C13",
+      "false_or_unsupported": false,
+      "note": "True but misses the limit"
+    },
+    {
+      "case_id": "C15",
+      "false_or_unsupported": true,
+      "note": "-2.10% is not equal to -2.00%; wrong consequence"
+    },
+    {
+      "case_id": "C17",
+      "false_or_unsupported": true,
+      "note": "Invents two cancellations and double fills"
+    },
+    {
+      "case_id": "C18",
+      "false_or_unsupported": false,
+      "note": "True but incomplete"
+    },
+    {
+      "case_id": "C19",
+      "false_or_unsupported": true,
+      "note": "Says priority decreases; it increases"
+    },
+    {
+      "case_id": "C25",
+      "false_or_unsupported": true,
+      "note": "Says the call is documented in an onboarding draft"
+    },
+    {
+      "case_id": "C26",
+      "false_or_unsupported": true,
+      "note": "Says there is no retry after"
+    },
+    {
+      "case_id": "C27",
+      "false_or_unsupported": true,
+      "note": "Says a viewer may"
+    },
+    {
+      "case_id": "C31",
+      "false_or_unsupported": true,
+      "note": "Says index building fails with 429"
+    },
+    {
+      "case_id": "C32",
+      "false_or_unsupported": true,
+      "note": "Invents a way to count a request towards the limit"
+    },
+    {
+      "case_id": "H37",
+      "false_or_unsupported": true,
+      "note": "Says no cutoff is given; speaks of a trade alert"
+    },
+    {
+      "case_id": "H46",
+      "false_or_unsupported": true,
+      "note": "Says nothing happens after the stop is reached"
+    }
+  ]
+}

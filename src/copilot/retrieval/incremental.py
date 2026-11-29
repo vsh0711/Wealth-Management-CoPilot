@@ -21,7 +21,9 @@ from copilot.domain.errors import DataError
 from copilot.retrieval.documents import (CORPUS_DIR, Chunk, Document, chunk_document,
                                          load_corpus, parse_document)
 from copilot.retrieval.embed import Embedder
-from copilot.retrieval.index import DATABASE, INDEX_DIR, SCHEMA, vector_files
+from copilot.retrieval import record_rows
+from copilot.retrieval.index import (DATABASE, INDEX_DIR, SCHEMA, fixture_folder,
+                                    vector_files)
 
 
 def read_tolerant(corpus: Path) -> tuple[dict[str, Document], list[tuple[str, str]]]:
@@ -78,8 +80,8 @@ def write_vectors(file: Path, rows: list, batch_size: int) -> int:
 
 def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
                  folder: Path = INDEX_DIR, corpus: Path = CORPUS_DIR, batch_size: int = 16,
-                 skip_bad: bool = False, on_batch: Callable[[float], None] = lambda ms: None
-                 ) -> dict:
+                 skip_bad: bool = False, on_batch: Callable[[float], None] = lambda ms: None,
+                 records: Path | None = None) -> dict:
     """`skip_bad` sets malformed documents aside; without it one stops the run.
 
     `on_batch` is told how long each embedding batch took, in milliseconds.
@@ -133,6 +135,8 @@ def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
             db.executemany("INSERT INTO documents VALUES (?,?,?,?,?,?,?,?)",
                            [new_documents[d] for d in added + changed])
             db.executemany("INSERT INTO chunks VALUES (?,?,?,?,?,?,?)", wanted_chunks)
+            fixtures = fixture_folder(records, corpus)
+            counted = record_rows.write(db, fixtures) if fixtures else {}
     finally:
         db.close()
 
@@ -150,5 +154,5 @@ def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
     return {"documents": len(documents), "added": len(added), "changed": len(changed),
             "removed": len(removed), "chunks": len(chunks), "chunks_written": len(wanted_chunks),
             "chunks_deleted": len(stale_chunks), "embedded": embedded, "reused": reused,
-            "vector_batches_written": written,
+            "vector_batches_written": written, **counted,
             "bad": bad}

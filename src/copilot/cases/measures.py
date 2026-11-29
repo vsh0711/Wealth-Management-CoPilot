@@ -112,6 +112,11 @@ def report(found: dict) -> str:
               f"({show(r['route_regret'])}) were failed by {r['served']} and passed by another "
               "policy.", "", "| Case | Passed instead by |", "|---|---|"]
     lines += [f"| {case} | {', '.join(by)} |" for case, by in r["won_by"].items()]
+    if read := found.get("read_answers"):
+        lines += ["", f"Read answers ({read['version']}, marked by {read['marked_by']}): "
+                  f"{read['with_false_or_unsupported']} of {read['replies']} writer replies "
+                  f"shown as answers hold a false or unsupported statement "
+                  f"({read['share']}). The figure check above does not see these."]
     return "\n".join(lines) + "\n"
 
 
@@ -126,6 +131,10 @@ def main(argv: list[str] | None = None) -> int:
     except (DataError, OSError, KeyError, ValueError) as exc:
         print(f"stopped: {type(exc).__name__}: {exc}")
         return 1
+    reading = folder / "answer_reading.json"
+    if reading.is_file():
+        found["read_answers"] = json.loads(reading.read_text(encoding="utf-8"))
+        found["read_answers"].pop("rows")
     (folder / "measures.json").write_text(json.dumps(found, indent=2) + "\n", encoding="utf-8")
     (folder / "measures.md").write_text(report(found), encoding="utf-8")
     print(report(found))

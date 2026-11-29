@@ -14,7 +14,7 @@ not an independent score. Known defects: `eval/code_review.md` and
 
 | Item | Where |
 |---|---|
-| Decision memo (4 pages) and case appendix | `docs/memo.pdf`, `docs/appendix.pdf` |
+| Decision memo (5 pages) and case appendix | `docs/memo.pdf`, `docs/appendix.pdf` |
 | Diagrams A to E | `docs/diagrams/` |
 | Demo script (10 minutes) | `docs/demo_script.md` |
 | Eight result tables | `eval/csv/` (second run), `eval/csv/first_run/` |
@@ -49,24 +49,27 @@ Run from the project folder. Everything is CPU only. Install `uv` first
 uv sync --locked
 ```
 
-Download the base models and embedders at the pinned revisions (about 1.9 GB, the only step that
-needs the network; licences are in `config/models.toml`: MIT, Apache-2.0, CC-BY-4.0):
+Download the two embedders and the three base models the app uses, at the pinned revisions
+(about 1.6 GB, from Hugging Face; licences are in `config/models.toml`: MIT, Apache-2.0):
 
 ```bash
 uv run python -m copilot.model_files --role embedder
 ```
 
 ```bash
-uv run python -m copilot.model_files --role router
+uv run python -m copilot.model_files --model e5-small
 ```
 
 ```bash
-uv run python -m copilot.model_files --role judge
+uv run python -m copilot.model_files --model msmarco-minilm
 ```
 
 ```bash
-uv run python -m copilot.model_files --role writer
+uv run python -m copilot.model_files --model qwen2.5-0.5b
 ```
+
+Only to repeat the base-model comparisons, `--role router`, `--role judge` and `--role writer`
+also fetch the rejected candidates (about 1.7 GB more).
 
 Trained checkpoints are not in the repository. Put `copilot_weights.zip` (about 1.2 GB, the V1
 and V2 checkpoints of the three served models with their run logs) in the project folder, unpack
@@ -117,7 +120,7 @@ uv run python -m copilot.training.run --role writer --smoke
 ```
 
 A full run of each role uses a new run ID (about 15, 10 and 40 minutes on the training laptops;
-longer on 8 GB machines). Details are under Training and V2 expansion below.
+smoke runs on an 8 GB Mac estimate 11, 3 and 73 minutes, `eval/smoke/`). Details are under Training and V2 expansion below.
 
 ```bash
 uv run python -m copilot.training.run --role router --run-id mine
@@ -144,6 +147,9 @@ uv run python -m copilot.cases.tables --cases eval/cases/rerun/results.json --ou
 ```
 
 ## Retrieval
+
+The index also holds the JSON fixtures as records, each with its file ID and version, access rule,
+date, status and chunk ID. Policy search does not read them; records are fetched by exact ID.
 
 Download the two frozen embedding models once (about 585 MB, from Hugging Face), then build the index:
 
@@ -258,7 +264,9 @@ Removed rows and the reasons are listed in `data/train/<model>_dropped.json`. Th
 
 ## Training
 
-Download the base models once (about 1.9 GB with the embedders; or copy `models/` by USB):
+The base models the app uses are downloaded in step 1 above. Each command below instead
+fetches every candidate compared for a role (about 3.3 GB in all with the embedders; or copy
+`models/` by USB):
 
 ```bash
 uv run python -m copilot.model_files --role router
@@ -404,6 +412,12 @@ uv run python -m copilot.v2_run --role router judge writer
 
 V2 replaced V1 for all three roles; results and regressions are in `eval/v2_summary.md`, and the
 error study behind V2 in `eval/s9_error_study.md`.
+
+Class balance, drift and the label review (`eval/data_quality/`):
+
+```bash
+uv run python -m copilot.data_quality
+```
 
 The data audit table (`data/train/01_data_audit.csv`) is rewritten and checked with:
 

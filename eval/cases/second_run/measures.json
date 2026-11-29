@@ -69,5 +69,14 @@
         "v1"
       ]
     }
+  },
+  "read_answers": {
+    "date": "2026-11-29",
+    "marked_by": "the coding assistant",
+    "version": "v2",
+    "question": "Does the reply contain a statement that is false or that its evidence does not support?",
+    "replies": 18,
+    "with_false_or_unsupported": 14,
+    "share": 0.7778
   }
 }

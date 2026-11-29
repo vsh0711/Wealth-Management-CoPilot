@@ -244,8 +244,8 @@ def retrieval() -> None:
     d.box("hash", 755, 80, 200, 70, "Change detection", "SHA-256 per document;",
           "only changes re-embedded")
     d.box("embed", 995, 80, 175, 70, "Embed in batches", "16 per batch;", "MiniLM and e5-small")
-    d.box("records", 35, 175, 200, 65, "JSON fixtures", "plans, orders, incidents,",
-          "complaints, logs", kind="store")
+    d.box("records", 35, 175, 200, 65, "JSON fixtures", "records indexed with version,",
+          "access, date, status", kind="store")
     d.box("stream", 275, 175, 200, 65, "NDJSON events", "streamed, batched,",
           "repeats and bad lines kept apart")
     d.box("events", 515, 175, 200, 65, "events.sqlite", "read by the event tool", kind="store")
@@ -320,7 +320,7 @@ def sequence() -> None:
          "ask for the input"),
         ("s9", "9 Token budget", "600 writer input; request cap if given", "too big",
          "decline: over budget"),
-        ("s10", "10 Writer (M3)", "30 s limit; 2 retries within 3 s", "fails",
+        ("s10", "10 Writer (M3)", "30 s limit (router, judge 10 s)", "fails",
          "provider failure, nothing changed"),
         ("s11", "11 Reply checks", "layout, figures, names, repeats, citations", "rejected",
          "fixed apology + computed figures"),

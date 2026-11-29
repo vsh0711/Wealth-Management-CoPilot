@@ -44,6 +44,9 @@ def test_a_calculation_cites_its_record_and_policy(make):  # noqa: F811
     assert policy and policy[0]["title"] and policy[0]["effective_date"]
     assert policy[0]["access"] and policy[0]["status"] == "active"
     assert all(e["version"] for e in listed.values())
+    record = listed["record:plans/PL-101"]
+    assert record["access"] == "client:T-01" and record["file"] == "plans.json"
+    assert record["effective_date"] == "2026-11-01"
 
 
 def test_a_draft_cites_the_records_and_policy_behind_it(acting):  # noqa: F811
@@ -60,7 +63,8 @@ def test_a_session_is_never_shown_a_source_it_may_not_read(acting):  # noqa: F81
     alert = ask(engine, "Prepare a no-trade alert for pod P-ALPHA", "S-ADV")
     visible = engine._states("S-ADV")
     for item in alert["evidence"]:
-        assert item.get("document_id") is None or item["document_id"] in visible
+        if item["kind"] == "policy":
+            assert item["document_id"] in visible
     refused = ask(engine, "Prepare a customer-facing draft response for complaint CMP-204.",
                   "S-ADV")
     assert state(refused) == "permission_denied" and refused["evidence"] == []

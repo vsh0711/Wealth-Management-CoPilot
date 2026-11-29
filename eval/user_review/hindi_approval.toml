@@ -1,0 +1,8 @@
+# The user's review of the Hindi and Hinglish sample (hindi.md).
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-29
+rows_reviewed = 63
+rows_approved = 63
+scope = "The 63 sampled rows listed in hindi.md: 7 each from training, validation and test for the router, judge and writer. Not every Hindi or Hinglish row. The user stated the approval in chat."
+blind = false  # the drafted label or answer was shown beside each sentence

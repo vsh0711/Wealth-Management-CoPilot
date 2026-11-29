@@ -32,7 +32,7 @@ Fixed 23, partly fixed 6, open 4 (since S15: fixed 25, partly 7, open 1). Tests:
 | B1 | Fixed | A stored reply keeps safety and alternatives and records the first run's tools and tokens |
 | B2 | Fixed | Any fault gives a safe reply and a trace holding only the error type |
 | B3 | Partly | The trace shows the limit and the router and judge tokens, which are still outside the limit |
-| B4 | Fixed | The writer stops generating after 30 s and that counts as a timeout. Not triggered live; router and judge calls have no limit |
+| B4 | Fixed | The writer stops generating after 30 s and that counts as a timeout. Not triggered live; later the same day router and judge calls got a 10 s wait limit |
 | B5 | Fixed | An update writes the vector file in batches. Scale timings were not measured again |
 | B6 | Fixed | A running app loads an updated index; ingested events can be asked about. The reload was not tried live |
 | B7 | Fixed | Live step list and Cancel, tried in the browser. Cancel takes effect before the next step |
@@ -44,7 +44,7 @@ Fixed 23, partly fixed 6, open 4 (since S15: fixed 25, partly 7, open 1). Tests:
 | C5 | Fixed | `runtime/cache.json` and table 05: 60 of 60 repeats from cache, identical, 1.8 s to under 1 ms, none shared across sign-ins |
 | C6 | Fixed | C35 added; code-answered rows say so |
 | C7 | Partly | New practice sets are scanned against stress prompts and batch queries. RW-058 is still in `data/runtime_dev4` |
-| C8 | Partly | The user judged 18 citations (`eval/user_review/citations.md`); Hindi rows and writer answers are not reviewed |
+| C8 | Partly | The user judged 18 citations and approved 63 Hindi and Hinglish rows (`eval/user_review/`); writer answers are not reviewed |
 | C9 | Fixed | Model size, latency and throughput in the notes of table 02 |
 | D1 | Fixed | README status, quick start and new commands |
 | D2 | Fixed | `.env.example` states that no secret is needed |

@@ -9,7 +9,7 @@ from copilot import model_files, paths
 from copilot.config import ConfigError
 from copilot.domain.errors import DataError
 from copilot.engine.contracts import ModelCall
-from copilot.engine.provider import ProviderTimeout
+from copilot.engine.provider import Bounded, ProviderTimeout
 from copilot.registry import load_registry
 from copilot.router import metrics as common
 from copilot.training import trainer
@@ -70,9 +70,10 @@ class Router:
         self.model = Checkpoint(folder)
         self.temperature = {head: v["temperature"] for head, v in
                             temperatures(settings["artifacts"]["router_calibration"]).items()}
+        self.bounded = Bounded(settings["provider"]["classifier_timeout_seconds"])
 
     def classify(self, text: str) -> ModelCall:
-        logits, elapsed = _timed(lambda: self.model.logits([text]))
+        logits, elapsed = _timed(lambda: self.bounded(lambda: self.model.logits([text])))
         output = {}
         for head, values in logits.items():
             shares = common.softmax(values, self.temperature.get(head, 1.0))[0]
@@ -92,10 +93,11 @@ class Judge:
         self.model = Checkpoint(folder)
         self.temperature = temperatures(
             settings["artifacts"]["judge_calibration"])["temperature"]
+        self.bounded = Bounded(settings["provider"]["classifier_timeout_seconds"])
 
     def judge(self, question: str, passages: list[str]) -> ModelCall:
         pairs = [(question, p) for p in passages]
-        logits, elapsed = _timed(lambda: self.model.logits(pairs))
+        logits, elapsed = _timed(lambda: self.bounded(lambda: self.model.logits(pairs)))
         shares = common.softmax(logits, self.temperature)
         best = shares.argmax(axis=1)
         tokens = sum(len(self.model.tokenizer(q, p, truncation=True,

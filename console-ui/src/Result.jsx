@@ -37,7 +37,8 @@ export default function Result({ item, busy, onRetry }) {
                   {source.kind}
                   {source.version != null && ` · version ${String(source.version).slice(0, 8)}`}
                   {source.state && ` · ${words(source.state)}`}
-                  {source.effective_date && ` · effective ${source.effective_date}`}
+                  {source.effective_date
+                    && ` · ${source.kind === "record" ? "dated" : "effective"} ${source.effective_date}`}
                   {source.status && ` · status ${source.status}`}
                   {source.access && ` · access ${source.access}`}
                   {source.file && ` · ${source.file}`}

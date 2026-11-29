@@ -15,7 +15,7 @@ import re
 from copilot.agent.drafts import REMOVED, customer_text
 from copilot.domain.record_text import describe_record
 from copilot.retrieval.documents import stable_hash
-from copilot.retrieval.lookup import IDENTIFIER
+from copilot.retrieval.lookup import IDENTIFIER, TIME_FIELDS
 from copilot.writer import checks
 
 # Words in the title of the policy behind a kind of figure or tool result. A document the
@@ -56,7 +56,8 @@ class Provenance:
                 if added["source"] not in seen:
                     seen.add(added["source"])
                     items.append(added)
-        return [self._described(item, index) for item in items]
+        return [self._described(self._record_details(item, session_id), index)
+                for item in items]
 
     # ---- reading -----------------------------------------------------------------
 
@@ -84,6 +85,31 @@ class Provenance:
         return {"source": hit.chunk_id, "kind": "record", "version": hit.source_version,
                 "state": "record", "executable": False, "warning": None,
                 "text": self._record_text(hit), "file": hit.source_file}
+
+    def _record_details(self, item: dict, session_id: str) -> dict:
+        """The file, access class, date and status a record keeps, where it has them."""
+        source = item["source"]
+        if item["kind"] != "record":
+            return item
+        if stored := self.index_of().records.get(source):
+            # Only a record the session may read is among the sources, so its rule may show.
+            item.update({k: stored[k] for k in ("document_id", "effective_date", "status")
+                         if stored[k] is not None})
+            item["file"], item["access"] = stored["document_id"], stored["acl"]
+            return item
+        for hit in self._hits([source.rsplit("/", 1)[-1]], session_id):
+            if source.startswith("record:") and hit.chunk_id != source:
+                continue
+            item.setdefault("file", hit.source_file)
+            item["access"] = hit.access
+            when = next((getattr(hit.record, f) for f in TIME_FIELDS
+                         if getattr(hit.record, f, None) is not None), None)
+            if when is not None:
+                item["effective_date"] = when.date().isoformat()
+            if getattr(hit.record, "status", None):
+                item["status"] = str(hit.record.status)
+            break
+        return item
 
     @staticmethod
     def _passages(doc_id: str, index, about: str) -> list:

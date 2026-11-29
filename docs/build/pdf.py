@@ -18,8 +18,8 @@ from markdown_it import MarkdownIt
 DOCS = Path(__file__).resolve().parents[1]
 NAMES = {"memo": "portrait", "appendix": "landscape"}
 STYLE = """
-@page { size: A4 %s; margin: 13mm 13mm 14mm 13mm; }
-body { font-family: Helvetica, Arial, sans-serif; font-size: 9.2pt; line-height: 1.32;
+@page { size: A4 %s; margin: 11mm 11mm 12mm 11mm; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 8.9pt; line-height: 1.28;
        color: #1a1a1a; margin: 0; }
 h1 { font-size: 15pt; margin: 0 0 4px; }
 h2 { font-size: 11.5pt; margin: 10px 0 4px; border-bottom: 1px solid #b58900; }
@@ -27,7 +27,7 @@ h3 { font-size: 9.8pt; margin: 7px 0 2px; }
 p { margin: 3px 0 5px; }
 ul, ol { margin: 2px 0 5px; padding-left: 16px; }
 li { margin: 1px 0; }
-table { border-collapse: collapse; width: 100%%; margin: 3px 0 6px; font-size: 8.3pt; }
+table { border-collapse: collapse; width: 100%%; margin: 3px 0 6px; font-size: 7.9pt; }
 th, td { border: 1px solid #bbb; padding: 1.5px 4px; text-align: left; vertical-align: top; }
 th { background: #fdf3c8; }
 tr { break-inside: avoid; }
