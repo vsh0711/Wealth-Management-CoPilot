@@ -1,0 +1,43 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-29",
+    "scope": "The user approved the 80 requests in review.md and the keep-or-drop rule in config/writer_swap.toml, before any training of the candidate.",
+    "author": "All requests were drafted by the coding assistant.",
+    "rule_sha256": "054ab7afb27e29aad619fe44b3e317ed21e2c6d4e524c67bbc6c8324a8a58721"
+  },
+  "rows": 80,
+  "files": {
+    "requests.jsonl": {
+      "sha256": "cd1a6bc70cc05f079d12aca4d505d797d28d12734898bd9a1478e629898f2dbf"
+    }
+  },
+  "counts": {
+    "half": {
+      "check": 40,
+      "tune": 40
+    },
+    "state": {
+      "abstain": 12,
+      "answered": 40,
+      "clarify": 14,
+      "draft": 12,
+      "refuse": 2
+    },
+    "language": {
+      "en": 69,
+      "hi": 7,
+      "hl": 4
+    },
+    "session": {
+      "S-ADV": 49,
+      "S-ADV-T02": 1,
+      "S-RISK": 17,
+      "S-SRE": 13
+    }
+  },
+  "leakage": []
+}

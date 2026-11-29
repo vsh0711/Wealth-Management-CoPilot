@@ -1,0 +1,7 @@
+# Who reviewed the practice questions. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-29
+scope = "The user approved the 80 requests in review.md and the rule in config/holding_fixes.toml, before any variant was run."
+author = "All requests were drafted by the coding assistant."
+rule_sha256 = "3972b85fdb31133554866ca5a5a3e353764c05eebccea157f8237cd6dfb67781"

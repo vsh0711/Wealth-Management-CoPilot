@@ -97,7 +97,9 @@ def score(writer, rows: list[dict], settings: dict, training_answers: set[str]) 
 
 def evaluate(spec: ModelSpec, baseline: str | None = None, run_id: str | None = None,
              checkpoint: str | None = None, runs_dir: Path = trainer.RUNS_DIR,
-             out_dir: Path = OUT_DIR, model_folder: Path | None = None) -> dict:
+             out_dir: Path = OUT_DIR, model_folder: Path | None = None,
+             train_dir: Path | None = None) -> dict:
+    """`train_dir` names the training set the answers are checked against for copying."""
     project, settings = load_settings(), load_writer_settings()
     from copilot.runtime import cap_threads
 
@@ -120,7 +122,8 @@ def evaluate(spec: ModelSpec, baseline: str | None = None, run_id: str | None = 
             adapter.parent, checkpoint, hashes))
     with MemoryMonitor(project.ram_cap_gb) as memory:
         writer = Writer(folder, adapter, instructions)
-        result = score(writer, rows, settings, writer_data.training_answers())
+        result = score(writer, rows, settings, writer_data.training_answers(
+            **({"train_dir": train_dir} if train_dir else {})))
         memory.check()
     result = {**identity, "split": "validation", "data": hashes,
               "model_bytes": folder_bytes(folder),
@@ -149,12 +152,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--checkpoint")
     parser.add_argument("--runs", type=Path, default=trainer.RUNS_DIR)
     parser.add_argument("--out", type=Path, default=OUT_DIR)
+    parser.add_argument("--model", help="registry entry; default is the writer in use")
+    parser.add_argument("--train-dir", type=Path)
     args = parser.parse_args(argv)
     if bool(args.run_id) != bool(args.checkpoint):
         parser.error("--run-id and --checkpoint go together")
+    registry = load_registry()
+    spec = registry.models.get(args.model) if args.model else registry.active("writer")
+    if spec is None or spec.role != "writer":
+        parser.error(f"{args.model} is not a registered writer model")
     try:
-        result = evaluate(load_registry().active("writer"), args.baseline, args.run_id,
-                          args.checkpoint, args.runs, args.out)
+        result = evaluate(spec, args.baseline, args.run_id, args.checkpoint, args.runs,
+                          args.out, train_dir=args.train_dir)
     except (DomainError, ValueError, OSError) as exc:
         print(f"stopped: {exc}")
         return 1

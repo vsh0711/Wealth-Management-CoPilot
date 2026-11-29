@@ -10,7 +10,7 @@ stream_events = 20000
 [v1.artifacts]
 router = "v1/epoch-10"
 judge = "v1/epoch-8"
-writer = "v1-facts/epoch-4"
+writer = "v1/epoch-4"
 router_calibration = "eval/router/mac/e5-small__v1__epoch-10.json"
 judge_calibration = "eval/judge/mac/msmarco-minilm__v1__epoch-8.json"
 
@@ -36,6 +36,15 @@ V1 = ["judge/mac/msmarco-minilm__v1__epoch-8.json", "judge/runs/msmarco-minilm/v
 V2 = ["judge/mac/msmarco-minilm__v2__epoch-8.json", "judge/runs/msmarco-minilm/v2", "epoch-8"]
 
 [tables.writer]
+V0-plain = ["writer/qwen2.5-0.5b__V0-plain.json"]
+V0-instructed = ["writer/qwen2.5-0.5b__V0-instructed.json"]
+V1 = ["writer/mac/qwen2.5-0.5b__v1__epoch-4.json", "writer/runs/qwen2.5-0.5b/v1", "epoch-4"]
+V2 = ["writer/mac/qwen2.5-0.5b__v2__epoch-4.json", "writer/runs/qwen2.5-0.5b/v2", "epoch-4"]
+
+# The writer used until 2026-11-29, kept in table 02. Its V1 run also fixes the candidate's rounds.
+[replaced.writer]
+model = "smollm2-360m"
+test = "test"
 V0-plain = ["writer/smollm2-360m__V0-plain.json"]
 V0-instructed = ["writer/smollm2-360m__V0-instructed.json"]
 V1 = ["writer/smollm2-360m__v1-facts__epoch-4.json", "writer/runs/v1-facts", "epoch-4"]

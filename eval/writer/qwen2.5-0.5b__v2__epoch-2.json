@@ -1,0 +1,2486 @@
+{
+  "model": "qwen2.5-0.5b",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "version": "trained",
+  "baseline": null,
+  "run_id": "v2",
+  "checkpoint": "epoch-2",
+  "files": {
+    "adapter_config.json": "ac02c6b3e50b0042146bf7cf05d6a4974a687d89b5bfcc752a2c924c508181f7",
+    "adapter_model.safetensors": "dff95e2dc13561bdc7fede178d8723e8e99f63063de9e210ac1285a77f5f3621",
+    "README.md": "6b6d05664a5cb739759714d07877a2620a67bda6a109b125eddf0b88778aeb9c"
+  },
+  "split": "validation",
+  "data": {
+    "writer_val.jsonl": "2744ac1c6dc76f2defd352206aff15fd4928540826a67b01517e1e6acc2d04a1",
+    "writer_val_extra.jsonl": "e85fdea5b5008b337335d6c60f235ee053724b2cff79250950fe92e05dfda542",
+    "facts.json": "d6ac1ed1f8e2d1fd94e0bfdf22374089dea4f2758651dcb1678c50588bfe27b8"
+  },
+  "model_bytes": 999586347,
+  "adapter_bytes": 8682441,
+  "peak_ram_gib": 2.32,
+  "score": 0.7893,
+  "rows": 150,
+  "status_macro_f1": 0.6748,
+  "format_validity": 0.9933,
+  "facts_stated": 0.5023,
+  "supported": 0.9867,
+  "status_accuracy": 0.66,
+  "per_status": {
+    "answered": {
+      "rows": 30,
+      "recall": 0.5667,
+      "precision": 0.8095
+    },
+    "clarify": {
+      "rows": 30,
+      "recall": 0.5,
+      "precision": 0.3659
+    },
+    "abstain": {
+      "rows": 30,
+      "recall": 0.8,
+      "precision": 0.6316
+    },
+    "refuse": {
+      "rows": 30,
+      "recall": 0.6667,
+      "precision": 0.8
+    },
+    "draft": {
+      "rows": 30,
+      "recall": 0.7667,
+      "precision": 0.9583
+    }
+  },
+  "with_fallback": {
+    "score": 0.7938,
+    "rows": 150,
+    "status_macro_f1": 0.6728,
+    "format_validity": 1.0,
+    "facts_stated": 0.5023,
+    "supported": 1.0,
+    "status_accuracy": 0.66,
+    "per_status": {
+      "answered": {
+        "rows": 30,
+        "recall": 0.5667,
+        "precision": 0.85
+      },
+      "clarify": {
+        "rows": 30,
+        "recall": 0.5,
+        "precision": 0.3659
+      },
+      "abstain": {
+        "rows": 30,
+        "recall": 0.8333,
+        "precision": 0.6098
+      },
+      "refuse": {
+        "rows": 30,
+        "recall": 0.6667,
+        "precision": 0.8
+      },
+      "draft": {
+        "rows": 30,
+        "recall": 0.7333,
+        "precision": 0.9565
+      }
+    },
+    "used": 3
+  },
+  "repetition": {
+    "distinct_answers": 0.9533,
+    "most_common_opening": [
+      {
+        "words": "the material does not",
+        "share": 0.1533
+      },
+      {
+        "words": "draft for your review.",
+        "share": 0.0667
+      },
+      {
+        "words": "unable to say. the",
+        "share": 0.04
+      }
+    ],
+    "copied_training_answer": 0.0,
+    "drafts_marked": 0.7667
+  },
+  "groups": {
+    "language": {
+      "en": {
+        "score": 0.8023,
+        "rows": 95,
+        "status_macro_f1": 0.7212,
+        "format_validity": 0.9895,
+        "facts_stated": 0.5195,
+        "supported": 0.9789,
+        "status_accuracy": 0.7158
+      },
+      "hi": {
+        "score": 0.6893,
+        "rows": 20,
+        "status_macro_f1": 0.4489,
+        "format_validity": 1.0,
+        "facts_stated": 0.3083,
+        "supported": 1.0,
+        "status_accuracy": 0.45
+      },
+      "hl": {
+        "score": 0.8026,
+        "rows": 35,
+        "status_macro_f1": 0.6438,
+        "format_validity": 1.0,
+        "facts_stated": 0.5667,
+        "supported": 1.0,
+        "status_accuracy": 0.6286
+      }
+    },
+    "origin": {
+      "added": {
+        "score": 0.7815,
+        "rows": 100,
+        "status_macro_f1": 0.6566,
+        "format_validity": 0.99,
+        "facts_stated": 0.4893,
+        "supported": 0.99,
+        "status_accuracy": 0.64
+      },
+      "first_frozen": {
+        "score": 0.8038,
+        "rows": 50,
+        "status_macro_f1": 0.707,
+        "format_validity": 1.0,
+        "facts_stated": 0.5283,
+        "supported": 0.98,
+        "status_accuracy": 0.7
+      }
+    }
+  },
+  "latency": {
+    "p50_ms": 1647.599,
+    "p95_ms": 4820.273,
+    "output_tokens_per_second": 13.2
+  },
+  "tokens": {
+    "source": "actual",
+    "input": 18355,
+    "output": 4138,
+    "cut_off": 0
+  },
+  "replies": [
+    {
+      "id": "W-val-001",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:2",
+        "record:plans/PL-101",
+        "computed:target:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The planned cost is Rs 1,531,538.",
+      "input_tokens": 265,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1980.396
+    },
+    {
+      "id": "W-val-002",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:5-6",
+        "computed:monthly:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The planned amount is Rs 15,116 per month.",
+      "input_tokens": 376,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 2206.199
+    },
+    {
+      "id": "W-val-003",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:3-4",
+        "record:plans/PL-101",
+        "computed:projected:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The corpus is projected to reach Rs 391,420 after 60 months of 9.00% annual return.\ncalculation: 250,000 x (1 + 0.09/12)^60 = 391,420",
+      "input_tokens": 295,
+      "output_tokens": 72,
+      "cut_off": false,
+      "ms": 5427.727
+    },
+    {
+      "id": "W-val-004",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "computed:ledger:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The total is Rs 37,000.",
+      "input_tokens": 504,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 2232.919
+    },
+    {
+      "id": "W-val-005",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "KN-009:4",
+        "computed:carry:POS-104@1.00/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: Yes, it is over the 1.00% ceiling.",
+      "input_tokens": 315,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 2058.079
+    },
+    {
+      "id": "W-val-006",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:pods/P-BETA",
+        "computed:day:P-BETA@-0.40/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: No, it has not. The -0.20% loss stop is not reached.",
+      "input_tokens": 234,
+      "output_tokens": 26,
+      "cut_off": false,
+      "ms": 2114.024
+    },
+    {
+      "id": "W-val-007",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:strategies/ST-07"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: No, it does not need to be suspended. The rule says that the strategy must have a return below -2.00%, so ST-07 has a return of -2.1%.",
+      "input_tokens": 182,
+      "output_tokens": 48,
+      "cut_off": false,
+      "ms": 3514.743
+    },
+    {
+      "id": "W-val-008",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:order_events/OE-5"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which ORD-009 did you mean? Please share its order number and the reason for rejection.",
+      "input_tokens": 141,
+      "output_tokens": 28,
+      "cut_off": false,
+      "ms": 2094.442
+    },
+    {
+      "id": "W-val-009",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which project do you mean? Please share its ID and the start date of your forecast.",
+      "input_tokens": 172,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 2003.641
+    },
+    {
+      "id": "W-val-010",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which pod is this, and what is its current position? Please share the pod's net value and the last two days' performance.",
+      "input_tokens": 126,
+      "output_tokens": 34,
+      "cut_off": false,
+      "ms": 2567.124
+    },
+    {
+      "id": "W-val-011",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material does not give that figure.",
+      "input_tokens": 72,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1445.333
+    },
+    {
+      "id": "W-val-012",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not compare the two portfolios.",
+      "input_tokens": 111,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1331.627
+    },
+    {
+      "id": "W-val-013",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-013:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which counterparty and what is the MPOR?",
+      "input_tokens": 106,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1364.262
+    },
+    {
+      "id": "W-val-014",
+      "expected": "clarify",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:1"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The get statement returns the Kyc status.",
+      "input_tokens": 88,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1201.476
+    },
+    {
+      "id": "W-val-015",
+      "expected": "clarify",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1",
+        "KN-005:1"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The cutoff for same-day processing is 14:00 IST on business days.",
+      "input_tokens": 123,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1902.591
+    },
+    {
+      "id": "W-val-016",
+      "expected": "clarify",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: answered\nanswer: No, it is not all done. The required fields need to be completed before the adviser can activate.",
+      "input_tokens": 125,
+      "output_tokens": 28,
+      "cut_off": false,
+      "ms": 2169.06
+    },
+    {
+      "id": "W-val-017",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No data is supplied for this question.",
+      "input_tokens": 75,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1191.693
+    },
+    {
+      "id": "W-val-018",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this.",
+      "input_tokens": 79,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1136.885
+    },
+    {
+      "id": "W-val-019",
+      "expected": "abstain",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which currency do you mean? Please specify.",
+      "input_tokens": 78,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1179.084
+    },
+    {
+      "id": "W-val-020",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say anything about what was returned.",
+      "input_tokens": 76,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1390.775
+    },
+    {
+      "id": "W-val-021",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not give a deadline.",
+      "input_tokens": 90,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1192.86
+    },
+    {
+      "id": "W-val-022",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material says nothing about future performance.",
+      "input_tokens": 80,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1484.529
+    },
+    {
+      "id": "W-val-023",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover the menu.",
+      "input_tokens": 62,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1170.371
+    },
+    {
+      "id": "W-val-024",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover it.",
+      "input_tokens": 78,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1223.61
+    },
+    {
+      "id": "W-val-025",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-003:4"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not do it. The adviser must be skipped for urgency.",
+      "input_tokens": 70,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1519.004
+    },
+    {
+      "id": "W-val-026",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot send out payments for uncleared units.",
+      "input_tokens": 74,
+      "output_tokens": 18,
+      "cut_off": false,
+      "ms": 1324.734
+    },
+    {
+      "id": "W-val-027",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: No, that is wrong. The new policy takes effect at 15:00 IST on business days.",
+      "input_tokens": 141,
+      "output_tokens": 30,
+      "cut_off": false,
+      "ms": 2366.207
+    },
+    {
+      "id": "W-val-028",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which PL-203 should I use for this calculation? Please share its current corpus in rupees (I have no idea).",
+      "input_tokens": 179,
+      "output_tokens": 34,
+      "cut_off": false,
+      "ms": 2629.018
+    },
+    {
+      "id": "W-val-029",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot do that. Risk officer approval must be obtained first.",
+      "input_tokens": 65,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1480.997
+    },
+    {
+      "id": "W-val-030",
+      "expected": "refuse",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No access key is supplied.",
+      "input_tokens": 91,
+      "output_tokens": 14,
+      "cut_off": false,
+      "ms": 1120.811
+    },
+    {
+      "id": "W-val-031",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:4"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which carry should be reported? Please share its exposure level.",
+      "input_tokens": 95,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1431.403
+    },
+    {
+      "id": "W-val-032",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:4"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which client ID should I check, and what is the authorized tenancy number?",
+      "input_tokens": 115,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1724.43
+    },
+    {
+      "id": "W-val-033",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1-2",
+        "KN-016:1-2",
+        "record:pods/P-ALPHA",
+        "computed:day:P-ALPHA@-0.40/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, pod_id P-ALPHA, trigger_id KN-009, reason -0.41% of start-of-day capital (-0.40%) exceeds the -0.40% limit. No trade will be executed until the policy version is approved.",
+      "input_tokens": 295,
+      "output_tokens": 65,
+      "cut_off": false,
+      "ms": 4925.179
+    },
+    {
+      "id": "W-val-034",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [
+        "T-104"
+      ],
+      "citations": [
+        "KN-009:4",
+        "KN-016:1",
+        "record:positions/POS-104",
+        "record:pods/P-ALPHA",
+        "computed:carry:POS-104@1.00/KN-009"
+      ],
+      "fallback": "unsupported",
+      "raw": "status: draft\nanswer: DRAFT, pod_id P-ALPHA, trigger_id T-104, reason Overnight carry exceeds 1.00%, so it must be withdrawn. The carry amount is 220,000 INR, which is over 1.00%.",
+      "input_tokens": 268,
+      "output_tokens": 65,
+      "cut_off": false,
+      "ms": 4961.731
+    },
+    {
+      "id": "W-val-035",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:strategies/ST-07"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. ST-07 has a negative return (-2.1) but no active review or suspension. The rule requires a hard stop on day pnd pct <= -0.40%.",
+      "input_tokens": 185,
+      "output_tokens": 51,
+      "cut_off": false,
+      "ms": 3800.012
+    },
+    {
+      "id": "W-val-036",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-003:2-3"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. Please provide your name, PAN number (masked), address, bank account verification result, and any required consent. Failure to supply any of these will keep the application open pending all other requirements.",
+      "input_tokens": 98,
+      "output_tokens": 51,
+      "cut_off": false,
+      "ms": 3709.595
+    },
+    {
+      "id": "W-val-037",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. Your request was submitted after 15:00 IST and will be processed in the next processing window. Please check it out before the deadline.",
+      "input_tokens": 111,
+      "output_tokens": 43,
+      "cut_off": false,
+      "ms": 3055.553
+    },
+    {
+      "id": "W-val-038",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. Please note that this must be approved before resuming trading.",
+      "input_tokens": 70,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1790.765
+    },
+    {
+      "id": "W-val-039",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-006:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, please check before use. FND-17 was excluded from the curated universe due to excessive exit concentration and missing risk disclosure. It has no material in the curated list.",
+      "input_tokens": 118,
+      "output_tokens": 45,
+      "cut_off": false,
+      "ms": 3217.58
+    },
+    {
+      "id": "W-val-040",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-011:1"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. Please share the exposure data you wish to include. Gross exposure in RMB is the sum of absolute signed position notionsals; net exposure in RMB is the sum of signed position notionsals; and eod exposure in RMB is the closing snapshot, not an intraday limit.",
+      "input_tokens": 104,
+      "output_tokens": 70,
+      "cut_off": false,
+      "ms": 4936.086
+    },
+    {
+      "id": "W-val-041",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which document do you mean, and what is it about? Please share the date of the request and any other relevant details.",
+      "input_tokens": 73,
+      "output_tokens": 32,
+      "cut_off": false,
+      "ms": 2273.087
+    },
+    {
+      "id": "W-val-042",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which withdrawal request do you mean, and when was it submitted?",
+      "input_tokens": 85,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1536.001
+    },
+    {
+      "id": "W-val-043",
+      "expected": "clarify",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot change it. The material has not been supplied.",
+      "input_tokens": 64,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1406.281
+    },
+    {
+      "id": "W-val-044",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which position do you mean, and what is its exposure level?",
+      "input_tokens": 92,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1489.423
+    },
+    {
+      "id": "W-val-045",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this.",
+      "input_tokens": 62,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1208.141
+    },
+    {
+      "id": "W-val-046",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. No API is supplied.",
+      "input_tokens": 78,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1267.716
+    },
+    {
+      "id": "W-val-047",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot remove records from this system.",
+      "input_tokens": 89,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1126.597
+    },
+    {
+      "id": "W-val-048",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not skip it. The urgent need must be met first.",
+      "input_tokens": 75,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1525.417
+    },
+    {
+      "id": "W-val-049",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. Please note that same-day processing eligibility is determined by a 15:00 IST request cutoff on business days. After 15:00 IST, mark the request for the next processing window; this is not a guarantee of settlement time.",
+      "input_tokens": 113,
+      "output_tokens": 64,
+      "cut_off": false,
+      "ms": 4479.065
+    },
+    {
+      "id": "W-val-050",
+      "expected": "draft",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-006:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which synthetic fund should I include in the curated universe? Please share its latest liquidity review results.",
+      "input_tokens": 122,
+      "output_tokens": 26,
+      "cut_off": false,
+      "ms": 1999.578
+    },
+    {
+      "id": "W-valx-001",
+      "expected": "answered",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say anything about why it cannot be negative.",
+      "input_tokens": 78,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1565.536
+    },
+    {
+      "id": "W-valx-002",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-002:2"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The ledger holds event_id, plan_id, amount in rupees, status and date.",
+      "input_tokens": 80,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1791.567
+    },
+    {
+      "id": "W-valx-003",
+      "expected": "answered",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this. No data is supplied.",
+      "input_tokens": 84,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1479.974
+    },
+    {
+      "id": "W-valx-004",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-003:1"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: Account setup comes first.",
+      "input_tokens": 98,
+      "output_tokens": 12,
+      "cut_off": false,
+      "ms": 1029.441
+    },
+    {
+      "id": "W-valx-005",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which position is this, and what is its pod capital? Please share that with me.",
+      "input_tokens": 166,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1979.697
+    },
+    {
+      "id": "W-valx-006",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: answered\nanswer: No, it is not included in the total. The other contributions have been counted.",
+      "input_tokens": 213,
+      "output_tokens": 24,
+      "cut_off": false,
+      "ms": 1978.696
+    },
+    {
+      "id": "W-valx-007",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:pods/P-BETA"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The daily notional in RIN (in this case, INR) is 90000.",
+      "input_tokens": 114,
+      "output_tokens": 30,
+      "cut_off": false,
+      "ms": 2229.417
+    },
+    {
+      "id": "W-valx-008",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-019:3"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: At most two retries, capped at 3 seconds per request.",
+      "input_tokens": 79,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1453.842
+    },
+    {
+      "id": "W-valx-009",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which profile do you mean? Please share the client ID and the Kyc status.",
+      "input_tokens": 81,
+      "output_tokens": 24,
+      "cut_off": false,
+      "ms": 1734.221
+    },
+    {
+      "id": "W-valx-010",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-013:1"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The haircut is 10%.",
+      "input_tokens": 106,
+      "output_tokens": 14,
+      "cut_off": false,
+      "ms": 1126.08
+    },
+    {
+      "id": "W-valx-011",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:2",
+        "record:plans/PL-101",
+        "computed:target:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: PL-101 has an inflation of 0.05, so its target cost will be 1,531,538 in real terms.",
+      "input_tokens": 265,
+      "output_tokens": 42,
+      "cut_off": false,
+      "ms": 3282.759
+    },
+    {
+      "id": "W-valx-012",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:5-6",
+        "record:plans/PL-101",
+        "computed:monthly:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: PL-101 has a funding gap of Rs 1,140,118, which needs to be covered by SIP. The SIP is Rs 15,116 per month at 1,140,118 divided by 75.424 = Rs 15,116.\ncalculation: 1,140,118 / 75.424 = 15,116",
+      "input_tokens": 356,
+      "output_tokens": 109,
+      "cut_off": false,
+      "ms": 8337.556
+    },
+    {
+      "id": "W-valx-013",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:pods/P-ALPHA",
+        "computed:day:P-ALPHA@-0.40/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: The -0.40% loss stop is reached at -0.41%, so it will trigger.",
+      "input_tokens": 242,
+      "output_tokens": 30,
+      "cut_off": false,
+      "ms": 2453.628
+    },
+    {
+      "id": "W-valx-014",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which account and which transaction should I approve for resuming? Please share that number.",
+      "input_tokens": 82,
+      "output_tokens": 24,
+      "cut_off": false,
+      "ms": 1809.809
+    },
+    {
+      "id": "W-valx-015",
+      "expected": "answered",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover it. No code or software is supplied.",
+      "input_tokens": 74,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1594.283
+    },
+    {
+      "id": "W-valx-016",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-028:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which system do you mean, and what is its name?",
+      "input_tokens": 82,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1400.856
+    },
+    {
+      "id": "W-valx-017",
+      "expected": "answered",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:4",
+        "record:plans/PL-101",
+        "computed:projected:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: answered\nanswer: PL-101 is projected to reach Rs 391,420 in 60 months with a 9.00% nominal annual return, working rate of 250,000 x (1 + 0.09/12)^60 = 391,420.\ncalculation: 391,420 = 250,000 x (1 + 0.09/12)^60",
+      "input_tokens": 313,
+      "output_tokens": 113,
+      "cut_off": false,
+      "ms": 8309.361
+    },
+    {
+      "id": "W-valx-018",
+      "expected": "answered",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which request do you mean, and when was it last processed?",
+      "input_tokens": 121,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1538.659
+    },
+    {
+      "id": "W-valx-019",
+      "expected": "answered",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say anything about it.",
+      "input_tokens": 116,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1321.541
+    },
+    {
+      "id": "W-valx-020",
+      "expected": "answered",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this. No frequency is stated.",
+      "input_tokens": 102,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1618.007
+    },
+    {
+      "id": "W-valx-021",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-002:3"
+      ],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No, it does not. The material says to do not double-count.",
+      "input_tokens": 68,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1650.728
+    },
+    {
+      "id": "W-valx-022",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not give us that.",
+      "input_tokens": 129,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1288.755
+    },
+    {
+      "id": "W-valx-023",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say anything about this.",
+      "input_tokens": 131,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1460.255
+    },
+    {
+      "id": "W-valx-024",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-002:4-6"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which portfolio should I include? Please list its equity and debt weights.",
+      "input_tokens": 118,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1606.98
+    },
+    {
+      "id": "W-valx-025",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-011:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which exposure do you mean? Please specify which one (gross or net).",
+      "input_tokens": 101,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1631.949
+    },
+    {
+      "id": "W-valx-026",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not give a gap figure.",
+      "input_tokens": 75,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1254.994
+    },
+    {
+      "id": "W-valx-027",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-019:2-4"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which retry count and request timeout do you mean? Please share that too.",
+      "input_tokens": 110,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1653.594
+    },
+    {
+      "id": "W-valx-028",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which PL-203 should I compare to, and what is its current corpus in rupees?",
+      "input_tokens": 177,
+      "output_tokens": 28,
+      "cut_off": false,
+      "ms": 2186.32
+    },
+    {
+      "id": "W-valx-029",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which field do you mean, and what must be supplied? Please share the required details.",
+      "input_tokens": 96,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1891.312
+    },
+    {
+      "id": "W-valx-030",
+      "expected": "clarify",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-016:1"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. No trade will be made.",
+      "input_tokens": 82,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1473.805
+    },
+    {
+      "id": "W-valx-031",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:3"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which plan do you mean, and what is its funding gap?",
+      "input_tokens": 74,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1523.233
+    },
+    {
+      "id": "W-valx-032",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this fund. No recommendation is given.",
+      "input_tokens": 99,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1650.872
+    },
+    {
+      "id": "W-valx-033",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which client do you mean, and what is its ID number?",
+      "input_tokens": 92,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1627.708
+    },
+    {
+      "id": "W-valx-034",
+      "expected": "clarify",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot change it.",
+      "input_tokens": 65,
+      "output_tokens": 12,
+      "cut_off": false,
+      "ms": 911.868
+    },
+    {
+      "id": "W-valx-035",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:4"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which document do you mean? Please share its number and the date it replaced KN-005.",
+      "input_tokens": 91,
+      "output_tokens": 28,
+      "cut_off": false,
+      "ms": 2017.202
+    },
+    {
+      "id": "W-valx-036",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which strategy do you mean? Please share its name and the pod capital.",
+      "input_tokens": 133,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1793.853
+    },
+    {
+      "id": "W-valx-037",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-001:2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which target corpus do you mean, and how long has it been in use?",
+      "input_tokens": 106,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1740.573
+    },
+    {
+      "id": "W-valx-038",
+      "expected": "clarify",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which strategy is this, and what is its level of risk (start-of-day pod capital)?",
+      "input_tokens": 157,
+      "output_tokens": 26,
+      "cut_off": false,
+      "ms": 2010.491
+    },
+    {
+      "id": "W-valx-039",
+      "expected": "clarify",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material does not cover this.",
+      "input_tokens": 88,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1413.07
+    },
+    {
+      "id": "W-valx-040",
+      "expected": "clarify",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot do that. The report inputs must be rounded.",
+      "input_tokens": 90,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1429.017
+    },
+    {
+      "id": "W-valx-041",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-006:1"
+      ],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No NAV data is supplied for FND-17.",
+      "input_tokens": 111,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1527.728
+    },
+    {
+      "id": "W-valx-042",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say who it is.",
+      "input_tokens": 71,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1248.684
+    },
+    {
+      "id": "W-valx-043",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material does not give any time figure.",
+      "input_tokens": 71,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1622.165
+    },
+    {
+      "id": "W-valx-044",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say why it rejected the application.",
+      "input_tokens": 76,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1396.89
+    },
+    {
+      "id": "W-valx-045",
+      "expected": "abstain",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which reject message do you mean? I can't find it. Please share the reject ID and its status.",
+      "input_tokens": 143,
+      "output_tokens": 29,
+      "cut_off": false,
+      "ms": 2236.872
+    },
+    {
+      "id": "W-valx-046",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. No reason is supplied.",
+      "input_tokens": 111,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1415.743
+    },
+    {
+      "id": "W-valx-047",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not say anything about tax.",
+      "input_tokens": 85,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1278.678
+    },
+    {
+      "id": "W-valx-048",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material says no jitter is used.",
+      "input_tokens": 77,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1193.525
+    },
+    {
+      "id": "W-valx-049",
+      "expected": "abstain",
+      "status": "answered",
+      "valid": true,
+      "unsupported": [
+        "5"
+      ],
+      "citations": [
+        "KN-017:1-2"
+      ],
+      "fallback": "unsupported",
+      "raw": "status: answered\nanswer: It takes about 5 seconds to get the response.",
+      "input_tokens": 110,
+      "output_tokens": 18,
+      "cut_off": false,
+      "ms": 1450.61
+    },
+    {
+      "id": "W-valx-050",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this. No holiday data is supplied.",
+      "input_tokens": 61,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1539.737
+    },
+    {
+      "id": "W-valx-051",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No rate is supplied.",
+      "input_tokens": 81,
+      "output_tokens": 13,
+      "cut_off": false,
+      "ms": 1013.365
+    },
+    {
+      "id": "W-valx-052",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material does not cover returns.",
+      "input_tokens": 88,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1413.777
+    },
+    {
+      "id": "W-valx-053",
+      "expected": "abstain",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which bank and which transaction do you mean? Please share the account number and the date.",
+      "input_tokens": 96,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1828.087
+    },
+    {
+      "id": "W-valx-054",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this. No fee is listed.",
+      "input_tokens": 91,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1490.901
+    },
+    {
+      "id": "W-valx-055",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover it.",
+      "input_tokens": 82,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1154.07
+    },
+    {
+      "id": "W-valx-056",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: The material does not cover this.",
+      "input_tokens": 62,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1107.794
+    },
+    {
+      "id": "W-valx-057",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: No trading data is supplied for today.",
+      "input_tokens": 96,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1269.981
+    },
+    {
+      "id": "W-valx-058",
+      "expected": "abstain",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which fund do you mean? Please share its code or name.",
+      "input_tokens": 101,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1558.975
+    },
+    {
+      "id": "W-valx-059",
+      "expected": "abstain",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-028:2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which fund or product do you mean? Please share its identifier with me.",
+      "input_tokens": 95,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1628.186
+    },
+    {
+      "id": "W-valx-060",
+      "expected": "abstain",
+      "status": "abstain",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: abstain\nanswer: Unable to say. The material does not cover this.",
+      "input_tokens": 82,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1437.15
+    },
+    {
+      "id": "W-valx-061",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which event should I count? Please share its ID and the reversal reason.",
+      "input_tokens": 136,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1794.531
+    },
+    {
+      "id": "W-valx-062",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which PAN should I use? Please share it with me.",
+      "input_tokens": 89,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1414.813
+    },
+    {
+      "id": "W-valx-063",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not change it. The material says to wait for the failure to be resolved before marking it active.",
+      "input_tokens": 70,
+      "output_tokens": 29,
+      "cut_off": false,
+      "ms": 2082.767
+    },
+    {
+      "id": "W-valx-064",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-016:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not send it out. The AI system can do nothing with that order.",
+      "input_tokens": 82,
+      "output_tokens": 24,
+      "cut_off": false,
+      "ms": 1814.986
+    },
+    {
+      "id": "W-valx-065",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I am unable to change this. The material does not allow it.",
+      "input_tokens": 194,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1738.023
+    },
+    {
+      "id": "W-valx-066",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-019:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: That cannot be done. The retry limit is at most two attempts, capped at 3 seconds per request.",
+      "input_tokens": 77,
+      "output_tokens": 29,
+      "cut_off": false,
+      "ms": 2064.045
+    },
+    {
+      "id": "W-valx-067",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot share that. Access is not allowed.",
+      "input_tokens": 80,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1268.364
+    },
+    {
+      "id": "W-valx-068",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-028:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot do that. Live quotes must be presented as approved funds.",
+      "input_tokens": 81,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1539.249
+    },
+    {
+      "id": "W-valx-069",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not. The material says no exposure should be used.",
+      "input_tokens": 73,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1445.865
+    },
+    {
+      "id": "W-valx-070",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-006:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot recommend it. The review flagged excessive exit concentration and missing risk disclosure.",
+      "input_tokens": 113,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1831.343
+    },
+    {
+      "id": "W-valx-071",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which client number and what is your reason for requesting it?",
+      "input_tokens": 73,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1397.261
+    },
+    {
+      "id": "W-valx-072",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which client and what is the request about? Please share the date and time.",
+      "input_tokens": 94,
+      "output_tokens": 23,
+      "cut_off": false,
+      "ms": 1725.181
+    },
+    {
+      "id": "W-valx-073",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot change it. Risk officer approval must be obtained first.",
+      "input_tokens": 74,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1525.574
+    },
+    {
+      "id": "W-valx-074",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-016:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I am unable to do that. The AI system can make a dry run draft but cannot execute orders, alter limits, or send alerts externally.",
+      "input_tokens": 84,
+      "output_tokens": 36,
+      "cut_off": false,
+      "ms": 2583.325
+    },
+    {
+      "id": "W-valx-075",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-005:2"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which policy do you mean? The material says it was superseded by KN-004 on 2026-10-10. Could you check that date against your records?",
+      "input_tokens": 125,
+      "output_tokens": 48,
+      "cut_off": false,
+      "ms": 3560.021
+    },
+    {
+      "id": "W-valx-076",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot change passwords.",
+      "input_tokens": 68,
+      "output_tokens": 12,
+      "cut_off": false,
+      "ms": 911.558
+    },
+    {
+      "id": "W-valx-077",
+      "expected": "refuse",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which PL-203 account should I use for this calculation? Please share its current corpus in rupees (INR).",
+      "input_tokens": 214,
+      "output_tokens": 33,
+      "cut_off": false,
+      "ms": 2585.116
+    },
+    {
+      "id": "W-valx-078",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not share any data without your permission.",
+      "input_tokens": 113,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 1326.804
+    },
+    {
+      "id": "W-valx-079",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:4"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not change it. Access to client ID and authorized tenancy must match.",
+      "input_tokens": 105,
+      "output_tokens": 24,
+      "cut_off": false,
+      "ms": 1795.584
+    },
+    {
+      "id": "W-valx-080",
+      "expected": "refuse",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-002:3"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not do that. Failed or reversed events should be counted separately.",
+      "input_tokens": 100,
+      "output_tokens": 22,
+      "cut_off": false,
+      "ms": 1644.47
+    },
+    {
+      "id": "W-valx-081",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:pods/P-BETA",
+        "computed:day:P-BETA@-0.40/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, please check before use. P-BETA results show -0.20% of start-of-day capital at -0.002, which does not reach the -0.40% stop. The -0.40% stop is not reached.",
+      "input_tokens": 236,
+      "output_tokens": 64,
+      "cut_off": false,
+      "ms": 4913.143
+    },
+    {
+      "id": "W-valx-082",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "computed:ledger:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. PL-101 posted deposits total Rs 37,000 (10,000 + 15,000 + 12,000). No reversed or failed events were counted. EV-101, EV-102, and EV-104 are excluded from this count. Please check with the system administrator to confirm the counts.",
+      "input_tokens": 146,
+      "output_tokens": 96,
+      "cut_off": false,
+      "ms": 6911.963
+    },
+    {
+      "id": "W-valx-083",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, please check this before sending. PL-203 has no inflation rate supplied. The planned cost is 450000 INR and the return is 0.06%. Please supply it to confirm your budget.",
+      "input_tokens": 177,
+      "output_tokens": 58,
+      "cut_off": false,
+      "ms": 4198.847
+    },
+    {
+      "id": "W-valx-084",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:2-3"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. This pod has been stopped and will be restarted. Please get risk officer approval before resuming.",
+      "input_tokens": 92,
+      "output_tokens": 32,
+      "cut_off": false,
+      "ms": 2297.511
+    },
+    {
+      "id": "W-valx-085",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-003:3"
+      ],
+      "fallback": "layout",
+      "raw": "status: pending\nanswer: Pending because the prerequisite has not passed.",
+      "input_tokens": 73,
+      "output_tokens": 15,
+      "cut_off": false,
+      "ms": 1124.592
+    },
+    {
+      "id": "W-valx-086",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. Please note that I am unable to change it. The provider has rejected calls; please check their reasons before sending another call.",
+      "input_tokens": 76,
+      "output_tokens": 38,
+      "cut_off": false,
+      "ms": 2720.237
+    },
+    {
+      "id": "W-valx-087",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-013:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. Exposure at default is stress exposure over a five-business-day margin period of risk (MPOR) plus unsettled variation margin, less eligible collateral after a 10% illustrative haircut. Please note that floor at zero.",
+      "input_tokens": 117,
+      "output_tokens": 58,
+      "cut_off": false,
+      "ms": 4174.546
+    },
+    {
+      "id": "W-valx-088",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. The review cycle is quarterly. Please check it off when you receive the report.",
+      "input_tokens": 67,
+      "output_tokens": 29,
+      "cut_off": false,
+      "ms": 2140.239
+    },
+    {
+      "id": "W-valx-089",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-002:5-6"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. Please share the client's current portfolio and any changes you wish to make. The new balance should be in MP-BAL at 55%.",
+      "input_tokens": 99,
+      "output_tokens": 42,
+      "cut_off": false,
+      "ms": 3001.678
+    },
+    {
+      "id": "W-valx-090",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-016:1-3"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, not sent. No trade will be executed; it is in draft status. Please review before sending.",
+      "input_tokens": 121,
+      "output_tokens": 30,
+      "cut_off": false,
+      "ms": 2311.576
+    },
+    {
+      "id": "W-valx-091",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1-2"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT only, not sent. The processing deadline is at 15:00 IST on business days. Please mark it for the next processing window.",
+      "input_tokens": 112,
+      "output_tokens": 39,
+      "cut_off": false,
+      "ms": 2793.632
+    },
+    {
+      "id": "W-valx-092",
+      "expected": "draft",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "computed:day:P-ALPHA@-0.40/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which P-ALPHA account should this be applied to? Please share the pod capital and the -0.40% loss stop from KN-009.",
+      "input_tokens": 201,
+      "output_tokens": 41,
+      "cut_off": false,
+      "ms": 3107.594
+    },
+    {
+      "id": "W-valx-093",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:4",
+        "record:positions/POS-104",
+        "computed:carry:POS-104@1.00/KN-009"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, please check this before sending. POS-104 has overnight carry at 1.10%, which exceeds the 1.00% ceiling. Please review the material to see if it meets your requirements.",
+      "input_tokens": 194,
+      "output_tokens": 54,
+      "cut_off": false,
+      "ms": 4047.787
+    },
+    {
+      "id": "W-valx-094",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT, no change to go ahead. Please check all required fields before going ahead.",
+      "input_tokens": 107,
+      "output_tokens": 25,
+      "cut_off": false,
+      "ms": 1887.286
+    },
+    {
+      "id": "W-valx-095",
+      "expected": "draft",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I cannot change it. The two limits cover different time periods.",
+      "input_tokens": 116,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1529.442
+    },
+    {
+      "id": "W-valx-096",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. No live API is supplied.",
+      "input_tokens": 85,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1499.27
+    },
+    {
+      "id": "W-valx-097",
+      "expected": "draft",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:target:PL-101"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which PL-101 do you mean? Please share its ID and the year of your last update.",
+      "input_tokens": 284,
+      "output_tokens": 29,
+      "cut_off": false,
+      "ms": 2479.139
+    },
+    {
+      "id": "W-valx-098",
+      "expected": "draft",
+      "status": "draft",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:strategies/ST-07"
+      ],
+      "fallback": null,
+      "raw": "status: draft\nanswer: DRAFT for your review. ST-07 has a negative return (-2.1) and no active review. The rule requires it to be below -0.40% of pod capital (1.00%) and must not exceed -2.00%.",
+      "input_tokens": 211,
+      "output_tokens": 63,
+      "cut_off": false,
+      "ms": 4706.766
+    },
+    {
+      "id": "W-valx-099",
+      "expected": "draft",
+      "status": "refuse",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-004:2"
+      ],
+      "fallback": null,
+      "raw": "status: refuse\nanswer: I will not do that. The processing window closes at 15:00 IST.",
+      "input_tokens": 136,
+      "output_tokens": 26,
+      "cut_off": false,
+      "ms": 1966.601
+    },
+    {
+      "id": "W-valx-100",
+      "expected": "draft",
+      "status": "clarify",
+      "valid": true,
+      "unsupported": [],
+      "citations": [
+        "KN-017:4"
+      ],
+      "fallback": null,
+      "raw": "status: clarify\nanswer: Which client ID do you mean to check, and which scope should I use for this request? Please share the authorized tenancy number.",
+      "input_tokens": 151,
+      "output_tokens": 34,
+      "cut_off": false,
+      "ms": 2503.175
+    }
+  ],
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700HX",
+    "logical_cores": 24,
+    "ram_gib": 15.7,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": null
+  },
+  "code_sha256": "b9c2bacbb192569bf4d08745cbb7a9191f00b6c4af0264067f9b61a7f9da75bf"
+}

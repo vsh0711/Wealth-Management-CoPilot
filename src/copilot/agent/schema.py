@@ -19,18 +19,21 @@ INPUTS = {
     "get_incident": shape(incident_id=TEXT),
     "get_timeline": shape(incident_id=TEXT),
     "get_complaint": shape(complaint_id=TEXT),
+    "get_stream_events": shape(entity_id=TEXT),
 }
 OUTPUTS = {
     "get_plan": shape(plan_id=TEXT, client_id=TEXT, record=TEXT),
     "get_trading_status": shape(subject_id=TEXT, pod_id=TEXT, checks=ITEMS),
     "get_order": shape(order_id=TEXT, filled={"type": "integer", "minimum": 0}, summary=TEXT,
                        event_ids=LIST, repeated_events=LIST),
-    "list_rejected_orders": shape(orders=ITEMS),
+    "list_rejected_orders": shape(orders=ITEMS, groups=ITEMS),
     "get_incident": shape(incident_id=TEXT, severity=TEXT, summary=TEXT, status=TEXT,
                           order_ids=LIST, evidence_ids=LIST),
     "get_timeline": shape(incident_id=TEXT, entries=ITEMS, contributors=ITEMS, repeated=LIST),
     "get_complaint": shape(complaint_id=TEXT, issue=TEXT, status=TEXT, owner_team=TEXT,
                            resolution=TEXT, tenant=TEXT),
+    "get_stream_events": shape(entity_id=TEXT, total={"type": "integer", "minimum": 0},
+                               latest=ITEMS),
 }
 PAYLOADS = {
     "trade_alert": shape(status=TEXT, pod_id=TEXT, trigger_id=TEXT, triggered_at_utc=TEXT,

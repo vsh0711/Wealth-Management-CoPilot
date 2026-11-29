@@ -63,6 +63,10 @@ class Request:
                    body.get("dry_run", True))
 
 
+class Cancelled(Exception):
+    """The person asking stopped the request."""
+
+
 @dataclass(frozen=True)
 class ModelCall:
     """What every model role reports, whichever model fills it."""
@@ -96,6 +100,12 @@ class Trace:
     errors: list = field(default_factory=list)
     cache_hit: bool = False
     latency_ms: float = 0.0
+
+    watch = None  # told of each step as it starts; may raise Cancelled
+
+    def step(self, name: str, detail: str = "") -> None:
+        if self.watch is not None:
+            self.watch(name, detail)
 
     def call(self, call: ModelCall) -> None:
         self.models.append(asdict(call))

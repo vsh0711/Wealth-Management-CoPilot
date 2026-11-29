@@ -2,8 +2,146 @@
 
 Local, CPU-only fintech operations copilot. All data is synthetic.
 
-Status: environment (S0), domain core (S1), retrieval (S2), data (S3, S4) and the training harness
-(S5). No model has had a real training run yet.
+Status: complete (S0 to S15). Three small models (router, evidence judge, writer) were trained
+as V1 and V2 and V2 is served. The writer is Qwen2.5-0.5B since 29 November, when it met a rule
+fixed beforehand against SmolLM2-360M (`eval/writer_swap/summary.md`). The first run of the 50
+cases used SmolLM2: V2 passed 20 and V1 23 (`eval/cases/report.md`); a second run with Qwen and
+the later fixes passed 28 (V2) and 31 (V1); see `eval/cases/second_run/report.md` for why that is
+not an independent score. Known defects: `eval/code_review.md` and
+`eval/user_review/cross_check.md`.
+
+## Deliverables
+
+| Item | Where |
+|---|---|
+| Decision memo (4 pages) and case appendix | `docs/memo.pdf`, `docs/appendix.pdf` |
+| Diagrams A to E | `docs/diagrams/` |
+| Demo script (10 minutes) | `docs/demo_script.md` |
+| Eight result tables | `eval/csv/` (second run), `eval/csv/first_run/` |
+| 35 core and 15 stress traces | `eval/cases/second_run/traces_*.jsonl` |
+| Trained weights | separate zip, see below |
+
+Rebuild the documents (needs an installed Chrome for the PDF):
+
+```bash
+uv run python docs/build/diagrams.py
+```
+
+```bash
+uv run python docs/build/appendix.py
+```
+
+```bash
+uv run python docs/build/pdf.py
+```
+
+No account, API key or secret is needed: everything runs on this computer. `.env.example` records
+this; the application reads no environment variables.
+
+## Reproduce in four steps
+
+Run from the project folder. Everything is CPU only. Install `uv` first
+(https://docs.astral.sh/uv/getting-started/installation/).
+
+### 1. Set up
+
+```bash
+uv sync --locked
+```
+
+Download the base models and embedders at the pinned revisions (about 1.9 GB, the only step that
+needs the network; licences are in `config/models.toml`: MIT, Apache-2.0, CC-BY-4.0):
+
+```bash
+uv run python -m copilot.model_files --role embedder
+```
+
+```bash
+uv run python -m copilot.model_files --role router
+```
+
+```bash
+uv run python -m copilot.model_files --role judge
+```
+
+```bash
+uv run python -m copilot.model_files --role writer
+```
+
+Trained checkpoints are not in the repository. Put `copilot_weights.zip` (about 1.2 GB, the V1
+and V2 checkpoints of the three served models with their run logs) in the project folder, unpack
+it there and check it against the run logs:
+
+```bash
+unzip copilot_weights.zip
+```
+
+```bash
+uv run python -m copilot.weights --check
+```
+
+### 2. Smoke test
+
+```bash
+uv run python -m copilot.smoke
+```
+
+```bash
+uv run python -m copilot.retrieval.index
+```
+
+```bash
+uv run python -m copilot.engine.build --session S-ADV "What is the redemption cutoff?"
+```
+
+Then the console:
+
+```bash
+uv run python -m copilot.console
+```
+
+### 3. Train or retrain the three models
+
+A smoke run of each proves the pipeline and estimates the time:
+
+```bash
+uv run python -m copilot.training.run --role router --smoke
+```
+
+```bash
+uv run python -m copilot.training.run --role judge --smoke
+```
+
+```bash
+uv run python -m copilot.training.run --role writer --smoke
+```
+
+A full run of each role uses a new run ID (about 15, 10 and 40 minutes on the training laptops;
+longer on 8 GB machines). Details are under Training and V2 expansion below.
+
+```bash
+uv run python -m copilot.training.run --role router --run-id mine
+```
+
+```bash
+uv run python -m copilot.training.run --role judge --run-id mine
+```
+
+```bash
+uv run python -m copilot.training.run --role writer --run-id mine
+```
+
+### 4. Full 35-case evaluation (and 15 stress cases)
+
+About 40 minutes or less; give a new folder, since a finished run is never overwritten:
+
+```bash
+uv run python -m copilot.cases.run --out eval/cases/rerun
+```
+
+```bash
+uv run python -m copilot.cases.tables --cases eval/cases/rerun/results.json --out reports/csv
+```
 
 ## Retrieval
 
@@ -351,6 +489,9 @@ The scale test on generated documents and events takes several minutes:
 uv run python -m copilot.ingest.scale
 ```
 
+The app reads the stored events when asked about a stream entity ("latest events for
+ENTITY-00"), and a running app loads an updated index before its next request.
+
 Results and complexity notes: `eval/io/summary.md`.
 
 ## Evaluation on the 50 cases
@@ -369,23 +510,49 @@ overwritten, so give a new `--out` to repeat it):
 uv run python -m copilot.cases.run --out eval/cases/rerun
 ```
 
-Fill the eight result tables (`eval/csv/`) and measure tighter token limits:
+Fill the eight result tables and measure tighter token limits. `eval/csv/` holds the second
+run and `eval/csv/first_run/` the first:
 
 ```bash
-uv run python -m copilot.cases.tables
+uv run python -m copilot.cases.tables --cases eval/cases/second_run/results.json --out eval/csv
+```
+
+```bash
+uv run python -m copilot.cases.tables --out eval/csv/first_run
 ```
 
 ```bash
 uv run python -m copilot.cases.budget
 ```
 
-The report is `eval/cases/report.md`.
+The report is `eval/cases/report.md`. End-to-end measures (abstention, unsupported answers,
+groundedness, route regret) come from a saved run, as does what the cache saves:
+
+```bash
+uv run python -m copilot.cases.measures
+```
+
+```bash
+uv run python -m copilot.engine.caching_effect
+```
+
+The cost of holding one trained model at a time and switching between them:
+
+```bash
+uv run python -m copilot.engine.switching
+```
 
 Fixes tried after the first run (`config/fixes.toml`, off until chosen) are compared on a third
 practice set, after review:
 
 ```bash
 uv run python -m copilot.engine.fixes
+```
+
+The repetition and address checks, now on, were judged separately (`config/output_checks.toml`):
+
+```bash
+uv run python -m copilot.engine.output_checks
 ```
 
 ## Configuration

@@ -1,0 +1,5 @@
+# How these requests were accepted. Copied into the manifest.
+approved_by = "the coding assistant, as the user delegated"
+approved_on = 2026-11-29
+scope = "The user asked the coding assistant to handle the data for these checks. The assistant drafted the 60 requests, ran the leakage scan, reworded flagged rows and accepted them."
+author = "All requests were drafted by the coding assistant."

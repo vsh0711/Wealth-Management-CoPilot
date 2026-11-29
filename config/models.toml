@@ -5,7 +5,7 @@
 [active]
 router = "e5-small"
 judge = "msmarco-minilm"
-writer = "smollm2-360m"
+writer = "qwen2.5-0.5b"
 
 # Frozen retrieval embedders (not among the three trained models).
 # Both slots may name the same entry to use one model for every language.
@@ -56,6 +56,15 @@ licence = "apache-2.0"
 role = "writer"
 hf_id = "HuggingFaceTB/SmolLM2-360M-Instruct"
 revision = "a10cc1512eabd3dde888204e902eca88bddb4951"
+loader = "causal_lm_lora"
+licence = "apache-2.0"
+
+# The writer in use since 2026-11-29: it met config/writer_swap.toml against the model above
+# (eval/writer_swap/decision.json).
+[models."qwen2.5-0.5b"]
+role = "writer"
+hf_id = "Qwen/Qwen2.5-0.5B-Instruct"
+revision = "7ae557604adf67be50417f59c2c2f167def9a775"
 loader = "causal_lm_lora"
 licence = "apache-2.0"
 

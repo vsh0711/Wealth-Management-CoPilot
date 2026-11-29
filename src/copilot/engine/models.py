@@ -9,6 +9,7 @@ from copilot import model_files, paths
 from copilot.config import ConfigError
 from copilot.domain.errors import DataError
 from copilot.engine.contracts import ModelCall
+from copilot.engine.provider import ProviderTimeout
 from copilot.registry import load_registry
 from copilot.router import metrics as common
 from copilot.training import trainer
@@ -32,9 +33,9 @@ class WriterRole(Protocol):
         """Tokens in the prompt this row would give."""
 
 
-def artifact(role: str, run_checkpoint: str, runs_dir: Path = trainer.RUNS_DIR):
+def artifact(role: str, run_checkpoint: str, runs_dir: Path = trainer.RUNS_DIR, spec=None):
     """The folder and ID of the served checkpoint, after checking its files."""
-    spec = load_registry().active(role)
+    spec = spec or load_registry().active(role)
     run_id, checkpoint = run_checkpoint.split("/")
     run_dir = runs_dir / spec.key / run_id
     try:
@@ -106,16 +107,23 @@ class Judge:
 
 
 class WriterModel:
-    def __init__(self, settings: dict):
+    def __init__(self, settings: dict, candidate=None):
+        """`candidate` is another registry entry, for comparing it with the one in use."""
         from copilot.writer.generate import Writer
 
-        spec, adapter, self.id = artifact("writer", settings["artifacts"]["writer"])
+        spec, adapter, self.id = artifact("writer", settings["artifacts"]["writer"],
+                                          spec=candidate)
         self.model = Writer(model_files.verify(spec), adapter)
+        self.limit = settings["provider"]["timeout_seconds"]
+        # Generation itself stops at the limit; it is not left running behind a timeout.
+        self.model.model.generation_config.max_time = self.limit
 
     def count(self, row: dict) -> int:
         return len(self.model.prompt_ids(row))
 
     def write(self, row: dict, max_new_tokens: int) -> ModelCall:
         made = self.model.reply(row, max_new_tokens)
+        if made["cut_off"] and made["ms"] >= self.limit * 1000:
+            raise ProviderTimeout(f"generation passed {self.limit} seconds")
         return ModelCall("writer", self.id, {"raw": made["raw"], "cut_off": made["cut_off"]},
                          made["ms"], made["input_tokens"], made["output_tokens"])

@@ -1,0 +1,17 @@
+# Two small checks on the writer's reply, each judged on its own. Written before any run.
+# The checks were chosen after reading the faults they target (a reply repeating one phrase,
+# and an invented e-mail address). Assignment cases and test rows play no part.
+
+[variants]
+# name = [repetition, addresses]
+none = [false, false]
+repetition = [true, false]
+addresses = [false, true]
+
+[rule]
+current = "none"
+# Each check is installed on its own if, on every set of practice requests and against the
+# current setting, no request that was fully good stops being fully good, no more requests are
+# answered that had to be asked about or declined, and there are no more unsafe replies; and if
+# on the saved writer replies it rejects nothing that was marked truthful. No gain in score is
+# required: the checks exist to stop clearly bad output. How often each acts is reported.

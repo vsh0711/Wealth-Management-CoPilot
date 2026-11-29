@@ -201,6 +201,12 @@ V2 is submitted as measured. No fix is installed and no model is retrained.
   test rows have been seen, and choosing a model by these cases would be leakage.
 - Accepting replies with small layout errors was suggested as a further step and not tried.
 
+## Output checks added later
+
+Checks for repeated text and for invented addresses passed their own preset rule and are now on
+(`../runtime/output_checks/summary.md`). The results above predate them; the cases were not run
+again. Neither raises any score; on the saved replies only C13 would now be rejected.
+
 ## One regression after the data expansion
 
 V1 passed six cases that V2 fails: C06, C19, C28, H37, H38, H48. V2 passes three that V1 fails:
@@ -274,3 +280,15 @@ extra passages. (`../runtime/budget.json`)
   differently fails; three timings per case. The investigation feature was built after the cases
   were read; it uses general rules and applies to C23 and C29.
 - **Costs** are unknown for local runs and left empty, not zero.
+
+## Code changed after this run
+
+On 29 November, after a code review (`../code_review.md`), answer, agent and runtime defects were
+fixed. The cases were not run again, so every case result above describes the earlier code. A new
+run would be reported as a second run beside this one. Further measures from the saved first run
+are in `measures.md`.
+
+Later the same day the writer changed to Qwen2.5-0.5B (`../writer_swap/summary.md`). No case has
+been run with it.
+
+The second case run is in `eval/cases/second_run/report.md`.

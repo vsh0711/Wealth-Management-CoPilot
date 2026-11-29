@@ -5,11 +5,14 @@ import copy
 
 from copilot.agent import schema
 from copilot.domain.errors import DataError, DomainError
-from copilot.domain.orders import reconcile_order
+from copilot.domain.orders import group_rejections, reconcile_order
 from copilot.domain.record_text import describe_record
 from copilot.domain.risk import check_limit, utilisation_percent
 from copilot.domain.timeline import build_timeline
 from copilot.engine import computed
+from copilot.ingest.events import entity_events
+
+STREAM_LATEST = 5  # events shown from a stream
 
 
 class ToolFailure(Exception):
@@ -25,7 +28,8 @@ def plain(function):
 
 
 class Tools:
-    def __init__(self, data, sessions, documents: dict, states, through=plain, retries=0):
+    def __init__(self, data, sessions, documents: dict, states, through=plain, retries=0,
+                 events_db=None):
         """`states(session_id)` gives the documents in force that the session may read.
 
         A read that times out is tried again `retries` times; nothing else is retried.
@@ -33,6 +37,7 @@ class Tools:
         self.data, self.sessions, self.documents = data, sessions, documents
         self.states, self.through, self.retries = states, through, retries
         self.retried = 0  # reads tried again, ever
+        self.events_db = events_db  # the store that stream ingestion writes
 
     def for_comparison(self):
         """The same tools without permission checks, only to compare a stored draft with
@@ -148,7 +153,14 @@ class Tools:
                 found[(event.order_id, event.error_code)] = {
                     "order_id": event.order_id, "code": event.error_code or "(no code)",
                     "event_id": event.exchange_event_id}
-        return {"orders": [found[k] for k in sorted(found, key=str)]}
+        events = self.data.all("order_events")
+        codes = [e.error_code for e in events if e.type == "REJECT" and e.error_code]
+        meanings = computed.code_meanings(self.documents, self.states(session_id), codes)
+        groups = group_rejections(events, {code: f"{doc_id} says: {sentence}" for
+                                           code, (sentence, doc_id) in meanings.items()})
+        return {"orders": [found[k] for k in sorted(found, key=str)],
+                "groups": [{"code": g.code, "order_ids": list(g.order_ids),
+                            "meaning": g.meaning or ""} for g in groups]}
 
     def _get_incident(self, session_id, incident_id):
         incident = self._record(session_id, "incidents", incident_id, "read_operational")
@@ -176,6 +188,14 @@ class Tools:
                                   "share_percent": f"{c.share_percent:.1f}"}
                                  for c in found.contributors],
                 "repeated": [x.log_id for x in found.entries if x.log_id in repeated]}
+
+    def _get_stream_events(self, session_id, entity_id):
+        self._allow(session_id, "read_operational")
+        total, latest = (0, []) if self.events_db is None else entity_events(
+            self.events_db, entity_id, STREAM_LATEST)
+        if not total:
+            raise ToolFailure("not_found", entity_id)
+        return {"entity_id": entity_id, "total": total, "latest": latest}
 
     def _get_complaint(self, session_id, complaint_id):
         complaint, tenant = self._client_record(session_id, "complaints", complaint_id)

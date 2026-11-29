@@ -1,0 +1,44 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "human_reviewed": "True",
+    "approved_by": "user",
+    "approved_on": "2026-11-29",
+    "scope": "The user approved the 80 requests in review.md and the rule in config/holding_fixes.toml, before any variant was run.",
+    "author": "All requests were drafted by the coding assistant.",
+    "rule_sha256": "3972b85fdb31133554866ca5a5a3e353764c05eebccea157f8237cd6dfb67781"
+  },
+  "rows": 80,
+  "files": {
+    "requests.jsonl": {
+      "sha256": "b35edc90f6507c382eb333349b9f846c4e6fe1b10668679cda8ff4f8c4b4c952"
+    }
+  },
+  "counts": {
+    "half": {
+      "check": 40,
+      "tune": 40
+    },
+    "state": {
+      "abstain": 20,
+      "answered": 28,
+      "clarify": 16,
+      "draft": 10,
+      "permission_denied": 2,
+      "refuse": 4
+    },
+    "language": {
+      "en": 73,
+      "hi": 4,
+      "hl": 3
+    },
+    "session": {
+      "S-ADV": 38,
+      "S-RISK": 22,
+      "S-SRE": 18,
+      "S-VIEW": 2
+    }
+  },
+  "leakage": []
+}

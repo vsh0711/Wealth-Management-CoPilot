@@ -6,11 +6,21 @@ from dataclasses import dataclass, field
 
 from copilot.retrieval.language import detect
 from copilot.retrieval.retrievers import HybridRetriever
+from copilot.retrieval.versions import load_links
 
 WORD = re.compile(r"(?<![\w-])[A-Za-z]{5,}(?![\w-])")
-HISTORY = re.compile(r"\b(old|older|previous|earlier|former|archived|replaced|superseded|"
-                     r"history|historical|used to|back then|before|puran[aei]|pehle wala)\b|"
-                     r"पुरान|पहले वाल", re.IGNORECASE)
+# Words that alone ask about old rules; "old", "previous" and "before" are everyday words, so
+# they count only beside a word for a rule or a change.
+RULE = r"(rules?|polic\w*|versions?|runbooks?|documents?|limits?|cut-?offs?|procedures?|" \
+       r"guidance|thresholds?|scopes?|sequence)"
+HISTORY = re.compile(
+    r"\b(archived|replaced|superseded|history|historical|used to|back then|previously|"
+    r"puran[aei]|pehle wala)\b|"
+    r"\bbetween\b[^.?!]{0,60}?\b(releases|versions)\b|"
+    rf"\b(old|older|previous|earlier|former)\b[^.?!]{{0,30}}?\b{RULE}\b|"
+    r"\b(was|were)\b[^.?!]{0,60}?\b(earlier|before)\b|"
+    rf"\bbefore\b[^.?!]{{0,30}}?\b(chang\w+|updat\w+|revis\w+|new {RULE})\b|"
+    r"पुरान|पहले वाल", re.IGNORECASE)
 EXACT = re.compile(r"\b(KN-\d{3}|ERR-\d+|EX-[A-Z0-9]+|[A-Z]+-HARD)\b")
 
 
@@ -84,9 +94,18 @@ class Evidence:
     def __init__(self, keyword, hybrid, judge, rules, settings: dict, synonyms: dict):
         self.keyword, self.hybrid, self.judge, self.rules = keyword, hybrid, judge, rules
         self.settings, self.synonyms = settings, synonyms
-        self.vocabulary = {w.lower() for c in keyword.index.chunks.values()
+        self._words()
+
+    def _words(self) -> None:
+        self.vocabulary = {w.lower() for c in self.keyword.index.chunks.values()
                            for w in WORD.findall(f"{c.title} {c.text}")}
-        self.vocabulary |= {w for w in synonyms if w.isascii()}
+        self.vocabulary |= {w for w in self.synonyms if w.isascii()}
+
+    def use(self, index) -> None:
+        """Serve a newly loaded index."""
+        for retriever in (self.keyword, self.hybrid):
+            retriever.index, retriever.links = index, load_links(index.documents)
+        self._words()
 
     def plan(self, query: str) -> tuple[str, str, str]:
         """The cheapest retriever that fits: (retriever, mode, reason)."""
@@ -102,6 +121,7 @@ class Evidence:
         found = Found()
         asked = correct(query, self.vocabulary)
         for round_number in range(1, self.settings["rounds"] + 1):
+            trace.step(f"search round {round_number}", name)
             retriever = self.keyword if name == "R1" else self.hybrid
             result = retriever.search(asked, session_id, reference_date,
                                       self.settings["top_k"], mode)

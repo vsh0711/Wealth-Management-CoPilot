@@ -1,0 +1,7 @@
+# Who reviewed the comparison questions. Copied into the manifest.
+human_reviewed = true
+approved_by = "user"
+approved_on = 2026-11-29
+scope = "The user approved the 80 requests in review.md and the keep-or-drop rule in config/writer_swap.toml, before any training of the candidate."
+author = "All requests were drafted by the coding assistant."
+rule_sha256 = "054ab7afb27e29aad619fe44b3e317ed21e2c6d4e524c67bbc6c8324a8a58721"

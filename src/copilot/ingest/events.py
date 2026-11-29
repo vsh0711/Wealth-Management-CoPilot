@@ -198,6 +198,25 @@ def _lines(handle, limit: int, digest):
         yield None, size
 
 
+def entity_events(path: Path, entity_id: str, latest: int) -> tuple[int, list[dict]]:
+    """How many stored events an entity has, and the latest of them in replay order.
+
+    Opened read-only: asking never creates or changes the store."""
+    if not Path(path).is_file():
+        return 0, []
+    db = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro", uri=True)
+    try:
+        total = db.execute("SELECT COUNT(*) FROM events WHERE entity_id = ?",
+                           (entity_id,)).fetchone()[0]
+        rows = db.execute(
+            "SELECT event_id, occurred_at, event_type FROM events WHERE entity_id = ? "
+            "ORDER BY occurred_at DESC, event_id DESC LIMIT ?", (entity_id, latest)).fetchall()
+    finally:
+        db.close()
+    return total, [{"event_id": e, "occurred_at_utc": at, "event_type": kind}
+                   for e, at, kind in reversed(rows)]
+
+
 def replay(db: sqlite3.Connection):
     """Stored events in the order to apply them: event time, then event ID."""
     yield from db.execute("SELECT event_id, occurred_at, entity_id, event_type, payload "

@@ -55,7 +55,8 @@ def choose(results: dict, rule: dict) -> dict:
 
 def run_variant(parts, rows: list[dict], variant: list) -> list[dict]:
     settings = copy.deepcopy(parts.settings)
-    settings["fixes"] = dict(zip(("code_answer", "hold_back", "contradiction"), variant))
+    settings["fixes"] = {**settings["fixes"],
+                         **dict(zip(("code_answer", "hold_back", "contradiction"), variant))}
     engine = evaluate.build_engine(parts, settings)
     items = []
     for row in rows:

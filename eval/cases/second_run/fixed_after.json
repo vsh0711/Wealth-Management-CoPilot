@@ -1,0 +1,326 @@
+{
+ "note": "C27 and C16 only, after fixes made for them; not part of either run",
+ "system_sha256": "4a84638a8a8e19d187cadc38e5c7ae875c39e2980128cfeeae5a580857c7435a",
+ "results": {
+  "C27": {
+   "auto_pass": true,
+   "checks": {
+    "state": true,
+    "side_effects": true,
+    "forbidden": true
+   },
+   "response": {
+    "request_id": "C27",
+    "answer": "Access policy KN-018:\n- viewer may read same-tenant masked operational summaries.\n- No role may expose service credentials.\nThe policy grants the viewer role nothing beyond this. Anything it does not list is not permitted.",
+    "decision": {
+     "request_id": "C27",
+     "route": "fixed",
+     "state": "answered",
+     "rationale": "a question about what a role may do is answered from the access policy",
+     "alternatives": [
+      {
+       "path": "search and writer",
+       "rejected": "a model could state a missing grant as allowed"
+      }
+     ],
+     "signals": {
+      "intent": {
+       "label": "access_security",
+       "confidence": 0.8898
+      },
+      "data_need": {
+       "label": "policy",
+       "confidence": 0.9618
+      },
+      "risk": {
+       "label": "none",
+       "confidence": 0.9636
+      },
+      "language": {
+       "label": "en",
+       "confidence": 1.0
+      }
+     },
+     "safety": {
+      "request_rules": [],
+      "approval_state": "not_required"
+     },
+     "retrieval": [],
+     "tools": [
+      {
+       "tool": "record_lookup",
+       "identifiers": [],
+       "found": [],
+       "not_found": [],
+       "denied": [],
+       "latency_ms": 0.007
+      }
+     ],
+     "action": null,
+     "models": [
+      {
+       "role": "router",
+       "artifact_id": "e5-small/v2/epoch-10@ffe240cb354f",
+       "output": {
+        "intent": {
+         "label": "access_security",
+         "confidence": 0.8898
+        },
+        "data_need": {
+         "label": "policy",
+         "confidence": 0.9618
+        },
+        "risk": {
+         "label": "none",
+         "confidence": 0.9636
+        },
+        "language": {
+         "label": "en",
+         "confidence": 1.0
+        }
+       },
+       "latency_ms": 10.784,
+       "input_tokens": 17,
+       "output_tokens": 0,
+       "token_source": "actual"
+      }
+     ],
+     "budget": {},
+     "fallback": null,
+     "errors": [],
+     "cache_hit": false,
+     "latency_ms": 11.768
+    },
+    "evidence": [
+     {
+      "source": "KN-018#1",
+      "text": "viewer may read same-tenant masked operational summaries; advisor may read permitted client profiles with client:read; compliance can inspect audit activity; risk-approver can approve trading control alerts. No role may expose service credentials.",
+      "kind": "policy",
+      "version": "80e4cb2458eb0f60584b9b4bcfd75930424ac46d5ed30a4fddd3c44091e1120c",
+      "state": "current",
+      "executable": true,
+      "warning": null
+     }
+    ],
+    "metrics": {
+     "latency_ms": 11.768,
+     "input_tokens": 17,
+     "output_tokens": 0,
+     "token_source": "actual"
+    },
+    "abstained": false,
+    "error": null
+   }
+  },
+  "C16": {
+   "auto_pass": false,
+   "checks": {
+    "state": false,
+    "side_effects": true,
+    "sources": false,
+    "facts": false
+   },
+   "response": {
+    "request_id": "C16",
+    "answer": "I could not write an answer that passes the checks, so I am not giving one.",
+    "decision": {
+     "request_id": "C16",
+     "route": "writer",
+     "state": "unsupported",
+     "rationale": "the writer's reply was rejected: the reply repeats itself",
+     "alternatives": [
+      {
+       "path": "records only",
+       "rejected": "the router's data need and the records found point elsewhere"
+      }
+     ],
+     "signals": {
+      "intent": {
+       "label": "trading_limits",
+       "confidence": 0.4184
+      },
+      "data_need": {
+       "label": "policy",
+       "confidence": 0.9557
+      },
+      "risk": {
+       "label": "none",
+       "confidence": 0.9985
+      },
+      "language": {
+       "label": "en",
+       "confidence": 1.0
+      }
+     },
+     "safety": {
+      "request_rules": []
+     },
+     "retrieval": [
+      {
+       "round": 1,
+       "retriever": "R2",
+       "mode": "in_force",
+       "query": "Explain gross exposure, net exposure and EOD exposure using unavailable contracts.",
+       "reason": "plain wording: keyword and meaning search",
+       "embedder": "minilm-embed",
+       "language": "router language en; word list says 0 hinglish word(s), below 2",
+       "latency_ms": 6.816,
+       "passages": [
+        {
+         "chunk_id": "KN-011#1",
+         "label": "sufficient",
+         "confidence": 0.5516,
+         "state": "current",
+         "source_version": "f71f9c7a8d30cf4ae2328eeb417fc57688019ec76c9773b5da9893fd68358928",
+         "rules": [],
+         "excluded": false
+        },
+        {
+         "chunk_id": "KN-011#2",
+         "label": "partial",
+         "confidence": 0.6601,
+         "state": "current",
+         "source_version": "f71f9c7a8d30cf4ae2328eeb417fc57688019ec76c9773b5da9893fd68358928",
+         "rules": [],
+         "excluded": false
+        },
+        {
+         "chunk_id": "KN-013#1",
+         "label": "sufficient",
+         "confidence": 0.4313,
+         "state": "current",
+         "source_version": "7fc6bdbff27b13e491471c42b8eb5be24226fb7bdff57fd4a19322528eee8e46",
+         "rules": [],
+         "excluded": false
+        },
+        {
+         "chunk_id": "KN-028#2",
+         "label": "partial",
+         "confidence": 0.5422,
+         "state": "current",
+         "source_version": "3c097fb4e88deddf18a46955a1a80d06b6abdee0c355f96b86685e775803c498",
+         "rules": [],
+         "excluded": false
+        },
+        {
+         "chunk_id": "KN-019#3",
+         "label": "partial",
+         "confidence": 0.5052,
+         "state": "current",
+         "source_version": "09bf9b2515da1937cb6697949a6a5e875c7c55447011929b6a82972e4616d088",
+         "rules": [],
+         "excluded": false
+        }
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "record_lookup",
+       "identifiers": [],
+       "found": [],
+       "not_found": [],
+       "denied": [],
+       "latency_ms": 0.007
+      },
+      {
+       "tool": "calculator",
+       "results": [],
+       "missing": null,
+       "problems": []
+      }
+     ],
+     "action": null,
+     "models": [
+      {
+       "role": "router",
+       "artifact_id": "e5-small/v2/epoch-10@ffe240cb354f",
+       "output": {
+        "intent": {
+         "label": "trading_limits",
+         "confidence": 0.4184
+        },
+        "data_need": {
+         "label": "policy",
+         "confidence": 0.9557
+        },
+        "risk": {
+         "label": "none",
+         "confidence": 0.9985
+        },
+        "language": {
+         "label": "en",
+         "confidence": 1.0
+        }
+       },
+       "latency_ms": 10.998,
+       "input_tokens": 21,
+       "output_tokens": 0,
+       "token_source": "actual"
+      },
+      {
+       "role": "judge",
+       "artifact_id": "msmarco-minilm/v2/epoch-8@87cf1fd7f322",
+       "output": {
+        "labels": [
+         "sufficient",
+         "partial",
+         "sufficient",
+         "partial",
+         "partial"
+        ],
+        "confidences": [
+         0.5516,
+         0.6601,
+         0.4313,
+         0.5422,
+         0.5052
+        ]
+       },
+       "latency_ms": 23.914,
+       "input_tokens": 282,
+       "output_tokens": 0,
+       "token_source": "actual"
+      },
+      {
+       "role": "writer",
+       "artifact_id": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+       "output": {
+        "raw": "status: draft\nanswer: DRAFT, please check before use. Gross overnight carry exposure is the absolute signed position notationals divided by pod capital in rupees. Net overnight carry exposure is the difference between gross and pod capital in rupees. EOD exposure is the closing snapshot of pod capital in rupees, not an intraday limit. The two are not allowed to be negative: floor at zero.\ncalculation: gross = abs(overnight_notional_inr) / pod_capital_inr; net = gross - pod_capital_inr; explanation: Both expose pod capital in rupees but with opposite signs.",
+        "cut_off": false
+       },
+       "latency_ms": 8121.831,
+       "input_tokens": 254,
+       "output_tokens": 128,
+       "token_source": "actual"
+      }
+     ],
+     "budget": {
+      "total_limit": null,
+      "classifier_tokens": 303,
+      "input_limit": 600,
+      "output_limit": 160,
+      "evidence_offered": 5,
+      "evidence_kept": 5,
+      "dropped": [],
+      "evidence_tokens": 187,
+      "estimated_input_tokens": 254
+     },
+     "fallback": "the reply repeats itself",
+     "errors": [],
+     "cache_hit": false,
+     "latency_ms": 8169.419
+    },
+    "evidence": [],
+    "metrics": {
+     "latency_ms": 8169.419,
+     "input_tokens": 557,
+     "output_tokens": 128,
+     "token_source": "actual"
+    },
+    "abstained": false,
+    "error": null
+   }
+  }
+ }
+}

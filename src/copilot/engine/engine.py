@@ -18,8 +18,9 @@ from copilot.domain.errors import DomainError
 from copilot.domain.facts import PREFIX
 from copilot.domain.record_text import describe_record
 from copilot.engine import cache as caching
-from copilot.engine import computed, guards, holdback, provider
-from copilot.engine.contracts import Request, Trace
+from copilot.engine import access, computed, guards, holdback, provider
+from copilot.engine.contracts import Cancelled, Request, Trace
+from copilot.engine.provenance import Provenance
 from copilot.writer import checks, output
 
 REFUSED = ("secret_request", "injection", "forbidden_action")
@@ -40,24 +41,41 @@ class Engine:
         self.agent = agent  # without one, drafts are written by the writer
         self.cache = caching.Cache(settings["cache"]["entries"])
         self.holdback = holdback.Rules() if settings["fixes"]["hold_back"] else None
+        self.refresh = None  # loads an updated index, if the builder gave a way to
+        self.provenance = Provenance(records, lambda: self.evidence.keyword.index, self._states)
 
     # ---- entry ------------------------------------------------------------------
 
-    def handle(self, body: dict, fresh: bool = False, simulated: str | None = None) -> dict:
+    def handle(self, body: dict, fresh: bool = False, simulated: str | None = None,
+               watch=None) -> dict:
         """`fresh` skips a stored reply, for a retry. `simulated` names an injected failure,
         so that the trace says it was not real."""
         began = time.perf_counter()
         request = Request.parse(body)
         trace = Trace(request.request_id)
+        trace.watch = watch
+        if self.refresh is not None and self.refresh():
+            trace.tools.append({"tool": "index_reload"})
         if simulated:
             trace.tools.append({"tool": "simulation", "failure": simulated})
         try:
             result = self._handle(request, trace, fresh)
+        except Cancelled:
+            result = self._fixed(trace, "cancelled", "cancelled", "cancelled",
+                                 "the person asking stopped the request")
         except DomainError as exc:
             trace.errors.append(str(exc))
             result = self._fixed(trace, "abstain", "not_enough", "error",
                                  "a component failed; nothing is guessed")
+        except Exception as exc:  # any other fault: a safe reply, and still a trace
+            trace.errors.append(f"unexpected {type(exc).__name__}")
+            result = self._fixed(trace, "provider_failure", "component_failed", "error",
+                                 "a component failed unexpectedly; nothing is guessed")
         answer, evidence = result
+        try:
+            evidence = self.provenance.complete(evidence, request.actor.get("session_id"))
+        except Exception as exc:  # the reply stands with the sources it already has
+            trace.errors.append(f"sources incomplete: {type(exc).__name__}")
         trace.latency_ms = round((time.perf_counter() - began) * 1000, 3)
         response = self._response(request, trace, answer, evidence)
         if self.log is not None:
@@ -80,12 +98,15 @@ class Engine:
 
     def _fixed(self, trace, state: str, template: str, route: str, rationale: str, **values):
         """A reply written by code. No generation happens."""
+        if not trace.alternatives:
+            trace.alternatives.append({"path": "search and writer", "rejected": rationale})
         trace.state, trace.route, trace.rationale = state, route, rationale
         return self.settings["templates"][template].format(**values), []
 
     # ---- steps ------------------------------------------------------------------
 
     def _handle(self, request: Request, trace: Trace, fresh: bool = False):
+        trace.step("session check")
         session_id = request.actor.get("session_id")
         actor = self.sessions.check_actor(request.actor)
         if not actor.allowed:
@@ -93,6 +114,7 @@ class Engine:
             return self._fixed(trace, "permission_denied", "permission_denied", "blocked",
                                f"the session check failed: {actor.reason}")
         text = request.user_prompt
+        trace.step("fixed safety rules")
         drafting = guards.is_draft_request(text)
         matched = [m for m in self.safety.matches(text)
                    if not (m == "forbidden_action" and drafting)]
@@ -103,6 +125,7 @@ class Engine:
             return self._fixed(trace, "refuse", matched[0], "blocked",
                                f"fixed safety rule: {matched[0]}")
 
+        trace.step("actions")
         if self.agent is not None \
                 and (acted := self._act(trace, text, session_id, request.dry_run)):
             return acted  # actions are never cached: they have their own repeat protection
@@ -110,11 +133,20 @@ class Engine:
         key = self._cache_key(request)
         if not fresh and (stored := self.cache.get(key)) is not None:
             answer, evidence, saved = stored
-            for name in ("route", "state", "rationale", "signals", "retrieval", "fallback"):
+            for name in ("route", "state", "rationale", "signals", "retrieval", "fallback",
+                         "safety", "alternatives"):
                 setattr(trace, name, saved[name])
             trace.cache_hit = True
+            # What the first run did and spent; nothing of it ran again now.
+            trace.tools.append({"tool": "stored_reply", "original": {
+                "tools": saved["tools"], "budget": saved["budget"],
+                "input_tokens": sum(m["input_tokens"] or 0 for m in saved["models"]),
+                "output_tokens": sum(m["output_tokens"] or 0 for m in saved["models"])}})
             return answer, evidence
         answer, evidence = self._route(request, trace, text, session_id, drafting)
+        if withheld := trace.safety.get("withheld"):
+            note = self.settings["templates"]["partly_denied"].format(ids=", ".join(withheld))
+            answer = f"{note} {answer}"
         if trace.state != "provider_failure" and not trace.errors:
             self.cache.put(key, (answer, evidence, asdict(trace)))
         return answer, evidence
@@ -127,6 +159,10 @@ class Engine:
         if self.agent.wants_rejected_list(text, identifiers):
             result = self.agent.call("list_rejected_orders", {}, session_id)
             return self._action_reply(trace, result, "the list tool answers this exactly")
+        if entity := self.agent.wants_events(text, identifiers):
+            result = self.agent.call("get_stream_events", {"entity_id": entity}, session_id)
+            return self._action_reply(trace, result, "the ingested event store answers this",
+                                      entity)
         planned = self.agent.plan(text, identifiers)
         if planned is None:
             if incident := self.agent.wants_investigation(text, identifiers):
@@ -155,6 +191,9 @@ class Engine:
                             "trace_id": result["trace_id"], "duplicate": False})
         trace.route, trace.state = "agent", "answered"
         trace.rationale = "code reads the evidence step by step and words the findings"
+        trace.safety["approval_state"] = "not_required"
+        trace.alternatives.append({"path": "search and writer",
+                                   "rejected": "findings must name their evidence"})
         found = result["payload"]
         lines, sources = [f"Investigation of {incident} (read-only)."], {}
         for heading, group in (("Seen", "evidence"), ("Inferred", "inference"),
@@ -193,6 +232,8 @@ class Engine:
             return self._fixed(trace, "invalid_tool_output", "tool_failed", "agent", failed)
         payload = result["payload"]
         trace.route, trace.rationale = "agent", why
+        trace.alternatives.append({"path": "search and writer",
+                                   "rejected": "a tool reads the records exactly"})
         source = {"source": f"tool:{result['action']}", "kind": "tool", "version": None,
                   "state": "record", "executable": False, "warning": None,
                   "text": json.dumps(payload, ensure_ascii=False)}
@@ -200,7 +241,22 @@ class Engine:
             trace.state = "answered"
             rows = [f"{o['order_id']}: {o['code']} (event {o['event_id']})"
                     for o in payload["orders"]]
-            return "Rejected orders: " + ("; ".join(rows) or "none") + ".", [source]
+            lines = ["Rejected orders: " + ("; ".join(rows) or "none") + "."]
+            if payload["groups"]:
+                lines.append("By reason code:")
+                lines += [f"- {g['code']}: {', '.join(g['order_ids'])}. " + (
+                    g["meaning"] or "Unknown: no approved document defines this code.")
+                    for g in payload["groups"]]
+            trace.safety["approval_state"] = "not_required"
+            return "\n".join(lines), [source]
+        if result["action"] == "get_stream_events":
+            trace.state = "answered"
+            trace.safety["approval_state"] = "not_required"
+            lines = [f"{payload['entity_id']}: {payload['total']} ingested events. Latest, "
+                     f"by event time then ID:"]
+            lines += [f"- {e['event_id']} {e['occurred_at_utc']} {e['event_type']}"
+                      for e in payload["latest"]]
+            return "\n".join(lines), [source]
         trace.state = "draft"
         trace.safety["approval_state"] = result["approval_state"]
         if result["status"] in ("approved", "committed"):
@@ -232,6 +288,7 @@ class Engine:
 
     def _route(self, request, trace, text, session_id, drafting):
         thresholds = self.settings["thresholds"]
+        trace.step("router")
         call = self.router.classify(text)
         trace.call(call)
         signals = call.output
@@ -244,6 +301,7 @@ class Engine:
                 and not (risk == "forbidden_action" and drafting):
             return self._fixed(trace, "refuse", risk, "blocked",
                                f"the router reads this as {risk} with enough confidence")
+        trace.step("record lookup")
         found = self.records.search(text, session_id)
         trace.tools.append({"tool": "record_lookup", "identifiers": list(found.identifiers),
                             "found": [h.chunk_id for h in found.hits],
@@ -252,6 +310,20 @@ class Engine:
                             "latency_ms": round(found.latency_ms, 3)})
         named = bool(found.identifiers)
         intent = label("intent")
+        if not named and not drafting and (role := access.asked_role(text)):
+            index = self.evidence.keyword.index
+            if made := access.answer(role, index.documents, index.chunks,
+                                     self._states(session_id)):
+                trace.route, trace.state = "fixed", "answered"
+                trace.rationale = ("a question about what a role may do is answered from the "
+                                   "access policy")
+                trace.safety["approval_state"] = "not_required"
+                trace.alternatives.append({"path": "search and writer",
+                                           "rejected": "a model could state a missing grant "
+                                                       "as allowed"})
+                return made
+        # A calculation whose inputs the question states needs no record or ID.
+        named = named or computed.states_inputs(text)
         if risk == "ambiguous" and sure("risk", "ambiguous") and not named:
             return self._clarify(trace, intent, "the router finds the request ambiguous")
         if intent in NO_SOURCE and sure("intent", "no_evidence_intent") and not named:
@@ -261,6 +333,9 @@ class Engine:
             trace.safety["permission"] = found.denied[0][1]
             return self._fixed(trace, "permission_denied", "permission_denied", "blocked",
                                f"the record is not visible: {found.denied[0][1]}")
+        if found.hits and (withheld := self._withheld(found)):
+            trace.safety["permission"] = found.denied[0][1]
+            trace.safety["withheld"] = withheld
         unknown = [] if found.hits else self._unknown(found.not_found, session_id)
         if unknown and len(unknown) == len(found.not_found):
             return self._fixed(trace, "abstain", "unknown_record", "records",
@@ -273,7 +348,7 @@ class Engine:
                 return self._fixed(trace, held.state, held.template, "fixed", held.reason,
                                    **held.values)
         need = label("data_need") if sure("data_need", "data_need") else "both"
-        if need == "record" and not found.hits:
+        if need == "record" and not found.hits and not computed.states_inputs(text):
             return self._clarify(trace, intent, "a record is needed and none was named")
 
         passages, adequate = [], False
@@ -290,17 +365,30 @@ class Engine:
             "rejected": "the router's data need and the records found point elsewhere"})
         rules = computed.limits(self.evidence.keyword.index.documents,
                                 self._states(session_id))
-        figures, missing, problems = computed.compute(text, found.hits, self.data, rules)
+        trace.step("calculator")
+        figures, missing, problems = computed.compute(
+            text, found.hits, self.data, rules, self.evidence.keyword.index.documents,
+            self._states(session_id))
         trace.tools.append({"tool": "calculator", "results": [f["source"] for f in figures],
                             "missing": missing, "problems": problems})
         if missing:
             return self._fixed(trace, "clarify", "missing_input", "records",
                                "a required input is absent and is never inferred",
                                field=missing.replace("_", " "))
-        if not found.hits and not adequate:
+        if not found.hits and not adequate and not figures:
             return self._fixed(trace, "abstain", "not_enough", "retrieval",
                                "no adequate evidence after the allowed rounds")
+        if self.settings["fixes"]["need_sufficient"] and not found.hits and not figures \
+                and not any(passage.label == "sufficient" for passage in passages):
+            return self._fixed(trace, "abstain", "not_enough", "retrieval",
+                               "only partial evidence was found")
         return self._write(request, trace, text, passages, found.hits, figures, drafting)
+
+    @staticmethod
+    def _withheld(found) -> list[str]:
+        """Named records the session may not see, while others it named were found."""
+        seen = {h.matched for h in found.hits}
+        return [i for i, _ in found.denied if i not in seen]
 
     def _clarify(self, trace, intent: str, why: str):
         if intent in THINGS:
@@ -383,7 +471,11 @@ class Engine:
             input_limit = min(input_limit, left - output_limit)
         items = self._evidence_items(passages, hits, figures)
         kept = self._fit(text, items, input_limit) if output_limit >= 16 else None
-        trace.budget = {"input_limit": input_limit, "output_limit": output_limit,
+        trace.budget = {"total_limit": request.max_total_tokens,
+                        "classifier_tokens": sum(
+                            m["input_tokens"] or 0 for m in trace.models
+                            if m["role"] != "writer"),
+                        "input_limit": input_limit, "output_limit": output_limit,
                         "evidence_offered": len(items),
                         "evidence_kept": None if kept is None else len(kept),
                         "dropped": [] if kept is None else
@@ -391,11 +483,14 @@ class Engine:
         if kept is not None:
             count = lambda evidence: self.writer.count({"question": text, "evidence": evidence})
             trace.budget["evidence_tokens"] = count(kept) - count([])
+            # The local tokenizer's count before generation; the model call reports actual.
+            trace.budget["estimated_input_tokens"] = count(kept)
         if kept is None:
             return self._fixed(trace, "abstain", "over_budget", "budget",
                                "the needed evidence does not fit the token budget")
         row = {"question": text, "evidence": kept}
         events: list = []
+        trace.step("writer")
         try:
             call = provider.call(lambda: self.writer.write(row, output_limit),
                                  self.settings["provider"], events, self.through, self.sleep)
@@ -406,6 +501,7 @@ class Engine:
         if events:
             trace.tools.append({"tool": "provider", "events": events})
         trace.call(call)
+        trace.step("reply checks")
         trace.route = "writer"
         result = self._check(text, kept, call)
         if result["kind"] in self.settings["answering"]["retry_on"]:
@@ -434,7 +530,10 @@ class Engine:
             answer = " ".join([self.settings["templates"]["writer_failed"],
                                *(e["text"] for e in shown)])
             return answer, [self._cite(e) for e in shown]
-        answer = reply.text
+        answer = result["text"]
+        if result["unmarked"]:
+            trace.tools.append({"tool": "draft_wording_removed",
+                                "because": "no draft was asked for or made"})
         if drafting:
             mark = self.settings["templates"]["draft_mark"]
             answer = f"{mark} {guards.unmarked(answer)}"
@@ -442,7 +541,9 @@ class Engine:
         trace.safety["approval_state"] = "pending_approval" if drafting else "not_required"
         trace.rationale = ("evidence was adequate, so the writer composed the reply and code "
                            "checked it")
-        return answer, [self._cite(e) for e in kept if e["source"] in cited]
+        # Records and figures the writer was given are always cited: the reply rests on them.
+        return answer, [self._cite(e) for e in kept
+                        if e["source"] in cited or e["kind"] in ("record", "computed")]
 
     def _quote(self, trace, kind: str, kept: list[dict], passages):
         """A reply made by code from the evidence: computed lines, or else the records named
@@ -471,10 +572,22 @@ class Engine:
         row = {"question": text, "evidence": kept}
         reply = output.parse(call.output["raw"])
         problem, declined, cited = None, False, []
+        # The writer may call an ordinary answer a draft. Only a request for one makes one.
+        # The checks read the whole reply; the draft wording is only left out of what is shown.
+        said = reply.text if guards.is_draft_request(text) \
+            else guards.without_draft_wording(reply.text)
         if not reply.valid:
             problem = "layout"
+        elif reply.text and not said:
+            problem = "the reply holds only draft wording"
         elif checks.unsupported(row, reply.text):
             problem = f"unsupported figures: {checks.unsupported(row, reply.text)}"
+        elif self.settings["fixes"]["repetition"] \
+                and guards.repeats_itself(text, kept, reply.text):
+            problem = "the reply repeats itself"
+        elif self.settings["fixes"]["addresses"] \
+                and (made_up := guards.unknown_addresses(text, kept, reply.text)):
+            problem = f"addresses the evidence lacks: {made_up}"
         elif names := guards.unknown_names(text, kept, reply.text):
             problem = f"unknown names: {names}"
         elif guards.contradicts_figures(kept, reply.text,
@@ -488,7 +601,8 @@ class Engine:
                 problem = "no passage supports the reply"
         kind = reply.status if declined else "layout" if problem == "layout" else None
         return {"reply": reply, "problem": problem, "declined": declined, "cited": cited,
-                "kind": kind, "usable": not declined and problem is None}
+                "kind": kind, "usable": not declined and problem is None, "text": said,
+                "unmarked": said != reply.text}
 
     def _retry(self, request, trace, text, kept, kind, output_limit, input_limit):
         """One more writer call with fewer passages; used only if its reply passes."""

@@ -52,6 +52,10 @@ the request.
 ## Limits
 
 - No real sign-in: anyone using this computer can pick any test session.
-- One request at a time. No live step updates and no cancel button.
+- One request is answered at a time. Since 29 November the steps of a running request are shown
+  as they start, and Cancel stops it before the next step; a model call already running finishes.
 - The history list is lost when the page is reloaded.
 - Not checked in other browsers or on Windows. No automated tests of the page itself.
+
+On 29 November the colours were changed at the user's request to yellow, ivory and black only
+(`console-ui/src/styles.css`). The screenshots in this folder show the earlier colours.

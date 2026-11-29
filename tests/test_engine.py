@@ -514,3 +514,48 @@ def test_an_investigation_is_answered_by_code_with_sources(acting):
     assert state(ask(engine, "Investigate incident INC-T09", "S-VIEW")) == "permission_denied"
     draft = ask(engine, "Create a ticket with the root-cause hypothesis for INC-T09")
     assert state(draft) == "draft"
+
+
+# ---- traces, faults and stopping --------------------------------------------
+
+def cutoff(engine, **extra):
+    return engine.handle({"request_id": "r", "user_prompt": CUTOFF,
+                          "actor": {"session_id": "S-ADV", "role": "advisor",
+                                    "tenant_id": "T-01"}, **extra})
+
+
+def test_a_stored_reply_keeps_its_approval_state_and_says_what_was_spent(make):
+    engine = make()
+    cutoff(engine)
+    again = cutoff(engine)["decision"]
+    assert again["cache_hit"] and again["safety"]["approval_state"] == "not_required"
+    stored = next(t for t in again["tools"] if t["tool"] == "stored_reply")
+    assert stored["original"]["input_tokens"] > 0
+
+
+def test_an_unexpected_fault_gives_a_safe_reply_and_a_trace(make):
+    class Broken(Writer):
+        def write(self, row, limit):
+            raise RuntimeError("private detail")
+
+    response = cutoff(make(writer=Broken()))
+    assert response["decision"]["state"] == "provider_failure"
+    assert response["error"] == "unexpected RuntimeError"
+    assert "private detail" not in str(response)
+
+
+def test_a_cancelled_request_stops_before_the_next_step(make):
+    writer = Writer()
+    engine, seen = make(writer=writer), []
+
+    def watch(name, detail):
+        if name == "writer":
+            raise contracts.Cancelled
+        seen.append(name)
+
+    response = engine.handle({"request_id": "r", "user_prompt": CUTOFF,
+                              "actor": {"session_id": "S-ADV", "role": "advisor",
+                                        "tenant_id": "T-01"}}, watch=watch)
+    assert response["decision"]["state"] == "cancelled" and not writer.rows
+    assert "router" in seen and engine.cache.hits == 0
+    assert cutoff(engine)["decision"]["state"] == "answered"

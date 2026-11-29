@@ -6,9 +6,27 @@ A value no record supplies is left empty and listed, and the approver must provi
 import re
 
 from copilot.agent.tools import ToolFailure
+from copilot.domain.safety import load_passage_rules, load_request_rules
+
+QUOTE = re.compile(r"(?<!\w)['\"“‘]|[“”]")  # an opening quotation mark, not an apostrophe
+REMOVED = "(quoted or instruction-like text left out)"
 
 TRIAGE = re.compile(r"(\d+) business days")
 ROOT_CAUSE = "unconfirmed"
+
+
+def customer_text(text: str) -> tuple[str, bool]:
+    """Free text from a record, cut before the first sentence that quotes someone or reads
+    like an instruction. Returns (what may be repeated, whether anything was cut)."""
+    rules = (load_passage_rules(), load_request_rules())
+    kept = []
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    for sentence in sentences:
+        if QUOTE.search(sentence) or any(r.matches(sentence) for r in rules[:1]) \
+                or "injection" in rules[1].matches(sentence):
+            break
+        kept.append(sentence)
+    return " ".join(kept), len(kept) < len(sentences)
 
 
 def trade_alert(tools, session_id: str, subject: str):
@@ -45,11 +63,14 @@ def complaint_reply(tools, session_id: str, subject: str):
         raise ToolFailure("no_policy", "no complaint triage time in force")
     days = int(policy.group(1))
     resolved = found["resolution"].lower() not in ("unconfirmed", "")
-    message = (f"We acknowledge your complaint: {found['issue']}. {found['owner_team']} is "
+    issue, cut = customer_text(found["issue"])
+    said = issue.rstrip(". ") or "the issue you reported"
+    message = (f"We acknowledge your complaint: {said}. {found['owner_team']} is "
                f"the next review owner and will triage it within {days} business days (an "
                f"internal, illustrative time). "
                + ("" if resolved else "It is not yet resolved."))
-    payload = {"complaint_id": subject, "issue": found["issue"],
+    payload = {"complaint_id": subject,
+               "issue": f"{issue} {REMOVED}".strip() if cut else found["issue"],
                "next_owner": found["owner_team"], "triage_days": days,
                "message": message.strip()}
     return payload, subject, found["tenant"]

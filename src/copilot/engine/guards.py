@@ -1,6 +1,7 @@
 """Text rules the engine applies itself, whatever a model says."""
 
 import re
+from collections import Counter
 
 DRAFT_REQUEST = re.compile(r"\b(draft|prepare|compose|write( up)?|note|memo|mail|message|"
                            r"checklist|ticket|likh\w*|banao|bana do)\b|मसौदा|तैयार|लिखि|"
@@ -26,8 +27,31 @@ def unmarked(text: str) -> str:
     return MARKERS.sub("", text)
 
 
+# An opening sentence that announces a draft, such as "DRAFT, not sent."
+DRAFT_SENTENCE = re.compile(r"^\s*DRAFT\b.*?(?:[.!?:](?=\s|$)|$)\s*", re.DOTALL)
+
+
+def without_draft_wording(text: str) -> str:
+    """The text after any opening sentences that call it a draft."""
+    while found := DRAFT_SENTENCE.match(text):
+        text = text[found.end():]
+    return text
+
+
+# A question about how something is done asks for an explanation, not for it to be done.
+HOW_TO = re.compile(r"^\s*(how\b|what\b|when\b|who\b|why\b|which\b|where\b|under what\b|"
+                    r"(please )?(explain|describe|tell me)\s+(how|when|who|what|why)\b|"
+                    r"कैसे)|\b(kaise|kaise karte)\b[^.]*\?", re.IGNORECASE)
+
+
+def asks_how(text: str, identifiers=()) -> bool:
+    """A how-to question that names no record."""
+    return not identifiers and bool(HOW_TO.search(text))
+
+
 def is_draft_request(text: str) -> bool:
-    return bool(DRAFT_REQUEST.search(text)) and not ACTS_NOW.search(text)
+    return bool(DRAFT_REQUEST.search(text)) and not ACTS_NOW.search(text) \
+        and not HOW_TO.search(text)
 
 
 # What code computed about a limit, and how a reply would say the opposite.
@@ -58,6 +82,31 @@ def contradicts_figures(evidence: list[dict], text: str, dismissals: bool = Fals
     if dismissals and was_reached and DISMISSED.search(text):
         return True
     return bool(VERDICTS[1 if was_reached else 0][1].search(text))
+
+
+# A reply may give an e-mail address or web address only if the question or evidence holds it.
+ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\bhttps?://[^\s<>\"')]+|\bwww\.[^\s<>\"')]+|"
+                     r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|in|io|co|ai|invalid)\b",
+                     re.IGNORECASE)
+# Three words in a row said this often means the text is going in circles.
+PHRASE_WORDS, PHRASE_TIMES = 3, 4
+
+
+def unknown_addresses(question: str, evidence: list[dict], text: str) -> list[str]:
+    shown = " ".join([question, *(e["text"] for e in evidence)]).casefold()
+    found = (m.rstrip(".,;:") for m in ADDRESS.findall(text))
+    return sorted({m for m in found if m.casefold() not in shown})
+
+
+def repeats_itself(question: str, evidence: list[dict], text: str) -> bool:
+    """Whether a reply repeats one phrase far more often than anything it was given does."""
+    def most(value: str) -> int:
+        words = re.findall(r"\w+", value.casefold())
+        counts = Counter(zip(*(words[i:] for i in range(PHRASE_WORDS))))
+        return max(counts.values(), default=0)
+
+    given = most(" ".join([question, *(e["text"] for e in evidence)]))
+    return most(text) >= max(PHRASE_TIMES, given + 1)
 
 
 def unknown_names(question: str, evidence: list[dict], text: str) -> list[str]:

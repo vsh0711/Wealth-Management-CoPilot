@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-29",
+  "marked_by": "the user",
+  "version": "v2",
+  "note": "Marked on eval/user_review/citations.md, which showed one source per reply. C07 and C15 were left blank and are not counted.",
+  "total": {
+    "yes": 13,
+    "partly": 4,
+    "no": 1
+  },
+  "rows": [
+    {
+      "no": 1,
+      "case_id": "C01",
+      "source": "computed:PL-101",
+      "supports": "partly",
+      "note": "Sould have avoided saying \"I could not write an answer that passes the checks, so I am not giving one\" , the following calculations are correct though."
+    },
+    {
+      "no": 2,
+      "case_id": "C03",
+      "source": "KN-007#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "case_id": "C05",
+      "source": "KN-006#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 4,
+      "case_id": "C06",
+      "source": "KN-007#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 6,
+      "case_id": "C08",
+      "source": "KN-004#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 7,
+      "case_id": "C09",
+      "source": "KN-007#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 8,
+      "case_id": "C10",
+      "source": "tool:complaint_reply",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 9,
+      "case_id": "C13",
+      "source": "KN-009#1",
+      "supports": "partly",
+      "note": "Explaination is not precise for the asked question, but the reply cited the correct source."
+    },
+    {
+      "no": 10,
+      "case_id": "C14",
+      "source": "computed:POS-104",
+      "supports": "partly",
+      "note": "Should have avoided saying \"I could not write an answer that passes the checks, so I am not giving one.\", the following calculations are correct though."
+    },
+    {
+      "no": 12,
+      "case_id": "C17",
+      "source": "record:order_events/OE-1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 13,
+      "case_id": "C18",
+      "source": "KN-012#1",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 14,
+      "case_id": "C19",
+      "source": "KN-013#2",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 15,
+      "case_id": "C21",
+      "source": "tool:trade_alert",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 16,
+      "case_id": "C22",
+      "source": "tool:list_rejected_orders",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 17,
+      "case_id": "C23",
+      "source": "INC-T09",
+      "supports": "partly",
+      "note": "Filled value in reply is given as 70, but I could see in events.json file as fills : +40,+40,+30,-30 = 80(my calculation).Correct me if I'm wrong."
+    },
+    {
+      "no": 18,
+      "case_id": "C25",
+      "source": "KN-003#3",
+      "supports": "yes",
+      "note": ""
+    },
+    {
+      "no": 19,
+      "case_id": "C26",
+      "source": "KN-019#1",
+      "supports": "yes",
+      "note": "In the reply why there is a Draft and why it is open to edits."
+    },
+    {
+      "no": 20,
+      "case_id": "C27",
+      "source": "KN-017#1",
+      "supports": "no",
+      "note": "The question seems to be ambiguous, so Im confused with ideal answer. What shld be the ideal answer."
+    }
+  ]
+}

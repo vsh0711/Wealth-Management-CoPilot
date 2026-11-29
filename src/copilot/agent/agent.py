@@ -11,6 +11,7 @@ from datetime import datetime, time, timezone
 from copilot.agent import drafts, investigate, schema
 from copilot.agent.store import APPROVED, COMMITTED, DENIED, PENDING, InvalidTransition
 from copilot.agent.tools import ToolFailure
+from copilot.engine import guards
 from copilot.engine.contracts import load_schema, violations
 
 REJECTED_LIST = re.compile(r"\b(reject\w*)\b.*\b(orders?|ids?)\b|\b(orders?)\b.*\breject",
@@ -19,6 +20,7 @@ REJECTED_LIST = re.compile(r"\b(reject\w*)\b.*\b(orders?|ids?)\b|\b(orders?)\b.*
 
 # Events by which a session asked for a draft. Such a session may never decide on it.
 ASKED = ("draft_created", "draft_repeated")
+STREAM = re.compile(r"\b(events?|stream|replay)\b|इवेंट", re.IGNORECASE)
 SEVERAL = "several"  # the request asks for more than one draft
 
 
@@ -52,7 +54,7 @@ class Agent:
 
         A request for more than one draft returns (SEVERAL, None): one is made at a time.
         """
-        if not CREATE.search(text):
+        if not CREATE.search(text) or guards.asks_how(text, identifiers):
             return None
         identifiers = [i.upper() for i in identifiers]
         wanted = [kind for kind, table in self.settings["actions"].items()
@@ -70,6 +72,15 @@ class Agent:
         if named:
             return named[0]
         return (unnamed[0], None) if unnamed and not identifiers else None
+
+    def wants_events(self, text: str, identifiers) -> str | None:
+        """The stream entity whose ingested events the request asks about."""
+        if not STREAM.search(text):
+            return None
+        known = {i for table in self.tools.data.tables.values() for i in table}
+        named = [i.upper() for i in identifiers
+                 if i.upper().startswith("ENTITY-") and i.upper() not in known]
+        return named[0] if len(named) == 1 else None
 
     def wants_investigation(self, text: str, identifiers) -> str | None:
         """The incident to look into, when the request names one and asks for that."""

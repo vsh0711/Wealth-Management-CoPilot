@@ -1,0 +1,81 @@
+{
+  "one_model_at_a_time": true,
+  "switches": [
+    {
+      "round": 1,
+      "role": "router",
+      "load_ms": 2102.2,
+      "first_call_ms": 12.7,
+      "release_ms": 147.4
+    },
+    {
+      "round": 1,
+      "role": "judge",
+      "load_ms": 84.4,
+      "first_call_ms": 5.6,
+      "release_ms": 44.7
+    },
+    {
+      "round": 1,
+      "role": "writer",
+      "load_ms": 1132.9,
+      "first_call_ms": 859.9,
+      "release_ms": 90.5
+    },
+    {
+      "round": 2,
+      "role": "router",
+      "load_ms": 1115.2,
+      "first_call_ms": 10.6,
+      "release_ms": 153.7
+    },
+    {
+      "round": 2,
+      "role": "judge",
+      "load_ms": 84.4,
+      "first_call_ms": 8.4,
+      "release_ms": 65.4
+    },
+    {
+      "round": 2,
+      "role": "writer",
+      "load_ms": 840.8,
+      "first_call_ms": 889.9,
+      "release_ms": 86.9
+    },
+    {
+      "round": 3,
+      "role": "router",
+      "load_ms": 1176.0,
+      "first_call_ms": 13.0,
+      "release_ms": 160.9
+    },
+    {
+      "round": 3,
+      "role": "judge",
+      "load_ms": 81.9,
+      "first_call_ms": 6.8,
+      "release_ms": 57.3
+    },
+    {
+      "round": 3,
+      "role": "writer",
+      "load_ms": 800.8,
+      "first_call_ms": 1006.3,
+      "release_ms": 93.5
+    }
+  ],
+  "peak_ram_gib": 2.089,
+  "environment": {
+    "cpu": "Apple A18 Pro",
+    "logical_cores": 6,
+    "ram_gib": 8.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": "26dd286"
+  }
+}

@@ -141,6 +141,12 @@ class Echo:
     def actions(self, session):
         return {"session": session}
 
+    def begin(self, body):
+        return ""
+
+    def finish(self, ticket):
+        pass
+
 
 @pytest.fixture
 def web():

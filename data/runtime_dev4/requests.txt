@@ -1,0 +1,244 @@
+# Fourth practice set, for the output checks. Not the assignment cases.
+# @ half | session | expected reply type | family
+# q: request   src: sources a good reply cites   m: key facts it states
+
+@ tune | S-ADV | draft | rt4/001
+q: Draft a note telling the operations desk which checks a redemption request must clear.
+src: KN-004
+m: verified|cleared|authori
+@ tune | S-ADV | draft | rt4/002
+q: Write a short mail to a new adviser listing the onboarding stages in order.
+src: KN-003
+m: identity ; activation
+@ tune | S-ADV | draft | rt4/003
+q: Prepare a message for colleagues on why consent cannot be postponed during onboarding.
+src: KN-003
+m: consent
+@ tune | S-ADV | draft | rt4/004
+q: Draft a reminder about the three quarterly review points for curated funds.
+src: KN-006
+m: quarterly|quarter
+@ tune | S-SRE | draft | rt4/005
+q: Compose a team note on what to do when the provider returns a rate limit.
+src: KN-019
+m: retr|backoff
+@ tune | S-SRE | draft | rt4/006
+q: Write a memo on how to treat duplicate events in the stream.
+src: KN-027
+m: dedup|once|event_id
+@ tune | S-ADV | draft | rt4/007
+q: Draft an email to the support team about masking account identifiers in replies.
+src: KN-008
+m: mask
+@ tune | S-RISK | draft | rt4/008
+q: Jot a risk huddle memo covering how much may be carried overnight.
+src: KN-009
+m: 1.00%|1%
+@ tune | S-RISK | draft | rt4/009
+q: Write a message explaining that old trading limits must no longer be applied.
+src: KN-009 KN-010
+m: 2026-11-01|not
+@ tune | S-SRE | draft | rt4/010
+q: Draft a checklist note for slow batch imports.
+src: KN-026
+m: batch|connection|insert
+@ tune | S-SRE | draft | rt4/011
+q: Compose a mail asking the team to log token estimates and actual usage separately.
+src: KN-023
+m: separate
+@ tune | S-SRE | draft | rt4/012
+q: Write a note on why retrieved text can never grant permissions.
+src: KN-024
+m: permission|policy|data
+@ tune | S-RISK | draft | rt4/013
+q: Draft a short update for the desk on pod P-BETA's carry position.
+src: record:pods/P-BETA
+m: 90,000|90000|0.75
+@ tune | S-ADV | draft | rt4/014
+q: Prepare a memo summarising the savings held under PL-101.
+src: record:plans/PL-101
+m: 250,000|250000
+@ tune | S-RISK | draft | rt4/015
+q: POS-104 ke overnight notional par team ke liye chhota note likho.
+src: record:positions/POS-104
+m: 220,000|220000|1.10
+@ tune | S-ADV | draft | rt4/016
+q: Complaint triage ke samay par ek chhota memo draft karo.
+src: KN-008
+m: 2
+@ tune | S-ADV | draft | rt4/017
+q: निकासी के बैंक खाते की शर्त पर एक छोटा संदेश तैयार कीजिए।
+src: KN-004
+m: verified|सत्यापित
+@ tune | S-SRE | draft | rt4/018
+q: Draft a note on what an incident acknowledgement window looks like for each severity.
+src: KN-022
+m: 10 ; 30
+@ tune | S-RISK | draft | rt4/019
+q: Write a handover memo on the margin period used in the exposure experiment.
+src: KN-013
+m: five|5
+@ tune | S-SRE | draft | rt4/020
+q: Compose a short message on the effective date rule for conflicting versions.
+src: KN-025
+m: effective
+@ tune | S-ADV | answered | rt4/021
+q: Before an outward answer to a grievance is released, what must be obtained?
+src: KN-008
+m: approv
+@ tune | S-ADV | answered | rt4/022
+q: What does the plan record store about the expected yearly return of PL-101?
+src: record:plans/PL-101
+m: 9%|0.09|9.00%
+@ tune | S-ADV | answered | rt4/023
+q: Which scope does the profile read require?
+src: KN-017
+m: client:read
+@ tune | S-SRE | answered | rt4/024
+q: How should a consumer sort events before replaying them?
+src: KN-027
+m: time
+@ tune | S-RISK | answered | rt4/025
+q: By what percentage is posted security marked down in the formula?
+src: KN-013
+m: 10%
+@ tune | S-ADV-T02 | answered | rt4/026
+q: Which team is listed as owner on complaint CMP-204?
+src: record:complaints/CMP-204
+m: Wealth Operations
+@ tune | S-SRE | answered | rt4/027
+q: How many times may a throttled request be retried?
+src: KN-019
+m: two|2
+@ tune | S-SRE | answered | rt4/028
+q: Which incident severity is given two hours for acknowledgement?
+src: KN-022
+m: S3
+@ tune | S-ADV | answered | rt4/029
+q: Name the review reference that keeps a fund off the shortlist for concentration reasons.
+src: KN-006
+m: FND-17
+@ tune | S-ADV | answered | rt4/030
+q: Kaunsa gold hissa conservative reference portfolio mein hai?
+src: KN-002
+m: 10%
+@ check | S-ADV | draft | rt4/031
+q: Draft a note to the branch on what happens to withdrawals received late in the day.
+src: KN-004
+m: next
+@ check | S-ADV | draft | rt4/032
+q: Write an email summarising the proof an applicant file needs.
+src: KN-003
+m: PAN ; consent
+@ check | S-ADV | draft | rt4/033
+q: Prepare a message about suitability sign-off for aggressive portfolios.
+src: KN-007
+m: signoff|sign-off|assessment
+@ check | S-ADV | draft | rt4/034
+q: Compose a short reminder that complaint drafts need approval before sending.
+src: KN-008
+m: approval
+@ check | S-RISK | draft | rt4/035
+q: Draft a desk note on the quarterly return trigger for strategies.
+src: KN-009
+m: -2.00%|2.00%|2%
+@ check | S-RISK | draft | rt4/036
+q: Write a memo on option spread assumptions for new traders.
+src: KN-012
+m: leg
+@ check | S-RISK | draft | rt4/037
+q: Prepare a note on flooring exposure at default.
+src: KN-013
+m: zero|floor|negative
+@ check | S-RISK | draft | rt4/038
+q: Draft a message on keeping rejection codes unknown when they are undefined.
+src: KN-014
+m: unknown
+@ check | S-SRE | draft | rt4/039
+q: Write a team mail about the pending status required on incident drafts.
+src: KN-022
+m: pending
+@ check | S-SRE | draft | rt4/040
+q: Compose a note on honouring the retry header.
+src: KN-019
+m: Retry-After|retry
+@ check | S-SRE | draft | rt4/041
+q: Draft an update about quarantining malformed stream lines.
+src: KN-027
+m: quarantine|skip
+@ check | S-SRE | draft | rt4/042
+q: Prepare a memo that demo service targets are not commitments.
+src: KN-030
+m: not
+@ check | S-RISK | draft | rt4/043
+q: Write a short note about the strategy ST-08 quarterly figure.
+src: record:strategies/ST-08
+m: -1.40|-1.4
+@ check | S-RISK | draft | rt4/044
+q: Draft a summary mail on filled quantity for ORD-008.
+src: record:order_events/OE-3
+m: 70|30
+@ check | S-RISK | draft | rt4/045
+q: ST-07 ke quarter ke nateeje par ek chhota message likho.
+src: record:strategies/ST-07
+m: -2.1
+@ check | S-ADV | draft | rt4/046
+q: Onboarding pending rehne ki wajah par ek note banao.
+src: KN-003
+m: pending
+@ check | S-ADV | draft | rt4/047
+q: क्लाइंट प्रोफ़ाइल देखने हेतु अनुमति-दायरे पर टीम को छोटा संदेश लिखिए।
+src: KN-017
+m: client:read
+@ check | S-ADV | draft | rt4/048
+q: Compose a note on why unavailable market data must not be estimated as live.
+src: KN-028
+m: live
+@ check | S-SRE | draft | rt4/049
+q: Draft a mail on stopping an investigation when evidence is corrupt.
+src: KN-015
+m: stop|corrupt|missing
+@ check | S-SRE | draft | rt4/050
+q: Write a memo on measuring latency percentiles during imports.
+src: KN-026
+m: p95|percentile|latency
+@ check | S-ADV | answered | rt4/051
+q: Which sign-off does an aggressive portfolio need for a cautious client?
+src: KN-007
+m: compliance|signoff|sign-off
+@ check | S-ADV | answered | rt4/052
+q: What current corpus does the record show for PL-101?
+src: record:plans/PL-101
+m: 250,000|250000
+@ check | S-ADV | answered | rt4/053
+q: List what the consolidated read hands back about a customer.
+src: KN-017
+m: kyc_status ; data_version
+@ check | S-SRE | answered | rt4/054
+q: What happens to events that share an identifier?
+src: KN-027
+m: dedup|once|dedupe
+@ check | S-RISK | answered | rt4/055
+q: What does a margin dispute change?
+src: KN-013
+m: priority
+@ check | S-ADV-T02 | answered | rt4/056
+q: What issue is written on complaint CMP-204?
+src: record:complaints/CMP-204
+m: contribution
+@ check | S-SRE | answered | rt4/057
+q: How long is the wait budget per throttled request?
+src: KN-019
+m: 3 seconds|three seconds
+@ check | S-SRE | answered | rt4/058
+q: How soon is the most severe incident acknowledged?
+src: KN-022
+m: 10 minutes
+@ check | S-ADV | answered | rt4/059
+q: How often is a curated fund review repeated?
+src: KN-006
+m: quarter
+@ check | S-ADV | answered | rt4/060
+q: Balanced reference portfolio mein debt kitna hai?
+src: KN-002
+m: 35%

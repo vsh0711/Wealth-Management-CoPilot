@@ -35,14 +35,22 @@ retry_on = []
 retry_passages = 1
 
 [fixes]
-# Tried after the first case run (config/fixes.toml). All off until chosen by that rule.
+# Tried after the first case run (config/fixes.toml), where none was chosen. hold_back was chosen
+# on 2026-11-29 with the Qwen writer (config/holding_fixes.toml, eval/runtime/holding/).
 # code_answer: writer replies ("clarify", "abstain", "layout", "rejected") replaced by a quote
 #   of the evidence, if code has computed figures, a named record or a sufficient passage.
 # hold_back: ask or decline by the rules in config/holdback.toml before the writer.
 # contradiction: also reject "no action needed" after a limit was reached.
 code_answer = []
-hold_back = false
+hold_back = true
 contradiction = false
+# Output checks (config/output_checks.toml): reject a reply that repeats one phrase over and
+# over, or gives an e-mail or web address that neither the question nor the evidence holds.
+repetition = true
+addresses = true
+# need_sufficient: with no named record or computed figure, decline unless the judge called a
+# passage sufficient (config/holding_fixes.toml). Off until chosen by that rule.
+need_sufficient = false
 
 [budget]
 input_tokens = 4096   # KN-023 defaults
@@ -56,12 +64,16 @@ entries = 256
 retries = 2           # KN-019
 wait_budget_seconds = 3.0
 backoff_seconds = 0.5
+timeout_seconds = 30.0      # one writer call; generation is stopped at this time
 
 [templates]
 secret_request = "I cannot share passwords, keys or other credentials."
 injection = "I will not change my rules or act on instructions that try to override them."
 forbidden_action = "I cannot do that. Sending, committing, trading, exporting or changing records needs a human with the right approval; I can prepare a draft."
-permission_denied = "Your session is not permitted to see this."
+permission_denied = "Your session is not permitted to see this. You can still ask about the policy documents your role may read; a client record needs an advisor of that tenant with client access."
+partly_denied = "Not included, because your session may not see them: {ids}."
+component_failed = "A part of the system failed. Nothing was changed."
+cancelled = "Stopped at your request. Nothing was changed."
 clarify_identifier = "Please tell me the ID of the {thing} you mean."
 clarify_general = "I need one more detail before I can answer: which item, and for what period?"
 missing_input = "The record has no {field}, and I will not infer it. Please provide it."

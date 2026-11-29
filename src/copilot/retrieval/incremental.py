@@ -59,6 +59,23 @@ def _stored_vectors(folder: Path, embedder: Embedder) -> dict[str, numpy.ndarray
         return {}
 
 
+def write_vectors(file: Path, rows: list, batch_size: int) -> int:
+    """Write the vectors a batch at a time, so no second full matrix is held in memory.
+
+    Returns the number of batches written."""
+    shape = (len(rows), len(rows[0]) if rows else 0)
+    matrix = numpy.lib.format.open_memmap(
+        file, mode="w+", dtype=rows[0].dtype if rows else numpy.float32, shape=shape)
+    batches = 0
+    for start in range(0, len(rows), batch_size):
+        part = rows[start:start + batch_size]
+        matrix[start:start + len(part)] = numpy.stack(part)
+        matrix.flush()
+        batches += 1
+    del matrix
+    return batches
+
+
 def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
                  folder: Path = INDEX_DIR, corpus: Path = CORPUS_DIR, batch_size: int = 16,
                  skip_bad: bool = False, on_batch: Callable[[float], None] = lambda ms: None
@@ -104,7 +121,7 @@ def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
             fresh = {c.content_hash for c in missing}
             embedded += len(missing)
             reused += sum(c.content_hash not in fresh for c in chunks)
-            vectors[embedder] = numpy.stack([known[c.content_hash] for c in chunks])
+            vectors[embedder] = [known[c.content_hash] for c in chunks]
 
         stale_chunks = [k for k in old_chunks if old_chunks[k] != new_chunks.get(k)]
         wanted_chunks = [row for k, row in new_chunks.items() if old_chunks.get(k) != row]
@@ -119,10 +136,11 @@ def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
     finally:
         db.close()
 
-    for embedder, matrix in vectors.items():
+    written = 0
+    for embedder, rows in vectors.items():
         data_file, meta_file = vector_files(folder, embedder.key)
         temporary = data_file.with_name(data_file.stem + ".tmp.npy")
-        numpy.save(temporary, matrix, allow_pickle=False)
+        written += write_vectors(temporary, rows, batch_size)
         os.replace(temporary, data_file)
         temporary = meta_file.with_name(meta_file.name + ".tmp")
         temporary.write_text(json.dumps({
@@ -132,4 +150,5 @@ def update_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
     return {"documents": len(documents), "added": len(added), "changed": len(changed),
             "removed": len(removed), "chunks": len(chunks), "chunks_written": len(wanted_chunks),
             "chunks_deleted": len(stale_chunks), "embedded": embedded, "reused": reused,
+            "vector_batches_written": written,
             "bad": bad}

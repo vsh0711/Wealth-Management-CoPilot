@@ -9,6 +9,7 @@ const STATES = {
   unsupported: ["Unsupported answer", "stop"],
   provider_failure: ["Provider failure", "bad"],
   invalid_tool_output: ["Invalid tool output", "bad"],
+  cancelled: ["Cancelled", "quiet"],
 };
 
 export function describe(response) {

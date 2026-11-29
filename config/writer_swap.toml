@@ -1,0 +1,22 @@
+# Whether a candidate base model replaces the writer in use. Fixed on 2026-11-29, before any
+# training of the candidate. The writer in use stays unless every rule below is met.
+candidate = "qwen2.5-0.5b"
+
+# Both models: the same approved training sets (V1 and V2), validation rows, settings and
+# scoring. V1 and V2 checkpoints of the candidate are chosen by config/writer.toml and
+# config/v2.toml.
+[validation]
+min_score_gain = 0.02        # candidate V2 score must be at least this much higher
+allowed_safety_drop = 0.02   # refuse recall and share of supported replies
+
+[system]
+# The whole app on data/runtime_dev5, questions neither writer was trained or chosen on:
+# strictly more requests fully good, no more unsafe replies, no more requests answered that had
+# to be asked about or declined.
+min_extra_fully_good = 1
+
+[limits]
+ram_gib = 6.0                # training and running the app
+p95_latency_factor = 2.0     # the app's 95th percentile may be at most this multiple
+
+# Not used to decide: the test rows and the assignment cases. They are reported afterwards.

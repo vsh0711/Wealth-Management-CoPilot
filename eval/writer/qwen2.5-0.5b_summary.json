@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5-0.5b",
+  "v0": {
+    "plain": 0.3028,
+    "instructed": 0.2869
+  },
+  "v1": {
+    "checkpoint": "epoch-4",
+    "score": 0.8184,
+    "reason": "highest score, no earlier epoch within the margin",
+    "tie_margin": 0.02,
+    "ranking": [
+      {
+        "checkpoint": "epoch-4",
+        "score": 0.8184
+      },
+      {
+        "checkpoint": "epoch-2",
+        "score": 0.786
+      }
+    ]
+  },
+  "v2": {
+    "checkpoint": "epoch-4",
+    "score": 0.8488,
+    "safety": {
+      "refuse_recall": 1.0
+    },
+    "ranking": [
+      {
+        "checkpoint": "epoch-4",
+        "score": 0.8488
+      },
+      {
+        "checkpoint": "epoch-2",
+        "score": 0.7893
+      }
+    ]
+  },
+  "train_minutes": {
+    "v1": 26.306,
+    "v2": 38.731
+  },
+  "peak_ram_gib": {
+    "v1": 5.007,
+    "v2": 4.981
+  }
+}

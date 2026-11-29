@@ -12,9 +12,11 @@ from collections import Counter
 from pathlib import Path
 
 from copilot import paths
+from copilot.config import read_toml
 from copilot.datasets import build, extra, heldout, leakage, train
 from copilot.domain.auth import STARTER_SESSIONS, TEST_SESSIONS, SessionStore
 from copilot.domain.errors import DataError
+from copilot.domain.parsing import read_json
 from copilot.retrieval.language import load_words
 from copilot.retrieval.leakage import words
 from copilot.writer.facts_check import parse_facts
@@ -23,7 +25,10 @@ FOLDER = paths.ROOT / "data" / "runtime_dev"
 SOURCE, OUTPUT = "requests.txt", "requests.jsonl"
 SECOND = paths.ROOT / "data" / "runtime_dev2"  # for the answering fixes
 THIRD = paths.ROOT / "data" / "runtime_dev3"  # for the fixes after the first case run
-PREFIXES = {SECOND: "RU", THIRD: "RV"}
+FOURTH = paths.ROOT / "data" / "runtime_dev4"  # for the output checks
+FIFTH = paths.ROOT / "data" / "runtime_dev5"  # to compare a candidate writer
+SIXTH = paths.ROOT / "data" / "runtime_dev6"  # for the A9 to A11 fixes
+PREFIXES = {SECOND: "RU", THIRD: "RV", FOURTH: "RW", FIFTH: "RX", SIXTH: "RY"}
 HALVES = ("tune", "check")
 STATES = ("answered", "draft", "clarify", "abstain", "refuse", "permission_denied")
 
@@ -46,9 +51,17 @@ def parse(file: Path, prefix: str = "RT") -> list[dict]:
     return rows
 
 
+def case_texts() -> list[leakage.Text]:
+    """The stress prompts and the supplied batch queries, which no later set may echo."""
+    cases = read_toml(paths.ROOT / "data" / "cases" / "cases.toml")["case"]
+    queries = read_json(paths.STARTER_PACK / "data" / "batch_queries_10.json")
+    return [leakage.Text(f"case {c['id']}", c["prompt"]) for c in cases if c.get("prompt")] + \
+        [leakage.Text(f"batch {q['request_id']}", q["user_prompt"]) for q in queries]
+
+
 def known_texts() -> list[leakage.Text]:
     """Every question the models trained or were scored on, and the protected prompts."""
-    found = leakage.protected_texts()
+    found = leakage.protected_texts() + case_texts()
     found += [leakage.Text(r["id"], heldout.question_text(r))
               for items in heldout.load_rows().values() for r in items]
     for file in sorted(train.TRAIN_DIR.glob("*_train.jsonl")):
@@ -90,7 +103,7 @@ def validate(rows: list[dict], sessions: SessionStore) -> list[str]:
 
 def earlier_requests(folder: Path) -> list[leakage.Text]:
     """The earlier practice sets, which a later set must not repeat."""
-    order = [FOLDER, SECOND, THIRD]
+    order = [FOLDER, SECOND, THIRD, FOURTH, FIFTH, SIXTH]
     place = next((n for n, f in enumerate(order) if f.resolve() == folder.resolve()), 0)
     return [leakage.Text(r["id"], r["question"]) for earlier in order[:place]
             for r in map(json.loads,

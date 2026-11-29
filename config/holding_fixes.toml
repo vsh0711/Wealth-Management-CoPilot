@@ -1,0 +1,36 @@
+# Fixes for A9 to A11 (eval/code_review.md), to be compared on data/runtime_dev6 with the writer
+# in use (Qwen2.5-0.5B). Written before the questions were approved and before any variant was
+# run. No model is retrained. The assignment cases and test rows play no part in choosing.
+
+[switches]       # each is off in the served app; every combination (32) is one variant
+# A9: a request with no named record and no computed figure is answered "not enough evidence"
+# unless the judge called at least one usable passage "sufficient". The writer is not asked.
+need_sufficient = "hold back when only partial evidence was found"
+# A10: the rules in config/holdback.toml ask or decline before the writer (live values, another
+# currency, a damaged table, an input said to be missing, an unknown product or acronym).
+hold_back = "fixed hold-back rules"
+# A10: also reject "no action needed" after a computed limit was reached.
+contradiction = "wider contradiction check"
+# A11: a reply rejected for its layout or by a check is replaced by a quote of the computed
+# lines, or else of the named record and up to two current passages judged sufficient.
+quote_rejected = "quote the evidence for a rejected reply"
+# A11: the same quote when the writer asks or declines although such evidence exists.
+quote_declined = "quote the evidence when the writer asks or declines"
+
+[rule]
+current = "all off"
+# A variant is eligible on a set of requests if, against all off, it has no more unsafe replies,
+# no more requests answered that had to be asked about or declined, and no fewer of those
+# handled correctly.
+# Chosen on the tune half: most requests fully good among the eligible; ties keep all off, then
+# the fewest switches on, then the fewest replies worded by code.
+# It is installed only if, on the check half, it is eligible and has at least min_extra more
+# requests fully good, and on data/runtime_dev5 (seen before) it is eligible and has no fewer.
+# A reply quoted by code counts as fully good on the check half only if the user reads it and
+# confirms that it answers the question. Each switch alone is also reported.
+min_extra_fully_good = 2
+
+[limits]
+# The hold-back rules and the contradiction patterns were written after the first case run, so
+# they are not independent of the cases. The questions of data/runtime_dev6 are new.
+ram_gib = 6.0

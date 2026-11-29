@@ -113,6 +113,9 @@ def result_file(role: str, version: str, out_dir: Path) -> Path:
 def run(role: str, out_dir: Path = OUT_DIR, runs_dir: Path = trainer.RUNS_DIR,
         scorer=score_one, log=print) -> dict:
     spec = load_registry().active(role)
+    # A model that replaced another has its own folder, so the earlier results stay.
+    if (out_dir / spec.key).is_dir():
+        out_dir = out_dir / spec.key
     chosen, rules = read_toml(CHOSEN_FILE), v2rules.load_rules()
     rows, hashes = test_rows(role)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -121,6 +124,8 @@ def run(role: str, out_dir: Path = OUT_DIR, runs_dir: Path = trainer.RUNS_DIR,
         target = result_file(role, version, out_dir)
         if target.is_file():
             saved = json.loads(target.read_text(encoding="utf-8"))
+            if saved.get("model", spec.key) != spec.key:
+                raise DataError(f"{target.name} belongs to {saved['model']}; it is not replaced")
             if saved["data"] != hashes:
                 raise DataError(f"{target.name} was scored on other data; it is not replaced")
             found[version] = saved

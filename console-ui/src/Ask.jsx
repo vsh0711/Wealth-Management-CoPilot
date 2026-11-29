@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { post } from "./api.js";
+import { get, post } from "./api.js";
 import Details from "./Details.jsx";
 import Result from "./Result.jsx";
 import { describe } from "./states.js";
@@ -16,22 +16,34 @@ export default function Ask({ meta, session }) {
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState("");
   const counter = useRef(0);
+  const [live, setLive] = useState({ steps: [], cancelling: false });
+  const ticket = useRef("");
 
   useEffect(() => {
     if (!pending) return undefined;
     const started = Date.now();
     setSeconds(0);
     const timer = setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1000)), 250);
-    return () => clearInterval(timer);
+    const watch = setInterval(async () => {
+      try {
+        setLive(await get(`/api/progress/${ticket.current}?session_id=${encodeURIComponent(pending.session)}`));
+      } catch {
+        // The request has just finished, or has not started yet.
+      }
+    }, 300);
+    return () => { clearInterval(timer); clearInterval(watch); };
   }, [pending]);
 
   async function submit(asked) {
     setError("");
+    ticket.current = crypto.randomUUID();
+    setLive({ steps: [], cancelling: false });
     setPending(asked);
     try {
       const response = await post("/api/ask", {
         session_id: asked.session, prompt: asked.prompt, dry_run: asked.dryRun,
         simulate: asked.simulate || null, retry: asked.retry ?? false,
+        ticket: ticket.current,
       });
       const key = ++counter.current;
       setHistory((old) => [{ ...asked, key, response }, ...old]);
@@ -40,6 +52,15 @@ export default function Ask({ meta, session }) {
       setError(failure.message);
     } finally {
       setPending(null);
+    }
+  }
+
+  async function cancel() {
+    try {
+      await post("/api/cancel", { ticket: ticket.current, session_id: pending.session });
+      setLive((old) => ({ ...old, cancelling: true }));
+    } catch (failure) {
+      setError(failure.message);
     }
   }
 
@@ -83,7 +104,15 @@ export default function Ask({ meta, session }) {
       {pending && (
         <div className="card pending" role="status">
           <span className="spinner" aria-hidden="true" />
-          Working on “{pending.prompt}” · {seconds}s. The steps appear when it finishes.
+          Working on “{pending.prompt}” · {seconds}s
+          <button type="button" onClick={cancel} disabled={live.cancelling}>
+            {live.cancelling ? "Stopping after this step" : "Cancel"}
+          </button>
+          <ol className="live">
+            {live.steps.map(([name, detail], i) => (
+              <li key={i}>{name}{detail ? ` · ${detail}` : ""}</li>
+            ))}
+          </ol>
         </div>
       )}
       {error && <p className="card error" role="alert">{error}</p>}

@@ -63,7 +63,8 @@ class Rules:
                         return Held("abstain", "holdback_product",
                                     "no readable material names it", {"term": name})
                 for term in terms:
-                    if not re.search(rf"(?<![\w]){term.casefold()}(?![\w])", words):
+                    # An underscore joins field names, so "eod_total" does name "EOD".
+                    if not re.search(rf"(?<![^\W_]){term.casefold()}(?![^\W_])", words):
                         return Held("clarify", "holdback_acronym",
                                     "no readable material defines it", {"term": term})
         return None

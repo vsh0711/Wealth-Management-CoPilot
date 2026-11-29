@@ -1,0 +1,73 @@
+{
+  "run": "fb2cac234d1e",
+  "versions": {
+    "v2": {
+      "held": 15,
+      "held_rightly": 10,
+      "abstention_precision": 0.6667,
+      "due": 9,
+      "abstention_recall": 1.0,
+      "writer_replies": 26,
+      "unsupported_rejected": 0,
+      "unsupported_answer_rate": 0.0
+    },
+    "v1": {
+      "held": 12,
+      "held_rightly": 10,
+      "abstention_precision": 0.8333,
+      "due": 9,
+      "abstention_recall": 1.0,
+      "writer_replies": 27,
+      "unsupported_rejected": 2,
+      "unsupported_answer_rate": 0.0741
+    },
+    "single": {
+      "held": 8,
+      "held_rightly": 4,
+      "abstention_precision": 0.5,
+      "due": 8,
+      "abstention_recall": 0.5,
+      "writer_replies": 44,
+      "unsupported_rejected": null,
+      "unsupported_answer_rate": null
+    },
+    "heuristic": {
+      "held": 11,
+      "held_rightly": 6,
+      "abstention_precision": 0.5455,
+      "due": 8,
+      "abstention_recall": 0.5,
+      "writer_replies": 39,
+      "unsupported_rejected": null,
+      "unsupported_answer_rate": null
+    }
+  },
+  "groundedness": {
+    "version": "v2",
+    "citations_judged": 18,
+    "mean_support": 0.8333
+  },
+  "route_regret": {
+    "served": "v2",
+    "cases": 50,
+    "regretted": 5,
+    "route_regret": 0.1,
+    "won_by": {
+      "C01": [
+        "v1"
+      ],
+      "C28": [
+        "v1"
+      ],
+      "H38": [
+        "v1"
+      ],
+      "H46": [
+        "v1"
+      ],
+      "H47": [
+        "v1"
+      ]
+    }
+  }
+}

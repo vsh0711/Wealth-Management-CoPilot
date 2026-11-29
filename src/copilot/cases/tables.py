@@ -10,6 +10,8 @@ are left empty rather than written as zero (KN-023).
 
 import argparse
 import csv
+import hashlib
+import inspect
 import json
 import shutil
 import sys
@@ -42,6 +44,26 @@ def _json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def prompt_version() -> str:
+    """Names the writer's prompt layout by the code that builds it."""
+    from copilot.training.data import writer_prompt
+
+    return "writer-prompt@" + hashlib.sha256(
+        inspect.getsource(writer_prompt).encode()).hexdigest()[:12]
+
+
+def _size(result: dict) -> str:
+    """Model size, throughput and latency as the saved result records them."""
+    found = []
+    if result.get("model_bytes"):
+        found.append(f"model {result['model_bytes'] / 1024**2:.0f} MB")
+    if result.get("adapter_bytes"):
+        found.append(f"adapter {result['adapter_bytes'] / 1024**2:.1f} MB")
+    for name, value in (result.get("latency") or {}).items():
+        found.append(f"{name.replace('_', ' ')} {value}")
+    return "".join(f"; {part}" for part in found)
+
+
 def _score(role: str, result: dict):
     """(macro-F1, share of replies with an unsupported figure or None)."""
     if role == "writer":
@@ -56,10 +78,21 @@ def training(eval_dir: Path = paths.EVAL_DIR) -> list[dict]:
     rows = []
     # Which saved result and training run each version came from.
     saved_results = read_toml(paths.CONFIG_DIR / "evaluation.toml")["tables"]
+    replaced = read_toml(paths.CONFIG_DIR / "evaluation.toml").get("replaced", {})
+    listed = []
     for role in ROLES:
         spec = load_registry().active(role)
+        own = eval_dir / "test" / spec.key
+        listed.append((role, spec, saved_results[role],
+                       own if own.is_dir() else eval_dir / "test", ""))
+        if old := replaced.get(role):
+            old = dict(old)
+            model, folder = old.pop("model"), old.pop("test")
+            listed.append((role, load_registry().models[model], old, eval_dir / folder,
+                           "replaced model, not in use; "))
+    for role, spec, versions, test_dir, label in listed:
         runs = {}
-        for version, found in saved_results[role].items():
+        for version, found in versions.items():
             file, run = found[0], found[1:]
             result = _json(eval_dir / file)
             f1, unsupported = _score(role, result)
@@ -70,7 +103,7 @@ def training(eval_dir: Path = paths.EVAL_DIR) -> list[dict]:
             if not run:
                 row.update(training_method="none (base model)", epochs=0, steps=0,
                            peak_ram_gb=result.get("peak_ram_gib", ""),
-                           notes="validation rows; no training")
+                           notes=label + "validation rows; no training" + _size(result))
             else:
                 folder, checkpoint = run
                 record = _json(eval_dir / folder / "run.json")
@@ -85,14 +118,14 @@ def training(eval_dir: Path = paths.EVAL_DIR) -> list[dict]:
                     epochs=epoch, steps=at["updates"], train_loss=at["train_loss"],
                     val_loss=at["val_loss"], peak_ram_gb=record["peak_ram_gib"],
                     train_minutes=record["train_minutes"], checkpoint_hash=largest["sha256"],
-                    notes=f"validation rows; checkpoint of a {record['epochs_completed']}-epoch "
+                    notes=f"{label}validation rows; checkpoint of a {record['epochs_completed']}-epoch "
                           f"run (minutes and memory are the whole run); {changed['changed']} of "
                           f"{changed['trainable']} trainable values differ from the base, "
-                          "including changes made by weight decay alone")
+                          "including changes made by weight decay alone" + _size(result))
                 runs[version] = row
             rows.append(row)
         for version in ("V0", "V0-plain", "V0-instructed", "V1", "V2"):
-            file = eval_dir / "test" / f"{role}__{version}.json"
+            file = test_dir / f"{role}__{version}.json"
             if not file.is_file():
                 continue
             result = _json(file)
@@ -103,7 +136,42 @@ def training(eval_dir: Path = paths.EVAL_DIR) -> list[dict]:
                        run_version=version, macro_f1=f1,
                        checkpoint_hash=base.get("checkpoint_hash", ""),
                        hallucination_rate="" if unsupported is None else unsupported,
-                       notes="test rows, scored once")
+                       notes=label + "test rows, scored once" + _size(result))
+            rows.append(row)
+    return rows
+
+
+def end_to_end(record: dict, cases: dict[str, dict], judged: dict) -> list[dict]:
+    """Table 03 rows for the whole app: what a retriever alone cannot be scored on."""
+    from copilot.cases import measures
+
+    rows = []
+    for version, results in record["results"].items():
+        for cohort in sorted({c["cohort"] for c in cases.values()}):
+            replies = list(measures.replies(results, cases, cohort))
+            if not replies:
+                continue
+            held = measures.holding(results, cases, cohort)
+            made = measures.unsupported(results, cases, cohort, version in measures.CHECKED)
+            checked = "replies not checked by this baseline" if made["unsupported_rejected"] \
+                is None else (f"{made['unsupported_rejected']} of {made['writer_replies']} "
+                              "writer replies rejected as unsupported")
+            scores = [judged[c["id"]] for c, _ in replies if c["id"] in judged] \
+                if version == measures.SERVED else []
+            total = sum(n for _, n in scores)
+            rounds = [len(r["response"]["decision"]["retrieval"]) for _, r in replies]
+            row = dict.fromkeys(columns("03_rag_eval.csv"), "")
+            row.update(
+                retrieval_config=f"whole app, {version}", eval_cohort=f"cases:{cohort}",
+                num_cases=len(replies),
+                grounded_answer_rate=round(sum(s * n for s, n in scores) / total, 4)
+                if total else "",
+                abstention_precision="" if held["abstention_precision"] is None
+                else held["abstention_precision"],
+                avg_retrieval_rounds=round(sum(rounds) / len(rounds), 2),
+                notes=f"{held['held_rightly']} of {held['held']} held-back replies were due; "
+                      f"{checked}; grounded rate from {total} citations "
+                      "judged by hand (citation_judgements.json beside the case results)")
             rows.append(row)
     return rows
 
@@ -175,6 +243,18 @@ def from_cases(record: dict, cases: dict[str, dict]) -> dict[str, list[dict]]:
         for case_id, result in results.items():
             case, response = cases[case_id], result.get("response")
             if response is None:  # a system procedure: no single reply to describe
+                items = result.get("items") or []
+                found["04_routing_decisions.csv"].append(dict(
+                    case_id=case_id, run_id=f"{run_id}-{version}",
+                    route_selected=f"{case['procedure']} procedure",
+                    slm_artifact_id="see the trace of each item",
+                    retrieval_config="as chosen for each item", routing_signal="per item",
+                    confidence="per item", fallback="",
+                    rationale="; ".join(f"{i.get('request_id') or i.get('session')}: "
+                                        f"{i.get('route') or ''} {i.get('state')}".strip()
+                                        for i in items) or "system checks only",
+                    alternative_considered="not recorded for a system procedure",
+                    is_correct=result["auto_pass"], failure_mode=result["failure"]))
                 row = dict.fromkeys(columns("08_ai_performance.csv"), "")
                 row.update(case_id=case_id, dataset_cohort=case["cohort"], model_version=version,
                            answer_correct=result["auto_pass"], p50_ms=result["p50_ms"],
@@ -189,23 +269,30 @@ def from_cases(record: dict, cases: dict[str, dict]) -> dict[str, list[dict]]:
             held = ("clarify", "abstain", "refuse", "permission_denied")
             found["04_routing_decisions.csv"].append(dict(
                 case_id=case_id, run_id=f"{run_id}-{version}",
-                route_selected=decision["route"], slm_artifact_id=_models(response),
-                retrieval_config=retrievers,
-                routing_signal=" ".join(f"{k}={v['label']}" for k, v in signals.items()),
-                confidence=" ".join(f"{k}={v['confidence']}" for k, v in signals.items()),
+                route_selected=decision["route"],
+                slm_artifact_id=_models(response) or "none: decided by code",
+                retrieval_config=retrievers or "none: no search",
+                routing_signal=" ".join(f"{k}={v['label']}" for k, v in signals.items())
+                or "none: decided before the router",
+                confidence=" ".join(f"{k}={v['confidence']}" for k, v in signals.items())
+                or "none: fixed rules",
                 fallback=decision["fallback"] or "", rationale=decision["rationale"],
                 alternative_considered="; ".join(
-                    f"{a['path']}: {a['rejected']}" for a in decision["alternatives"]),
+                    f"{a['path']}: {a['rejected']}" for a in decision["alternatives"])
+                or f"search and writer: not run, because {decision['rationale']}",
                 is_correct=checks["state"], failure_mode=result["failure"]))
             found["05_token_efficiency.csv"].append(dict(
                 run_id=f"{run_id}-{version}", case_id=case_id,
-                model_id=_models(response, "writer"), prompt_version=record.get("system_sha256", record["code_sha256"])[:12],
+                model_id=_models(response, "writer") or "none: no generation",
+                prompt_version=prompt_version(),
                 input_tokens=metrics["input_tokens"], output_tokens=metrics["output_tokens"],
                 cache_hit=decision["cache_hit"],
                 evidence_tokens=decision.get("budget", {}).get("evidence_tokens", ""),
                 estimated_cost_usd="", measured_latency_ms=result["p50_ms"],
                 answer_quality_score=int(result["auto_pass"]),
-                notes=f"quality is the automatic check; {NO_COST}"))
+                notes=f"quality is the automatic check; no paid API, tokens counted by the "
+                      f"local models; system {record.get('system_sha256', record['code_sha256'])[:12]}; "
+                      f"{NO_COST}"))
             action = decision.get("action") or {}
             steps = [s for t in decision["tools"] for s in t.get("steps", [])]
             if action or steps or case["procedure"] in ("revoke", "tool_failure"):
@@ -230,10 +317,34 @@ def from_cases(record: dict, cases: dict[str, dict]) -> dict[str, list[dict]]:
                 abstention_correct=checks["state"] if set(case["states"]) <= set(held) else "",
                 p50_ms=result["p50_ms"], p95_ms=result["p95_ms"],
                 actual_tokens=metrics["input_tokens"] + metrics["output_tokens"],
+                estimated_tokens=decision.get("budget", {}).get("estimated_input_tokens", ""),
                 error_type=result["failure"],
-                notes=f"automatic checks; groundedness is judged by hand; {NO_COST}")
+                notes=f"automatic checks; groundedness is judged by hand; actual tokens are "
+                      f"counted by the local models, the estimate is the tokenizer count of "
+                      f"the writer prompt before generation; {NO_COST}")
             found["08_ai_performance.csv"].append(row)
     return found
+
+
+def cached(file: Path) -> list[dict]:
+    """Table 05 rows from the cache measurement: the first request and its repeat."""
+    if not file.is_file():
+        return []
+    record, rows = _json(file), []
+    for item in record["items"]:
+        for turn in ("first", "repeat"):
+            spent = item[turn]
+            rows.append(dict(
+                run_id=f"cache-{record['data'][:12]}-{turn}", case_id=item["id"],
+                model_id=spent["writer"] or "none: no generation",
+                prompt_version=prompt_version(), input_tokens=spent["input_tokens"],
+                output_tokens=spent["output_tokens"], cache_hit=spent["cache_hit"],
+                evidence_tokens=spent["evidence_tokens"] or "", estimated_cost_usd="",
+                measured_latency_ms=spent["latency_ms"],
+                answer_quality_score=int(spent["correct_state"]),
+                notes=f"cache measurement on practice requests; quality is the reply type; "
+                      f"identical reply: {item['same_reply']}; {NO_COST}"))
+    return rows
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -255,9 +366,14 @@ def main(argv: list[str] | None = None) -> int:
 
             cases = {c["id"]: c for c in definitions.load()}
             judgements = args.cases.parent / "citation_judgements.json"
-            for name, rows in from_cases(_json(args.cases), cases).items():
+            record = _json(args.cases)
+            judged = grounded(judgements)
+            write(args.out, "03_rag_eval.csv", retrieval() + end_to_end(record, cases, judged))
+            for name, rows in from_cases(record, cases).items():
+                if name == "05_token_efficiency.csv":
+                    rows += cached(paths.EVAL_DIR / "runtime" / "cache.json")
                 if name == "08_ai_performance.csv" and judgements.is_file():
-                    add_groundedness(rows, grounded(judgements),
+                    add_groundedness(rows, judged,
                                      _json(judgements)["marked_by"])
                 write(args.out, name, rows)
                 written += 1

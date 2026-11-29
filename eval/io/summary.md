@@ -76,7 +76,9 @@ D documents, C passages, d vector size, n events, B batch size, m keyword matche
 
 ## Limits
 
-- Vectors are embedded in batches but the vector file is written whole at the end of an update.
-- A time limit stops waiting for a model call; the call itself finishes on its thread.
-- The console handles one request at a time and does not use the runner.
+- Vectors are embedded in batches, and an update writes the vector file a batch at a time
+  (changed on 29 November; the timings above were measured before the change).
+- The concurrent runner's time limit stops waiting; a model call on its thread finishes. Since 29
+  November the writer itself stops generating after 30 seconds (`[provider] timeout_seconds`).
+- The console answers one request at a time and does not use the runner.
 - The slow source is simulated. No real network was used.

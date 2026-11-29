@@ -74,6 +74,12 @@ def build_index(embedders: Iterable[Embedder], sentences_per_chunk: int,
     return chunks
 
 
+def stamp(folder: Path = INDEX_DIR) -> tuple:
+    """Changes whenever the index files are written again."""
+    files = [folder / DATABASE, *sorted(folder.glob("vectors-*.json"))]
+    return tuple((f.name, f.stat().st_mtime_ns) for f in files if f.is_file())
+
+
 class Index:
     """Read access to a built index. Refuses to serve one that no longer matches the corpus."""
 

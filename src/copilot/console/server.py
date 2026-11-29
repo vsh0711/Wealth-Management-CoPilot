@@ -1,6 +1,7 @@
 """A small web server for this computer only, built on the standard library.
 
-All work runs on one thread, so one request is handled at a time. Requests from other web
+All model and database work runs on one thread, so one request is answered at a time; the
+steps of a running request can be read, and it can be cancelled, meanwhile. Requests from other web
 pages are refused: the host and origin must be this server, and changes need JSON.
 """
 
@@ -123,6 +124,8 @@ class Handler(BaseHTTPRequestHandler):
         parts = [unquote(p) for p in url.path.split("/") if p]
         session = parse_qs(url.query).get("session_id", [""])[0]
         console, run = self.server.console, self.server.run
+        if len(parts) == 3 and parts[:2] == ["api", "progress"]:
+            return self._json(200, console.progress(parts[2], session))
         if parts == ["api", "meta"]:
             return self._json(200, run(console.meta))
         if parts == ["api", "actions"]:
@@ -138,7 +141,13 @@ class Handler(BaseHTTPRequestHandler):
         body = self._body()
         console, run = self.server.console, self.server.run
         if parts == ["api", "ask"]:
-            return self._json(200, run(console.ask, body))
+            ticket = console.begin(body)
+            try:
+                return self._json(200, run(console.ask, body))
+            finally:
+                console.finish(ticket)
+        if parts == ["api", "cancel"]:
+            return self._json(200, console.cancel(body))
         if parts == ["api", "feedback"]:
             return self._json(200, run(console.feedback, body))
         if len(parts) == 4 and parts[:2] == ["api", "actions"]:

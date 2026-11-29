@@ -1,0 +1,38 @@
+{
+  "status": "frozen",
+  "author": "drafted by the coding assistant",
+  "review": {
+    "approved_by": "the coding assistant, as the user delegated",
+    "approved_on": "2026-11-29",
+    "scope": "The user asked the coding assistant to handle the data for these checks. The assistant drafted the 60 requests, ran the leakage scan, reworded flagged rows and accepted them.",
+    "author": "All requests were drafted by the coding assistant."
+  },
+  "rows": 60,
+  "files": {
+    "requests.jsonl": {
+      "sha256": "6d522bb482b0dfae8aaf849e1748a2d36127ff83cc741da7a7c55d20e6225097"
+    }
+  },
+  "counts": {
+    "half": {
+      "check": 30,
+      "tune": 30
+    },
+    "state": {
+      "answered": 20,
+      "draft": 40
+    },
+    "language": {
+      "en": 54,
+      "hi": 2,
+      "hl": 4
+    },
+    "session": {
+      "S-ADV": 25,
+      "S-ADV-T02": 2,
+      "S-RISK": 14,
+      "S-SRE": 19
+    }
+  },
+  "leakage": []
+}

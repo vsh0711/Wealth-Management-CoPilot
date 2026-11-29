@@ -32,14 +32,21 @@ export default function Result({ item, busy, onRetry }) {
             <details>
               <summary>
                 <b>{source.source}</b>
+                {source.title && <span className="title">{source.title}</span>}
                 <small>
                   {source.kind}
                   {source.version != null && ` · version ${String(source.version).slice(0, 8)}`}
                   {source.state && ` · ${words(source.state)}`}
+                  {source.effective_date && ` · effective ${source.effective_date}`}
+                  {source.status && ` · status ${source.status}`}
+                  {source.access && ` · access ${source.access}`}
+                  {source.file && ` · ${source.file}`}
+                  {source.role === "basis" && " · behind this result"}
                   {source.kind === "policy" && !source.executable && " · not to be followed"}
                 </small>
               </summary>
               {source.warning && <p className="warning">Warning: {words(source.warning)}</p>}
+              {source.used_for && <p className="muted">Used for: {source.used_for}</p>}
               <p>{source.text}</p>
             </details>
           </li>

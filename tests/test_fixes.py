@@ -1,9 +1,10 @@
 import copy
+import json
 
 import pytest
 
 from copilot.config import ConfigError, read_toml
-from copilot.engine import devset, fixes, guards, holdback
+from copilot.engine import holding, devset, fixes, guards, holdback
 from copilot.engine.settings import load_runtime
 from test_engine import CUTOFF, SETTINGS, Judge, Writer, ask, index, make, state  # noqa: F401
 
@@ -13,7 +14,8 @@ MATERIAL = "redemption cutoff kyc status advisor onboarding pan verification fnd
 
 def with_fixes(code=(), hold=False, check=False):
     settings = copy.deepcopy(SETTINGS)
-    settings["fixes"] = {"code_answer": list(code), "hold_back": hold, "contradiction": check}
+    settings["fixes"] = {**settings["fixes"], "code_answer": list(code), "hold_back": hold,
+                         "contradiction": check}
     return settings
 
 
@@ -90,7 +92,7 @@ def test_ordinary_requests_are_not_held_back(text):
 
 def test_the_rules_act_only_when_switched_on(make):
     question = "What are the fees of the Blue River Income fund?"
-    assert state(ask(make(), question)) == "answered"
+    assert state(ask(make(settings=with_fixes()), question)) == "answered"
     writer = Writer()
     found = ask(make(writer=writer, settings=with_fixes(hold=True)), question)
     assert state(found) == "abstain" and not writer.rows
@@ -129,11 +131,12 @@ def test_the_rule(change, use):
     assert fixes.choose({"a": base, "b": better}, {"current": "a"})["use"] == use
 
 
-def test_the_served_setting_is_the_current_variant():
-    config = read_toml(fixes.RULES_FILE)
-    served = load_runtime()["fixes"]
-    assert config["variants"][config["rule"]["current"]] == [
-        served["code_answer"], served["hold_back"], served["contradiction"]]
+def test_the_served_setting_is_what_the_latest_comparison_chose():
+    """The first comparison kept everything off; the later one (holding) decides now."""
+    file = fixes.paths.EVAL_DIR / "runtime" / "holding" / "comparison.json"
+    found = json.loads(file.read_text(encoding="utf-8"))
+    chosen = holding.settings_for(load_runtime(), tuple(found["use"].split("+")))["fixes"]
+    assert load_runtime()["fixes"] == chosen
 
 
 def test_the_third_set_is_balanced_and_new():

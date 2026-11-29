@@ -33,7 +33,7 @@ class Parts:
         from copilot.engine.models import Judge, Router, WriterModel
         from copilot.registry import load_registry
         from copilot.retrieval.embed import TransformerEmbedder
-        from copilot.retrieval.index import Index
+        from copilot.retrieval.index import Index, stamp
         from copilot.retrieval.language import load_words
         from copilot.retrieval.lookup import RecordRetriever
         from copilot.retrieval.retrievers import KeywordRetriever
@@ -43,6 +43,7 @@ class Parts:
         self.project = project
         self.sessions = SessionStore.load(STARTER_SESSIONS, TEST_SESSIONS)
         retrieval, registry = load_retrieval_settings(), load_registry()
+        self.index_stamp = stamp()
         self.index = Index()
         self.keyword = KeywordRetriever(self.index, self.sessions)
         embedders = [TransformerEmbedder(registry.embedder(slot), retrieval.max_tokens,
@@ -63,9 +64,28 @@ class Parts:
         evidence = Evidence(self.keyword, self.hybrid, self.judge, self.passage_rules,
                             self.settings["retrieval"], self.settings["rewrite"])
         options.setdefault("agent", self.new_agent())
-        return Engine(self.settings, self.sessions, self.router, evidence, self.writer,
-                      self.records, self.data, self.safety, self.project.reference_date,
-                      log, **options)
+        engine = Engine(self.settings, self.sessions, self.router, evidence, self.writer,
+                        self.records, self.data, self.safety, self.project.reference_date,
+                        log, **options)
+        engine.refresh = lambda: self.refresh(engine)
+        return engine
+
+    def refresh(self, engine) -> bool:
+        """Load the index again if it was updated while this program was running. A half
+        written or stale index is left alone, and the one in memory keeps serving."""
+        from copilot.retrieval.index import Index, stamp
+
+        if (found := stamp()) == self.index_stamp:
+            return False
+        try:
+            fresh = Index()
+        except DomainError:
+            return False
+        engine.evidence.use(fresh)
+        if engine.agent is not None:
+            engine.agent.tools.documents = fresh.documents
+        self.index, self.index_stamp = fresh, found
+        return True
 
     def new_agent(self, store=None):
         from copilot.agent.build import build_agent

@@ -8,6 +8,7 @@ from copilot.agent.tools import Tools
 from copilot.config import load_settings
 from copilot.domain.auth import STARTER_SESSIONS, TEST_SESSIONS, SessionStore
 from copilot.domain.dataset import load_dataset
+from copilot.ingest.events import EVENTS_DB
 from copilot.retrieval.documents import load_corpus
 from copilot.retrieval.versions import IN_FORCE, document_states, load_links
 
@@ -34,6 +35,6 @@ def build_agent(store=None, sessions=None, data=None) -> Agent:
     settings = load_agent_settings()
     tools = Tools(data, sessions, documents,
                   in_force(documents, sessions, project.reference_date),
-                  retries=settings["limits"]["read_retries"])
+                  retries=settings["limits"]["read_retries"], events_db=EVENTS_DB)
     return Agent(settings, tools, store or Store(STORE_FILE),
                  today=project.reference_date)

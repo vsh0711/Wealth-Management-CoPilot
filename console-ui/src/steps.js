@@ -8,6 +8,7 @@ export function steps(decision) {
   for (const tool of decision.tools.filter((t) => t.tool === "simulation"))
     add("Simulated failure", tool.failure);
   if (decision.cache_hit) add("Stored reply used", "nothing was run again");
+  if (decision.tools.some((t) => t.tool === "index_reload")) add("Index", "loaded the updated index");
   if (rules) add("Fixed safety rules", rules.length ? `matched: ${rules.map(words).join(", ")}` : "none matched");
   if (decision.action) {
     for (const tool of decision.tools.filter((t) => t.steps))
