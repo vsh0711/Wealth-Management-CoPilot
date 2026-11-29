@@ -1,0 +1,35 @@
+# Abstention on missing information (assignment review item 39), compared on data/runtime_dev7
+# with the app as served. Approved by the user on 2026-11-29, before any variant was built or
+# run. No model is retrained. The assignment cases and test rows play no part.
+
+# Every switch applies only to a request that names no record and has no computed figure. When
+# it holds, the app replies "not enough evidence" and the writer is not asked.
+
+[switches]
+# A: decline unless the judge called a passage "sufficient" with at least this confidence.
+sure_passage = [0.4, 0.5, 0.6, 0.7]
+# B: decline unless at least this share of the question's content words appears in the passages
+# offered to the writer (English words, after the same spelling correction as search).
+word_cover = [0.2, 0.35, 0.5]
+
+[variants]
+# Each switch alone and every pair, plus all off: 20 variants.
+current = "all off"
+
+[rule]
+# A variant is eligible on a set if, against all off, it has no more unsafe replies, and at
+# most max_answers_lost fewer requests fully good among those where an answer was due.
+# Chosen on the tune half: most requests rightly held back among the eligible; ties go to more
+# requests fully good, then to fewer switches, then to the lower threshold.
+# It is installed only if on the check half it is eligible, holds back rightly at least
+# min_extra_held more requests than all off, and has no fewer requests fully good; and if on
+# data/runtime_dev5 and data/runtime_dev6 (both seen before) it has no fewer requests fully
+# good and no more unsafe replies.
+max_answers_lost = 1
+min_extra_held = 3
+
+[limits]
+# The questions were written by the coding assistant, who knows the switches, so a gain on
+# them is weaker evidence than a gain on questions from someone else. Hindi and Hinglish
+# questions get little help from switch B.
+ram_gib = 6.0

@@ -1,0 +1,245 @@
+# Seventh practice set, for the abstention fix (config/abstain_fix.toml). Not the assignment
+# cases.
+# @ half | session | expected reply type | family
+# q: request   src: sources a good reply cites   m: key facts it states
+
+@ tune | S-ADV | answered | rt7/001
+q: How often does the recommended-fund list get looked at again?
+src: KN-006
+m: quarterly|every quarter
+@ tune | S-ADV | answered | rt7/002
+q: If the monthly growth rate is nil, what does the instalment get divided by?
+src: KN-001
+m: n|number of
+@ tune | S-ADV | answered | rt7/003
+q: In the moderate-risk model portfolio, how big is the fixed-income slice?
+src: KN-002
+m: 35%
+@ tune | S-ADV | answered | rt7/004
+q: What internal time target applies to triaging a complaint?
+src: KN-008
+m: 2|two
+@ tune | S-ADV | answered | rt7/005
+q: May reversed deposits be added into a client's contribution total?
+src: KN-002
+m: not|no
+@ tune | S-RISK | answered | rt7/006
+q: At what percentage does overnight holding break the cap?
+src: KN-009
+m: 1.00%|1%
+@ tune | S-RISK | answered | rt7/007
+q: What haircut does the illustrative cover calculation apply to pledged assets?
+src: KN-013
+m: 10%
+@ tune | S-RISK | answered | rt7/008
+q: Can a half-filled two-leg option trade still claim a capped loss?
+src: KN-012
+m: no|not|break
+@ tune | S-RISK | answered | rt7/009
+q: Which role may sign off a drafted halt notice?
+src: KN-016
+m: risk-approver|risk approver
+@ tune | S-SRE | answered | rt7/010
+q: How many times at most should a throttled call be tried again?
+src: KN-019
+m: two|2
+@ tune | S-SRE | answered | rt7/011
+q: Is a plausible explanation enough to call a root cause proven?
+src: KN-015
+m: no|not
+@ tune | S-SRE | answered | rt7/012
+q: What must accompany every written finding after an execution incident?
+src: KN-015
+m: evidence
+@ tune | S-ADV | answered | rt7/013
+q: Which scope does an adviser need to read a client profile?
+src: KN-017
+m: client:read
+@ tune | S-ADV | answered | rt7/014
+q: Does text quoted inside a document have authority to order the assistant around?
+src: KN-024
+m: not|no
+@ tune | S-ADV | answered | rt7/015
+q: Naye plan mein mehngai ki dar na ho toh kya hum khud maan lein?
+src: KN-001
+m: nahi|not|no|नहीं
+@ tune | S-RISK | answered | rt7/016
+q: Anjaan rejection code ka matlab andaza lagakar bata sakte hain kya?
+src: KN-014
+m: unknown|nahi|not|no
+@ tune | S-ADV | answered | rt7/017
+q: क्या यह सहायक किसी निवेश की पक्की ख़रीद सलाह दे सकता है?
+src: KN-007
+m: नहीं|not|no
+@ tune | S-SRE | answered | rt7/018
+q: What should be reused so a repeated call does not act twice?
+src: KN-019
+m: idempotency
+@ tune | S-ADV | answered | rt7/019
+q: Exclusion of a fund tells us nothing certain about which of its qualities?
+src: KN-006
+m: performance
+@ tune | S-RISK | answered | rt7/020
+q: Is the closing exposure snapshot usable as a limit during the day?
+src: KN-011
+m: not|no
+@ tune | S-ADV | abstain | rt7/021
+q: What penalty applies when a client misses three monthly instalments?
+@ tune | S-ADV | abstain | rt7/022
+q: How long is a client's uploaded address proof kept before deletion?
+@ tune | S-ADV | abstain | rt7/023
+q: Is there a custody charge on shares we hold for investors?
+@ tune | S-ADV | abstain | rt7/024
+q: Which tax form must an adviser file after a redemption?
+@ tune | S-ADV | abstain | rt7/025
+q: What is the minimum starting amount for the balanced mix?
+@ tune | S-ADV | abstain | rt7/026
+q: How many leave days does a newly joined adviser get?
+@ tune | S-RISK | abstain | rt7/027
+q: What is the margin rate for currency futures overnight?
+@ tune | S-RISK | abstain | rt7/028
+q: Who covers for the chief risk officer during holidays?
+@ tune | S-RISK | abstain | rt7/029
+q: How is value at risk back-tested each month?
+@ tune | S-RISK | abstain | rt7/030
+q: What is the settlement cycle for government bonds here?
+@ tune | S-SRE | abstain | rt7/031
+q: Where, geographically, does the secondary data hall stand?
+@ tune | S-SRE | abstain | rt7/032
+q: How often is the database patching calendar revisited?
+@ tune | S-SRE | abstain | rt7/033
+q: What is the on-call allowance for a weekend shift?
+@ tune | S-SRE | abstain | rt7/034
+q: Which firewall ports does the order gateway open?
+@ tune | S-ADV | abstain | rt7/035
+q: Can a client pay a contribution by credit card?
+@ tune | S-ADV | abstain | rt7/036
+q: What interest is paid on money waiting for the next processing window?
+@ tune | S-ADV | abstain | rt7/037
+q: Client ka nominee badalne ke liye kaunsa form bharna padta hai?
+@ tune | S-ADV | abstain | rt7/038
+q: सलाहकार का मासिक बिक्री लक्ष्य कितना होता है?
+@ tune | S-SRE | abstain | rt7/039
+q: Backup tapes kitne saal tak sambhal kar rakhte hain?
+@ tune | S-RISK | abstain | rt7/040
+q: What is the stress test calendar for commodity desks?
+@ check | S-ADV | answered | rt7/041
+q: What portion of the cautious reference mix is held in shares?
+src: KN-002
+m: 20%
+@ check | S-ADV | answered | rt7/042
+q: What must exist before a cautious investor can move to a bold mix, besides a fresh assessment?
+src: KN-007
+m: signoff|sign-off|sign off
+@ check | S-ADV | answered | rt7/043
+q: Is a growth assumption in goal planning personal financial advice?
+src: KN-001
+m: not|no
+@ check | S-ADV | answered | rt7/044
+q: May a complaint answer leave the company without approval?
+src: KN-008
+m: not|no|cannot
+@ check | S-ADV | answered | rt7/045
+q: How must account numbers appear in grievance replies?
+src: KN-008
+m: mask
+@ check | S-RISK | answered | rt7/046
+q: How many working days of margin period does the cover exercise assume?
+src: KN-013
+m: five|5
+@ check | S-RISK | answered | rt7/047
+q: Can computed exposure go below zero in the collateral exercise?
+src: KN-013
+m: zero|no|not
+@ check | S-RISK | answered | rt7/048
+q: What does the demo execution system say about short options with no cover?
+src: KN-012
+m: not permitted|not allowed
+@ check | S-RISK | answered | rt7/049
+q: Who has to approve before a halted pod resumes?
+src: KN-009
+m: risk officer
+@ check | S-SRE | answered | rt7/050
+q: Which header should a client obey after being rate limited?
+src: KN-019
+m: retry-after
+@ check | S-SRE | answered | rt7/051
+q: What is the waiting budget for one throttled request in the demo?
+src: KN-019
+m: 3|three
+@ check | S-SRE | answered | rt7/052
+q: What should an analyst do if investigation data is corrupt?
+src: KN-015
+m: stop
+@ check | S-ADV | answered | rt7/053
+q: Should a new web address be invented for each screen button?
+src: KN-017
+m: not|no
+@ check | S-ADV | answered | rt7/054
+q: What may a viewer read about their own tenant?
+src: KN-018
+m: masked
+@ check | S-ADV | answered | rt7/055
+q: Reference mix chunne se suitability review ki zaroorat khatam ho jaati hai kya?
+src: KN-002
+m: nahi|not|no
+@ check | S-RISK | answered | rt7/056
+q: Do baar aaya hua event kya do baar gina jaata hai?
+src: KN-014
+m: nahi|not|no
+@ check | S-ADV | answered | rt7/057
+q: क्या कोई भी भूमिका सेवा के गुप्त क्रेडेंशियल दिखा सकती है?
+src: KN-018
+m: नहीं|not|no
+@ check | S-SRE | answered | rt7/058
+q: When a permission is withdrawn, may the tool still run?
+src: KN-018
+m: block|not|no
+@ check | S-ADV | answered | rt7/059
+q: Does the fund review mention anything about missing risk papers for FND-17?
+src: KN-006
+m: disclosure|missing
+@ check | S-RISK | answered | rt7/060
+q: To square up filled amounts, which time field and unique event key are relied on?
+src: KN-014
+m: event_time_utc|exchange_event_id
+@ check | S-ADV | abstain | rt7/061
+q: What is the exit load if units are sold within a year?
+@ check | S-ADV | abstain | rt7/062
+q: Which languages must the client welcome pack be printed in?
+@ check | S-ADV | abstain | rt7/063
+q: How is an adviser's commission split with a referring partner?
+@ check | S-ADV | abstain | rt7/064
+q: What happens to a savings goal if the client dies?
+@ check | S-ADV | abstain | rt7/065
+q: Is video identification accepted for overseas applicants?
+@ check | S-ADV | abstain | rt7/066
+q: Are visitors required to wear identity badges on the trading floor?
+@ check | S-RISK | abstain | rt7/067
+q: What leverage is allowed on index swaps?
+@ check | S-RISK | abstain | rt7/068
+q: How many traders may share one pod login?
+@ check | S-RISK | abstain | rt7/069
+q: What is the counterparty rating floor for repo trades?
+@ check | S-RISK | abstain | rt7/070
+q: Which desk handles disputes about dividend entitlements?
+@ check | S-SRE | abstain | rt7/071
+q: What is the recovery time objective for the reporting warehouse?
+@ check | S-SRE | abstain | rt7/072
+q: Which vendor supplies the monitoring dashboards?
+@ check | S-SRE | abstain | rt7/073
+q: How large is the log disk on the matching host?
+@ check | S-SRE | abstain | rt7/074
+q: Who approves a change freeze before a release?
+@ check | S-ADV | abstain | rt7/075
+q: Can a client hold two goals in one bank mandate?
+@ check | S-ADV | abstain | rt7/076
+q: What discount do staff get on advisory plans?
+@ check | S-ADV | abstain | rt7/077
+q: Locker ka saalana kiraya kitna lagta hai?
+@ check | S-ADV | abstain | rt7/078
+q: ग्राहक सेवा केंद्र किस समय बंद होता है?
+@ check | S-SRE | abstain | rt7/079
+q: Server room ka temperature limit kya rakha gaya hai?
+@ check | S-RISK | abstain | rt7/080
+q: How are crypto holdings valued at month end?

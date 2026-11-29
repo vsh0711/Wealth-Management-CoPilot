@@ -15,7 +15,7 @@ WANTED = {
     "retrieval": ("rounds", "top_k", "passages_to_writer", "adequate"),
     "answering": ("retry_on", "retry_passages"),
     "fixes": ("code_answer", "hold_back", "contradiction", "repetition", "addresses",
-              "need_sufficient"),
+              "need_sufficient", "sure_passage", "word_cover"),
     "budget": ("input_tokens", "output_tokens", "writer_input_tokens"),
     "cache": ("entries",),
     "provider": ("retries", "wait_budget_seconds", "backoff_seconds",

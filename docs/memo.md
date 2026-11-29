@@ -198,7 +198,7 @@ V2 added rows aimed at V1 validation errors (router +274, judge +356, writer +24
 | Router data need and Hinglish intent | .678 to .620; .551 to .545 (test) |
 | Judge Hindi macro-F1 did not hold up | validation .47 to .59, test .43 to .35 |
 | Fewer cases pass | V1 23, V2 20 (run 1); 31, 28 (run 2) |
-| Fixes tried that did not pass their preset rule | 3-passage and retry variants; three first-run fixes; quoting evidence; requiring a sufficient passage |
+| Fixes tried that did not pass their preset rule | 3-passage and retry variants; three first-run fixes; quoting evidence; requiring a sufficient passage; 19 abstention variants on 80 new questions (`runtime/abstention/`: for example, one rightly held 7 more but lost good answers) |
 | Accepted despite the above | V2 stays because it passed the rule fixed before training; this is reported against that rule |
 
 Also changed after evaluation: review fixes (code), writer swap, hold-back rules, repetition and address checks, and after run 2 the access answer and an acronym match (C27, C16; effect on those cases is not evidence).

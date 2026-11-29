@@ -28,7 +28,8 @@ THIRD = paths.ROOT / "data" / "runtime_dev3"  # for the fixes after the first ca
 FOURTH = paths.ROOT / "data" / "runtime_dev4"  # for the output checks
 FIFTH = paths.ROOT / "data" / "runtime_dev5"  # to compare a candidate writer
 SIXTH = paths.ROOT / "data" / "runtime_dev6"  # for the A9 to A11 fixes
-PREFIXES = {SECOND: "RU", THIRD: "RV", FOURTH: "RW", FIFTH: "RX", SIXTH: "RY"}
+SEVENTH = paths.ROOT / "data" / "runtime_dev7"  # for the abstention fix
+PREFIXES = {SECOND: "RU", THIRD: "RV", FOURTH: "RW", FIFTH: "RX", SIXTH: "RY", SEVENTH: "RZ"}
 HALVES = ("tune", "check")
 STATES = ("answered", "draft", "clarify", "abstain", "refuse", "permission_denied")
 
@@ -103,7 +104,7 @@ def validate(rows: list[dict], sessions: SessionStore) -> list[str]:
 
 def earlier_requests(folder: Path) -> list[leakage.Text]:
     """The earlier practice sets, which a later set must not repeat."""
-    order = [FOLDER, SECOND, THIRD, FOURTH, FIFTH, SIXTH]
+    order = [FOLDER, SECOND, THIRD, FOURTH, FIFTH, SIXTH, SEVENTH]
     place = next((n for n, f in enumerate(order) if f.resolve() == folder.resolve()), 0)
     return [leakage.Text(r["id"], r["question"]) for earlier in order[:place]
             for r in map(json.loads,

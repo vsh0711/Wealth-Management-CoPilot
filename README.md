@@ -563,6 +563,13 @@ practice set, after review:
 uv run python -m copilot.engine.fixes
 ```
 
+Two switches that decline more often (`config/abstain_fix.toml`, 80 questions) did not pass their
+rule and stay off (`eval/runtime/abstention/`):
+
+```bash
+uv run python -m copilot.engine.abstaining --out reports/abstention
+```
+
 The repetition and address checks, now on, were judged separately (`config/output_checks.toml`):
 
 ```bash

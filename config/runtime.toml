@@ -51,6 +51,11 @@ addresses = true
 # need_sufficient: with no named record or computed figure, decline unless the judge called a
 # passage sufficient (config/holding_fixes.toml). Off until chosen by that rule.
 need_sufficient = false
+# sure_passage, word_cover: with no named record or computed figure, decline unless a passage is
+# judged sufficient with this confidence, or this share of the question's words appears in the
+# passages (config/abstain_fix.toml). 0 is off.
+sure_passage = 0.0
+word_cover = 0.0
 
 [budget]
 input_tokens = 4096   # KN-023 defaults

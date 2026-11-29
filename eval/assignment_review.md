@@ -17,8 +17,7 @@ Counts treat every item equally; they are not a score.
 | Order | Action | Effort |
 |---|---|---|
 | 1 | Record the demo; send the weights zip | your time |
-| 2 | Approve the abstention rule and questions (item 39) | your time |
-| 3 | Word record and calculation answers from code: changes a design you chose and needs a rule fixed first | medium |
+| 2 | Word record and calculation answers from code: changes a design you chose and needs a rule fixed first | medium |
 
 ## Scope and models (§1, §2)
 
@@ -77,7 +76,7 @@ Counts treat every item equally; they are not a score.
 | 36 | ✅ Met | Bounded loop: search, judge, rewrite or switch, cite or abstain | 2 rounds |  |
 | 37 | ✅ Met | Recall@k, MRR, citation precision, freshness, p95, failed examples | result files |  |
 | 38 | ✅ Met | Answer groundedness and unsupported-answer rate | 18 citations, rate of unknown figures, and all 18 answered writer replies read | **The result is poor:** 14 of 18 hold a false or unsupported statement |
-| 39 | ⚠️ Partly | Abstention quality on missing information | hold-back rules; rule and 80 new questions drafted | Waiting for your approval before anything is built or run |
+| 39 | ⚠️ Partly | Abstention quality on missing information | hold-back rules; `runtime/abstention/summary.md` | Two further switches tested on 80 new questions: none passed the approved rule, so none installed |
 | 40 | ✅ Met | Tests: injection, version conflict, missing, redacted, stale cache, adversarial | tests and cases |  |
 
 ## Runtime and routing (§5)

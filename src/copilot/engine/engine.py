@@ -18,7 +18,7 @@ from copilot.domain.errors import DomainError
 from copilot.domain.facts import PREFIX
 from copilot.domain.record_text import describe_record
 from copilot.engine import cache as caching
-from copilot.engine import access, computed, guards, holdback, provider
+from copilot.engine import abstention, access, computed, guards, holdback, provider
 from copilot.engine.contracts import Cancelled, Request, Trace
 from copilot.engine.provenance import Provenance
 from copilot.writer import checks, output
@@ -386,6 +386,12 @@ class Engine:
                 and not any(passage.label == "sufficient" for passage in passages):
             return self._fixed(trace, "abstain", "not_enough", "retrieval",
                                "only partial evidence was found")
+        if not found.hits and not figures:
+            offered = passages[:self.settings["retrieval"]["passages_to_writer"]]
+            fixes = self.settings["fixes"]
+            if why := abstention.reason(text, offered, self.evidence.vocabulary,
+                                        fixes["sure_passage"], fixes["word_cover"]):
+                return self._fixed(trace, "abstain", "not_enough", "retrieval", why)
         return self._write(request, trace, text, passages, found.hits, figures, drafting)
 
     @staticmethod
