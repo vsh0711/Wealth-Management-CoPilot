@@ -1,0 +1,8 @@
+W1130 21:02:21.249000 10286 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17001.40it/s]
+epoch 1/1: train 6.4763 val 6.3618 in 3s, peak 2.55 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.14it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.14it/s]
+e5-small: complete, 1 epoch(s), 0.051 training minutes, peak 2.545 GiB
+weights changed: 117,515,065 of 117,515,545 trainable
+full run estimate: about 9.9 minutes for 10 epochs
+log: <clone>/artifacts/runs/e5-small/smoke-final/run.json

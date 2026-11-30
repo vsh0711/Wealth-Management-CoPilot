@@ -24,7 +24,7 @@ export default function App() {
   return (
     <>
       <header className="bar">
-        <h1>Operations Copilot</h1>
+        <h1>Wealth Ops</h1>
         <nav aria-label="Screens">
           {[["ask", "Ask"], ["approvals", "Approvals"]].map(([key, label]) => (
             <button key={key} className={tab === key ? "tab on" : "tab"}

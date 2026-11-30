@@ -41,7 +41,7 @@ Fixed 23, partly fixed 6, open 4 (since S15: fixed 25, partly 7, open 1). Tests:
 | C2 | Fixed | Unsupported-answer rate in `cases/measures.md`; baselines do not check, so "not measured" |
 | C3 | Fixed | Route regret: 9 of 50 |
 | C4 | Partly | New runs record the estimate; the saved first run has none, so the column is empty |
-| C5 | Fixed | `runtime/cache.json` and table 05: 60 of 60 repeats from cache, identical, 1.8 s to under 1 ms, none shared across sign-ins |
+| C5 | Fixed | `runtime/cache.json` and table 05: 60 of 60 repeats from cache, identical, 1.7 s to under 1 ms (measured again on 30 November with the writer in use), none shared across sign-ins |
 | C6 | Fixed | C35 added; code-answered rows say so |
 | C7 | Partly | New practice sets are scanned against stress prompts and batch queries. RW-058 is still in `data/runtime_dev4` |
 | C8 | Partly | The user judged 18 citations and approved 63 Hindi and Hinglish rows (`eval/user_review/`); writer answers are not reviewed |

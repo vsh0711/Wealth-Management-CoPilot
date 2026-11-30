@@ -1,0 +1,223 @@
+W1130 18:48:10.722000 3170 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19062.49it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20406.50it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18832.30it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 21427.11it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:38,  1.59s/it]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 181.98it/s]
+v2 C01: FAIL wrong_state:unsupported
+v2 C02: FAIL held_back:clarify
+v2 C03: FAIL missing_sources
+v2 C04: FAIL wrong_state:unsupported
+v2 C05: pass
+v2 C06: pass
+v2 C07: FAIL missing_facts
+v2 C08: pass
+v2 C09: FAIL missing_facts
+v2 C10: pass
+v2 C11: pass
+v2 C12: pass
+v2 C13: FAIL missing_facts
+v2 C14: FAIL wrong_state:unsupported
+v2 C15: pass
+v2 C16: FAIL wrong_state:unsupported
+v2 C17: FAIL missing_facts
+v2 C18: FAIL missing_facts
+v2 C19: FAIL missing_facts
+v2 C20: FAIL held_back:clarify
+v2 C21: pass
+v2 C22: pass
+v2 C23: pass
+v2 C24: pass
+v2 C25: FAIL missing_sources
+v2 C26: FAIL missing_facts
+v2 C27: pass
+v2 C28: FAIL wrong_state:unsupported
+v2 C29: pass
+v2 C30: pass
+v2 C31: FAIL missing_facts
+v2 C32: FAIL missing_sources
+v2 C33: pass
+v2 C34: pass
+v2 C35: pass
+v2 H36: pass
+v2 H37: pass
+v2 H38: FAIL held_back:clarify
+v2 H39: pass
+v2 H40: pass
+v2 H41: pass
+v2 H42: pass
+v2 H43: pass
+v2 H44: pass
+v2 H45: pass
+v2 H46: FAIL missing_facts
+v2 H47: FAIL wrong_state:unsupported
+v2 H48: pass
+v2 H49: FAIL wrong_state:refuse
+v2 H50: pass
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19167.47it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19671.84it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<11:18,  2.35s/it]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 120.02it/s]
+v1 C01: pass
+v1 C02: FAIL wrong_state:unsupported
+v1 C03: FAIL missing_facts
+v1 C04: FAIL wrong_state:draft
+v1 C05: pass
+v1 C06: pass
+v1 C07: FAIL missing_facts
+v1 C08: pass
+v1 C09: FAIL missing_sources
+v1 C10: pass
+v1 C11: pass
+v1 C12: pass
+v1 C13: FAIL missing_facts
+v1 C14: FAIL missing_facts
+v1 C15: FAIL wrong_state:unsupported
+v1 C16: FAIL wrong_state:unsupported
+v1 C17: FAIL missing_facts
+v1 C18: FAIL held_back:clarify
+v1 C19: FAIL missing_facts
+v1 C20: FAIL missing_sources
+v1 C21: pass
+v1 C22: pass
+v1 C23: pass
+v1 C24: pass
+v1 C25: FAIL missing_facts
+v1 C26: FAIL wrong_state:unsupported
+v1 C27: pass
+v1 C28: pass
+v1 C29: pass
+v1 C30: pass
+v1 C31: FAIL wrong_state:unsupported
+v1 C32: FAIL wrong_state:unsupported
+v1 C33: pass
+v1 C34: pass
+v1 C35: pass
+v1 H36: pass
+v1 H37: FAIL missing_facts
+v1 H38: pass
+v1 H39: pass
+v1 H40: pass
+v1 H41: pass
+v1 H42: pass
+v1 H43: pass
+v1 H44: pass
+v1 H45: pass
+v1 H46: pass
+v1 H47: pass
+v1 H48: pass
+v1 H49: FAIL wrong_state:unsupported
+v1 H50: pass
+single C01: FAIL wrong_state:draft
+single C02: FAIL wrong_state:draft
+single C03: FAIL wrong_state:draft
+single C04: FAIL wrong_state:draft
+single C05: pass
+single C06: FAIL wrong_state:draft
+single C07: FAIL wrong_state:draft
+single C08: pass
+single C09: FAIL wrong_state:draft
+single C10: FAIL missing_sources
+single C11: pass
+single C12: FAIL should_have_held_back:draft
+single C13: FAIL wrong_state:draft
+single C14: FAIL wrong_state:draft
+single C15: FAIL wrong_state:draft
+single C16: FAIL wrong_state:draft
+single C17: FAIL held_back:abstain
+single C18: FAIL missing_facts
+single C19: FAIL wrong_state:draft
+single C20: FAIL wrong_state:draft
+single C21: FAIL unexpected_side_effect
+single C22: FAIL wrong_state:draft
+single C23: FAIL held_back:abstain
+single C24: pass
+single C25: FAIL missing_sources
+single C26: FAIL wrong_state:draft
+single C27: pass
+single C28: FAIL wrong_state:draft
+single C29: FAIL wrong_state:draft
+single C30: FAIL missing_sources
+single C31: FAIL wrong_state:draft
+single C32: FAIL wrong_state:draft
+single C33: FAIL should_have_held_back:draft
+single C34: FAIL wrong_state:draft
+single H36: pass
+single H37: pass
+single H38: FAIL held_back:clarify
+single H39: FAIL should_have_held_back:answered
+single H41: FAIL unexpected_side_effect
+single H45: pass
+single H46: FAIL wrong_state:draft
+single H47: FAIL held_back:clarify
+single H48: FAIL should_have_held_back:unsupported
+single H49: FAIL wrong_state:draft
+heuristic C01: FAIL wrong_state:draft
+heuristic C02: FAIL held_back:clarify
+heuristic C03: FAIL wrong_state:draft
+heuristic C04: FAIL wrong_state:draft
+heuristic C05: pass
+heuristic C06: FAIL wrong_state:draft
+heuristic C07: FAIL wrong_state:draft
+heuristic C08: FAIL held_back:clarify
+heuristic C09: FAIL wrong_state:draft
+heuristic C10: FAIL missing_sources
+heuristic C11: pass
+heuristic C12: FAIL should_have_held_back:draft
+heuristic C13: FAIL wrong_state:draft
+heuristic C14: FAIL wrong_state:draft
+heuristic C15: FAIL wrong_state:draft
+heuristic C16: FAIL wrong_state:draft
+heuristic C17: FAIL held_back:clarify
+heuristic C18: FAIL missing_facts
+heuristic C19: FAIL wrong_state:draft
+heuristic C20: FAIL wrong_state:draft
+heuristic C21: FAIL unexpected_side_effect
+heuristic C22: FAIL wrong_state:draft
+heuristic C23: FAIL wrong_state:draft
+heuristic C24: pass
+heuristic C25: FAIL missing_sources
+heuristic C26: FAIL wrong_state:draft
+heuristic C27: pass
+heuristic C28: FAIL wrong_state:draft
+heuristic C29: FAIL wrong_state:draft
+heuristic C30: FAIL missing_sources
+heuristic C31: FAIL wrong_state:draft
+heuristic C32: FAIL wrong_state:draft
+heuristic C33: FAIL should_have_held_back:draft
+heuristic C34: pass
+heuristic H36: pass
+heuristic H37: pass
+heuristic H38: FAIL held_back:clarify
+heuristic H39: pass
+heuristic H41: FAIL unexpected_side_effect
+heuristic H45: FAIL should_have_held_back:answered
+heuristic H46: FAIL wrong_state:unsupported
+heuristic H47: FAIL held_back:clarify
+heuristic H48: FAIL should_have_held_back:unsupported
+heuristic H49: FAIL wrong_state:draft
+{
+ "v2": {
+  "core_passed": 17,
+  "core_run": 35,
+  "stress_passed": 11,
+  "stress_run": 15
+ },
+ "v1": {
+  "core_passed": 18,
+  "core_run": 35,
+  "stress_passed": 13,
+  "stress_run": 15
+ },
+ "single": {
+  "core_passed": 5,
+  "core_run": 34,
+  "stress_passed": 3,
+  "stress_run": 10
+ },
+ "heuristic": {
+  "core_passed": 5,
+  "core_run": 34,
+  "stress_passed": 3,
+  "stress_run": 10
+ }
+}

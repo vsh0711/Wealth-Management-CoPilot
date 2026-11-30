@@ -1,0 +1,3 @@
+{"setup": "default-only", "baseline_rss_mb": 246, "models": [{"key": "minilm-embed", "load_s": 2.85, "query_p50_ms": 2.68, "query_p95_ms": 2.89, "passages_per_s": 344.3}], "sampled_peak_rss_mb": 506}
+{"setup": "hinglish-only", "baseline_rss_mb": 246, "models": [{"key": "e5-embed", "load_s": 4.13, "query_p50_ms": 5.62, "query_p95_ms": 6.72, "passages_per_s": 143.9}], "sampled_peak_rss_mb": 880}
+{"setup": "both-loaded", "baseline_rss_mb": 247, "models": [{"key": "minilm-embed", "load_s": 3.11, "query_p50_ms": 2.81, "query_p95_ms": 3.16, "passages_per_s": 281.9}, {"key": "e5-embed", "load_s": 1.28, "query_p50_ms": 6.02, "query_p95_ms": 6.54, "passages_per_s": 118.3}], "sampled_peak_rss_mb": 981}

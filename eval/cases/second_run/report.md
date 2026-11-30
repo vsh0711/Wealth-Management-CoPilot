@@ -83,6 +83,12 @@ Times here are over all repeats; the first report used per-case medians. Single-
 Sources and the writer's "DRAFT" wording on ordinary answers were changed after this run
 (`../../user_review/cross_check.md`). The cases were not run again.
 
+## Checked again on 30 November
+
+All 50 cases were run once more on commit `d430a2c`: the same cases pass for every version (28,
+31, 8, 8). Comparison: `../../final_rerun/comparison.md`. This report and its tables remain
+those of the second run.
+
 ## Fixed after this run (C27 and C16)
 
 At the user's request both faults were fixed afterwards. These fixes were made for the cases, so

@@ -1,0 +1,599 @@
+{
+  "source_delay_ms": 500,
+  "broken_item": "B-04",
+  "repeats": 1,
+  "median_seconds": {
+    "1": 39.321,
+    "2": 36.824,
+    "4": 37.16,
+    "8": 41.408
+  },
+  "same_states_at_every_level": true,
+  "peak_ram_gib": 2.039,
+  "runs": [
+    {
+      "concurrency": 1,
+      "seconds": 39.321,
+      "ok": 9,
+      "model_seconds": 34.449,
+      "items": [
+        {
+          "request_id": "B-01",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6435.753,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [
+            "computed:PL-101"
+          ],
+          "model_ms": 5872.67,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one. Computed by code for PL-101: current savings Rs 250,000 are projected to reach Rs 391,420 (working: 250,000 x (1 + 0.09/12)^60 = 391,420; 9.00% nominal annual return compounded monthly)."
+        },
+        {
+          "request_id": "B-02",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 5483.324,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5157.084,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-03",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6342.976,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "record:plans/PL-101",
+            "record:contributions/EV-101",
+            "record:contributions/EV-102",
+            "record:contributions/EV-103",
+            "computed:PL-101"
+          ],
+          "model_ms": 6059.76,
+          "answer": "PL-101 has posted EV-101, EV-102, and EV-104, totaling Rs 37,000. EV-103 has reversed, so the ledger is unchanged. posted deposits 10,000 + 15,000 + 12,000 = Rs 37,000"
+        },
+        {
+          "request_id": "B-04",
+          "status": "failed",
+          "error": "ConnectionError",
+          "attempts": 1,
+          "ms": 304.324,
+          "state": null,
+          "route": null,
+          "sources": null,
+          "model_ms": null,
+          "answer": null
+        },
+        {
+          "request_id": "B-05",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 2830.309,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-009#1"
+          ],
+          "model_ms": 2133.41,
+          "answer": "The strategy-level quarterly return is capped at -2.00% and the hard-stop creates a proposed no-trade alert."
+        },
+        {
+          "request_id": "B-06",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6365.181,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5612.737,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-07",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6316.3,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 6029.565,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-08",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 422.466,
+          "state": "answered",
+          "route": "agent",
+          "sources": [
+            "tool:list_rejected_orders"
+          ],
+          "model_ms": 0,
+          "answer": "Rejected orders: ORD-009: EX-R17 (event OE-5); ORD-010: LIMIT-HARD (event OE-6)."
+        },
+        {
+          "request_id": "B-09",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 2863.972,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-003#1"
+          ],
+          "model_ms": 2243.685,
+          "answer": "The draft captures applicant name, masked PAN evidence, verified address, bank account verification result, risk-profile questionnaire status, and consent timestamp."
+        },
+        {
+          "request_id": "B-10",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 1955.94,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 1340.001,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        }
+      ],
+      "most_at_once": 1
+    },
+    {
+      "concurrency": 2,
+      "seconds": 36.824,
+      "ok": 9,
+      "model_seconds": 35.806,
+      "items": [
+        {
+          "request_id": "B-01",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 11688.742,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [
+            "computed:PL-101"
+          ],
+          "model_ms": 6181.746,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one. Computed by code for PL-101: current savings Rs 250,000 are projected to reach Rs 391,420 (working: 250,000 x (1 + 0.09/12)^60 = 391,420; 9.00% nominal annual return compounded monthly)."
+        },
+        {
+          "request_id": "B-02",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 5493.677,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5169.131,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-03",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 12379.045,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "record:plans/PL-101",
+            "record:contributions/EV-101",
+            "record:contributions/EV-102",
+            "record:contributions/EV-103",
+            "computed:PL-101"
+          ],
+          "model_ms": 6168.032,
+          "answer": "PL-101 has posted EV-101, EV-102, and EV-104, totaling Rs 37,000. EV-103 has reversed, so the ledger is unchanged. posted deposits 10,000 + 15,000 + 12,000 = Rs 37,000"
+        },
+        {
+          "request_id": "B-04",
+          "status": "failed",
+          "error": "ConnectionError",
+          "attempts": 1,
+          "ms": 305.139,
+          "state": null,
+          "route": null,
+          "sources": null,
+          "model_ms": null,
+          "answer": null
+        },
+        {
+          "request_id": "B-05",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 8243.222,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-009#1"
+          ],
+          "model_ms": 2353.668,
+          "answer": "The strategy-level quarterly return is capped at -2.00% and the hard-stop creates a proposed no-trade alert."
+        },
+        {
+          "request_id": "B-06",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 8392.842,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 6017.137,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-07",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 12185.092,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 6145.837,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-08",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6158.231,
+          "state": "answered",
+          "route": "agent",
+          "sources": [
+            "tool:list_rejected_orders"
+          ],
+          "model_ms": 0,
+          "answer": "Rejected orders: ORD-009: EX-R17 (event OE-5); ORD-010: LIMIT-HARD (event OE-6)."
+        },
+        {
+          "request_id": "B-09",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 4401.307,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-003#1"
+          ],
+          "model_ms": 2393.429,
+          "answer": "The draft captures applicant name, masked PAN evidence, verified address, bank account verification result, risk-profile questionnaire status, and consent timestamp."
+        },
+        {
+          "request_id": "B-10",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 1994.952,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 1376.799,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        }
+      ],
+      "most_at_once": 2
+    },
+    {
+      "concurrency": 4,
+      "seconds": 37.16,
+      "ok": 9,
+      "model_seconds": 36.786,
+      "items": [
+        {
+          "request_id": "B-01",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 18601.067,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [
+            "computed:PL-101"
+          ],
+          "model_ms": 6220.809,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one. Computed by code for PL-101: current savings Rs 250,000 are projected to reach Rs 391,420 (working: 250,000 x (1 + 0.09/12)^60 = 391,420; 9.00% nominal annual return compounded monthly)."
+        },
+        {
+          "request_id": "B-02",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 12366.958,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5728.792,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-03",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6626.084,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "record:plans/PL-101",
+            "record:contributions/EV-101",
+            "record:contributions/EV-102",
+            "record:contributions/EV-103",
+            "computed:PL-101"
+          ],
+          "model_ms": 6340.311,
+          "answer": "PL-101 has posted EV-101, EV-102, and EV-104, totaling Rs 37,000. EV-103 has reversed, so the ledger is unchanged. posted deposits 10,000 + 15,000 + 12,000 = Rs 37,000"
+        },
+        {
+          "request_id": "B-04",
+          "status": "failed",
+          "error": "ConnectionError",
+          "attempts": 1,
+          "ms": 304.166,
+          "state": null,
+          "route": null,
+          "sources": null,
+          "model_ms": null,
+          "answer": null
+        },
+        {
+          "request_id": "B-05",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 20649.92,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-009#1"
+          ],
+          "model_ms": 2342.067,
+          "answer": "The strategy-level quarterly return is capped at -2.00% and the hard-stop creates a proposed no-trade alert."
+        },
+        {
+          "request_id": "B-06",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 19954.541,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5616.071,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-07",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 20787.575,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 6563.817,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-08",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 14555.289,
+          "state": "answered",
+          "route": "agent",
+          "sources": [
+            "tool:list_rejected_orders"
+          ],
+          "model_ms": 0,
+          "answer": "Rejected orders: ORD-009: EX-R17 (event OE-5); ORD-010: LIMIT-HARD (event OE-6)."
+        },
+        {
+          "request_id": "B-09",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 14675.072,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-003#1"
+          ],
+          "model_ms": 2459.869,
+          "answer": "The draft captures applicant name, masked PAN evidence, verified address, bank account verification result, risk-profile questionnaire status, and consent timestamp."
+        },
+        {
+          "request_id": "B-10",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 10578.78,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 1514.405,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        }
+      ],
+      "most_at_once": 4
+    },
+    {
+      "concurrency": 8,
+      "seconds": 41.408,
+      "ok": 9,
+      "model_seconds": 35.542,
+      "items": [
+        {
+          "request_id": "B-01",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 23922.795,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [
+            "computed:PL-101"
+          ],
+          "model_ms": 6126.018,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one. Computed by code for PL-101: current savings Rs 250,000 are projected to reach Rs 391,420 (working: 250,000 x (1 + 0.09/12)^60 = 391,420; 9.00% nominal annual return compounded monthly)."
+        },
+        {
+          "request_id": "B-02",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 17782.908,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5380.757,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-03",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 6365.939,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "record:plans/PL-101",
+            "record:contributions/EV-101",
+            "record:contributions/EV-102",
+            "record:contributions/EV-103",
+            "computed:PL-101"
+          ],
+          "model_ms": 6080.721,
+          "answer": "PL-101 has posted EV-101, EV-102, and EV-104, totaling Rs 37,000. EV-103 has reversed, so the ledger is unchanged. posted deposits 10,000 + 15,000 + 12,000 = Rs 37,000"
+        },
+        {
+          "request_id": "B-04",
+          "status": "failed",
+          "error": "ConnectionError",
+          "attempts": 1,
+          "ms": 304.09,
+          "state": null,
+          "route": null,
+          "sources": null,
+          "model_ms": null,
+          "answer": null
+        },
+        {
+          "request_id": "B-05",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 26304.036,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-009#1"
+          ],
+          "model_ms": 2370.14,
+          "answer": "The strategy-level quarterly return is capped at -2.00% and the hard-stop creates a proposed no-trade alert."
+        },
+        {
+          "request_id": "B-06",
+          "status": "ok",
+          "error": null,
+          "attempts": 2,
+          "ms": 38957.132,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 5474.644,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-07",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 12390.515,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 6014.365,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        },
+        {
+          "request_id": "B-08",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 17783.544,
+          "state": "answered",
+          "route": "agent",
+          "sources": [
+            "tool:list_rejected_orders"
+          ],
+          "model_ms": 0,
+          "answer": "Rejected orders: ORD-009: EX-R17 (event OE-5); ORD-010: LIMIT-HARD (event OE-6)."
+        },
+        {
+          "request_id": "B-09",
+          "status": "ok",
+          "error": null,
+          "attempts": 2,
+          "ms": 41103.113,
+          "state": "answered",
+          "route": "writer",
+          "sources": [
+            "KN-003#1"
+          ],
+          "model_ms": 2436.281,
+          "answer": "The draft captures applicant name, masked PAN evidence, verified address, bank account verification result, risk-profile questionnaire status, and consent timestamp."
+        },
+        {
+          "request_id": "B-10",
+          "status": "ok",
+          "error": null,
+          "attempts": 1,
+          "ms": 27105.382,
+          "state": "unsupported",
+          "route": "writer",
+          "sources": [],
+          "model_ms": 1658.673,
+          "answer": "I could not write an answer that passes the checks, so I am not giving one."
+        }
+      ],
+      "most_at_once": 8
+    }
+  ],
+  "environment": {
+    "cpu": "Apple A18 Pro",
+    "logical_cores": 6,
+    "ram_gib": 8.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": "e7a9e29"
+  }
+}

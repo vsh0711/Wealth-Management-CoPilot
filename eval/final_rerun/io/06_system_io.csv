@@ -1,0 +1,23 @@
+run_id,num_docs,num_bytes,batch_size,concurrency,index_seconds,throughput_docs_sec,p50_ms,p95_ms,peak_ram_mb,failed_records,notes
+index-1000-b1,1000,537411,1,1,13.94,71.7,3.426,4.261,434.5,5,full build; 3842 passages; times are per embedding batch
+index-1000-b16,1000,537411,16,1,5.968,167.6,24.035,26.361,450.2,5,full build; 3842 passages; times are per embedding batch
+update-1000-b16,1000,536985,16,1,0.208,4800.6,19.12,21.845,460.7,5,"incremental: 10 changed, 10 added, 10 removed; 75 passages embedded, 3766 reused"
+search-keyword-1000,1000,7438646,1,1,0.243,411.7,2.326,2.661,469.1,0,100 keyword searches; times are per search; first search 14 ms and is left out; throughput column is searches/s
+search-vector-1000,1000,7438646,1,1,0.524,191.0,5.137,5.555,469.1,0,100 vector searches; times are per search; first search 9 ms and is left out; throughput column is searches/s
+index-1000-b64,1000,537411,64,1,5.427,184.3,88.524,93.903,518.3,5,full build; 3842 passages; times are per embedding batch
+index-5000-b1,5000,2684552,1,1,72.063,69.4,3.4,4.545,466.3,5,full build; 19137 passages; times are per embedding batch
+index-5000-b16,5000,2684552,16,1,32.113,155.7,25.834,29.277,496.0,5,full build; 19137 passages; times are per embedding batch
+update-5000-b16,5000,2683536,16,1,1.338,3736.6,24.344,26.697,535.6,5,"incremental: 50 changed, 50 added, 50 removed; 384 passages embedded, 18749 reused"
+search-keyword-5000,5000,36960862,1,1,1.278,78.3,12.319,14.322,543.0,0,100 keyword searches; times are per search; first search 63 ms and is left out; throughput column is searches/s
+search-vector-5000,5000,36960862,1,1,1.735,57.6,17.168,17.994,543.0,0,100 vector searches; times are per search; first search 28 ms and is left out; throughput column is searches/s
+index-5000-b64,5000,2684552,64,1,35.318,141.6,106.987,167.022,592.2,5,full build; 19137 passages; times are per embedding batch
+stream-10000-b1,10210,1997362,1,1,4.392,2324.7,0.368,0.511,225.8,10,"events, not documents; 10000 stored, 150 repeats, 50 conflicts; times are per saved batch"
+stream-10000-b100,10210,1997362,100,1,0.199,51306.5,0.806,0.905,224.0,10,"events, not documents; 10000 stored, 150 repeats, 50 conflicts; times are per saved batch"
+stream-10000-b1000,10210,1997362,1000,1,0.144,70902.8,3.434,3.993,224.8,10,"events, not documents; 10000 stored, 150 repeats, 50 conflicts; times are per saved batch"
+stream-100000-b1,102100,20073634,1,1,43.947,2323.3,0.355,0.527,219.1,100,"events, not documents; 100000 stored, 1500 repeats, 500 conflicts; times are per saved batch"
+stream-100000-b100,102100,20073634,100,1,2.038,50098.1,0.86,1.042,224.3,100,"events, not documents; 100000 stored, 1500 repeats, 500 conflicts; times are per saved batch"
+stream-100000-b1000,102100,20073634,1000,1,1.424,71699.4,3.584,4.033,224.5,100,"events, not documents; 100000 stored, 1500 repeats, 500 conflicts; times are per saved batch"
+fetch-1000-c1,1005,537411,1,1,23.52,42.7,22.168,32.132,219.5,5,"simulated source, typical delay 20 ms; 29 retried after a rate limit; at most 1 at once; times are per item"
+fetch-1000-c2,1005,537411,1,2,11.514,87.3,21.794,31.6,219.7,5,"simulated source, typical delay 20 ms; 29 retried after a rate limit; at most 2 at once; times are per item"
+fetch-1000-c4,1005,537411,1,4,5.658,177.6,21.187,31.234,218.8,5,"simulated source, typical delay 20 ms; 29 retried after a rate limit; at most 4 at once; times are per item"
+fetch-1000-c8,1005,537411,1,8,2.824,355.9,21.125,31.404,220.1,5,"simulated source, typical delay 20 ms; 29 retried after a rate limit; at most 8 at once; times are per item"

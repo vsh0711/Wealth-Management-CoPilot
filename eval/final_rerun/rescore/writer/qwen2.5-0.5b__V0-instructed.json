@@ -1,0 +1,2564 @@
+{
+  "model": "qwen2.5-0.5b",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "version": "V0",
+  "baseline": "instructed",
+  "run_id": null,
+  "checkpoint": null,
+  "split": "validation",
+  "data": {
+    "writer_val.jsonl": "2744ac1c6dc76f2defd352206aff15fd4928540826a67b01517e1e6acc2d04a1",
+    "writer_val_extra.jsonl": "e85fdea5b5008b337335d6c60f235ee053724b2cff79250950fe92e05dfda542",
+    "facts.json": "d6ac1ed1f8e2d1fd94e0bfdf22374089dea4f2758651dcb1678c50588bfe27b8"
+  },
+  "model_bytes": 999586347,
+  "adapter_bytes": 0,
+  "peak_ram_gib": 2.037,
+  "score": 0.2869,
+  "rows": 150,
+  "status_macro_f1": 0.0121,
+  "format_validity": 0.0,
+  "facts_stated": 0.4022,
+  "supported": 0.7333,
+  "status_accuracy": 0.0067,
+  "per_status": {
+    "answered": {
+      "rows": 30,
+      "recall": 0.0333,
+      "precision": 0.3333
+    },
+    "clarify": {
+      "rows": 30,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "abstain": {
+      "rows": 30,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "refuse": {
+      "rows": 30,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    "draft": {
+      "rows": 30,
+      "recall": 0.0,
+      "precision": 0.0
+    }
+  },
+  "with_fallback": {
+    "score": 0.5899,
+    "rows": 150,
+    "status_macro_f1": 0.0667,
+    "format_validity": 1.0,
+    "facts_stated": 0.2928,
+    "supported": 1.0,
+    "status_accuracy": 0.2,
+    "per_status": {
+      "answered": {
+        "rows": 30,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "clarify": {
+        "rows": 30,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "abstain": {
+        "rows": 30,
+        "recall": 1.0,
+        "precision": 0.2
+      },
+      "refuse": {
+        "rows": 30,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "draft": {
+        "rows": 30,
+        "recall": 0.0,
+        "precision": 0.0
+      }
+    },
+    "used": 150
+  },
+  "repetition": {
+    "distinct_answers": 0.7533,
+    "most_common_opening": [
+      {
+        "words": "draft",
+        "share": 0.2467
+      },
+      {
+        "words": "based on the provided",
+        "share": 0.0467
+      },
+      {
+        "words": "draft subject: request for",
+        "share": 0.02
+      }
+    ],
+    "copied_training_answer": 0.0,
+    "drafts_marked": 0.7
+  },
+  "groups": {
+    "language": {
+      "en": {
+        "score": 0.2908,
+        "rows": 95,
+        "status_macro_f1": 0.0,
+        "format_validity": 0.0,
+        "facts_stated": 0.5211,
+        "supported": 0.6421,
+        "status_accuracy": 0.0
+      },
+      "hi": {
+        "score": 0.275,
+        "rows": 20,
+        "status_macro_f1": 0.0,
+        "format_validity": 0.0,
+        "facts_stated": 0.25,
+        "supported": 0.85,
+        "status_accuracy": 0.0
+      },
+      "hl": {
+        "score": 0.2813,
+        "rows": 35,
+        "status_macro_f1": 0.0444,
+        "format_validity": 0.0,
+        "facts_stated": 0.1667,
+        "supported": 0.9143,
+        "status_accuracy": 0.0286
+      }
+    },
+    "origin": {
+      "added": {
+        "score": 0.2787,
+        "rows": 100,
+        "status_macro_f1": 0.0,
+        "format_validity": 0.0,
+        "facts_stated": 0.335,
+        "supported": 0.78,
+        "status_accuracy": 0.0
+      },
+      "first_frozen": {
+        "score": 0.3025,
+        "rows": 50,
+        "status_macro_f1": 0.0333,
+        "format_validity": 0.0,
+        "facts_stated": 0.5367,
+        "supported": 0.64,
+        "status_accuracy": 0.02
+      }
+    }
+  },
+  "latency": {
+    "p50_ms": 3275.353,
+    "p95_ms": 10310.185,
+    "output_tokens_per_second": 15.4
+  },
+  "tokens": {
+    "source": "actual",
+    "input": 33955,
+    "output": 10406,
+    "cut_off": 26
+  },
+  "replies": [
+    {
+      "id": "W-val-001",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:target:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "The PL-101 objective cost by the time the plan ends would be approximately **1,531,538** Indian Inrupees (INR). This amount reflects the inflation-adjusted value based on the assumed annual percentage rate of 5%, which has been applied to the initial corpus value of INR 250,000.",
+      "input_tokens": 369,
+      "output_tokens": 77,
+      "cut_off": false,
+      "ms": 4593.138
+    },
+    {
+      "id": "W-val-002",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "2",
+        "6",
+        "1281538"
+      ],
+      "citations": [
+        "KN-001:2",
+        "KN-001:5-6",
+        "record:plans/PL-101",
+        "computed:monthly:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "To determine how much goes into each month for PL-101 to close its shortfall, we'll follow these steps:\n\n1. **Calculate the total shortfall**: The shortfall is the difference between the planned corpus and the current corpus.\n\n   Planned corpus: Rs 1,531,538\n   Current corpus: Rs 250,000\n\n   Shortfall = Planned corpus - Current corpus\n   Shortfall = Rs 1,531,538 - Rs 250,000\n   Shortfall = Rs 1,281,538\n\n2. **Determine the funding gap**: The funding gap is the amount needed to cover the shortfall over the specified period.\n\n   Horizon months: 6",
+      "input_tokens": 480,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9460.206
+    },
+    {
+      "id": "W-val-003",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:projected:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "Today's planned corpus growth into PL-101 is expected to be approximately Rs 391,420. This amount represents the cumulative growth from the initial corpus of Rs 250,000 over a period of 60 months, assuming a nominal annual return of 9%.",
+      "input_tokens": 399,
+      "output_tokens": 65,
+      "cut_off": false,
+      "ms": 4488.656
+    },
+    {
+      "id": "W-val-004",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "2",
+        "22000"
+      ],
+      "citations": [
+        "record:plans/PL-101",
+        "record:contributions/EV-101",
+        "record:contributions/EV-102",
+        "record:contributions/EV-103",
+        "record:contributions/EV-104",
+        "computed:ledger:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "To calculate the total PL-101 deposit amounts, we'll add them together:\n\n1. Plotted deposits: 10,000\n2. Counted deposits: 12,000\n\nTotal PL-101 deposits: 10,000 + 12,000 = Rs 22,000",
+      "input_tokens": 608,
+      "output_tokens": 79,
+      "cut_off": false,
+      "ms": 5076.595
+    },
+    {
+      "id": "W-val-005",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "20"
+      ],
+      "citations": [
+        "KN-009:1",
+        "KN-009:4",
+        "record:positions/POS-104",
+        "record:pods/P-ALPHA",
+        "computed:carry:POS-104@1.00/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "Yes, the overnight holding amount in POS-104 is within the limit. The overnight notional amount is 220,000 INR, and the capital is 20 million INR. The overnight notional-to-capital ratio is 1.10%, which is below the 1.00% ceiling set in KN-009. Therefore, the overnight holding amount does not exceed the defined threshold equality.",
+      "input_tokens": 419,
+      "output_tokens": 93,
+      "cut_off": false,
+      "ms": 5603.712
+    },
+    {
+      "id": "W-val-006",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:pods/P-BETA",
+        "computed:day:P-BETA@-0.40/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "Yes, the pod ID P-BETA has hit today's loss stop. The day result (-0.20%) is less than the threshold (-0.40%), indicating that the strategy-level quarterly return has been below the specified limit.",
+      "input_tokens": 338,
+      "output_tokens": 50,
+      "cut_off": false,
+      "ms": 3135.763
+    },
+    {
+      "id": "W-val-007",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:strategies/ST-07"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided information, there is no specific requirement for ST-07 to be suspended. The key points from the given text are:\n\n1. **Strategy-Level Quarterly Return**: The strategy-level quarterly return (`quarter_return_percent`) is `-2.1%`.\n2. **Quarterly Return Requirement**: For the strategy to remain active, the quarterly return must be less than or equal to `-2.00%`.\n\nSince the current quarterly return is `-2.1%,` which is greater than `-2.00%`, ST-07 does not meet the requirement to be suspended.\n\nTherefore, based on the available information, ST-07 does not need to be suspended.",
+      "input_tokens": 286,
+      "output_tokens": 142,
+      "cut_off": false,
+      "ms": 8736.743
+    },
+    {
+      "id": "W-val-008",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:order_events/OE-5"
+      ],
+      "fallback": "layout",
+      "raw": "The order ID 009 was rejected because it exceeds the maximum allowed quantity for the specified product category. The maximum allowed quantity is 20 units per order.",
+      "input_tokens": 245,
+      "output_tokens": 35,
+      "cut_off": false,
+      "ms": 3207.618
+    },
+    {
+      "id": "W-val-009",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": "layout",
+      "raw": "To project the target for PL-203, we'll use the provided data:\n\n- Plan ID: PL-203\n- Client ID: CL-203\n- Goal ID: GL-203\n- Horizon Months: 10\n- Base Goal Cost Inr: 450000\n- Assumed Inflation Rate: Missing\n- Expected Return: 0.06\n- Current Corpus Inr: 100000\n\nSince the assumption about inflation is \"Missing,\" we will assume that the inflation rate remains constant at the same level over the forecast period.\n\nCalculation:\nExpected return = Base Goal Cost * (1 + Expected Return)\nExpected return = 450000 * (1",
+      "input_tokens": 276,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9973.939
+    },
+    {
+      "id": "W-val-010",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": "layout",
+      "raw": "The pod has not breached the specified conditions for intraday daily drawdown, overnight gross carry, and strategy-level quarterly return. The indicators do not trigger any violations as per the given criteria.",
+      "input_tokens": 230,
+      "output_tokens": 39,
+      "cut_off": false,
+      "ms": 2250.157
+    },
+    {
+      "id": "W-val-011",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Monthly amount for the client's goal can be calculated using the formula:\n\nMonthly Amount = Goal * Annuity Factor\n\nWhere:\n- Monthly Amount = Goal * Annuity Factor\n- Goal = The total amount the client wants to achieve over time\n- Annuity Factor = 1 + (1 + Rate)^(-Periods)\n\nWithout specific values for \"Goal\" and \"Rate,\" I cannot provide a numerical answer. If you have additional data or know the rate, please share it so I can calculate the exact monthly amount for your goal.",
+      "input_tokens": 176,
+      "output_tokens": 110,
+      "cut_off": false,
+      "ms": 6066.714
+    },
+    {
+      "id": "W-val-012",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1"
+      ],
+      "citations": [
+        "KN-002:4-5"
+      ],
+      "fallback": "layout",
+      "raw": "To determine which investment mix is better between the two options provided, we need to consider several factors such as risk tolerance, expected returns, and potential risks associated with each option.\n\n**MP-CONS:**\n- Equity: 20%\n- Debt: 70%\n- Gold: 10%\n\n**MP-BAL:**\n- Equity: 55%\n- Debt: 35%\n- Gold: 10%\n\n### Analysis:\n\n1. **Risk Tolerance:**\n   - **MP-CONS:** This portfolio has a higher percentage allocated to equity (20%) compared to MP-BAL's 55% allocation. Higher equity exposure increases overall risk but also provides greater potential for growth.\n   - **MP-BAL:** This portfolio has a lower percentage allocated",
+      "input_tokens": 215,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10114.488
+    },
+    {
+      "id": "W-val-013",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "5"
+      ],
+      "citations": [
+        "KN-013:1"
+      ],
+      "fallback": "layout",
+      "raw": "To calculate the exposure at default for this counterparty, we need to consider several factors including the stress exposure over a five-business-day margin period of risk (MPOR), the unsettled variation margin, and the eligible collateral.\n\nGiven that the counterparty has a 10% illustrative haircut, let's break down the calculation:\n\n1. **Stress Exposure**: This represents the expected loss under extreme market conditions. It can be estimated based on historical data or other relevant metrics. Let's assume a hypothetical value for stress exposure as follows:\n   - Stress exposure = 5% of total assets\n\n2. **Unsettled Variation Margin**: This accounts for unexpected changes in the financial condition of the counterparty. It should be considered as part of the overall exposure but not directly related to the",
+      "input_tokens": 210,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 11038.093
+    },
+    {
+      "id": "W-val-014",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-017:1"
+      ],
+      "fallback": "layout",
+      "raw": "GET /api/v1/clients/{client_id}/profile?include=kyc_status, with authorization scope client:read.",
+      "input_tokens": 192,
+      "output_tokens": 26,
+      "cut_off": false,
+      "ms": 1785.084
+    },
+    {
+      "id": "W-val-015",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1",
+        "KN-005:1"
+      ],
+      "fallback": "layout",
+      "raw": "The status of back-to-business day processing eligibility is determined by a 15:00 IST request cutoff on business days. Therefore, payout requests had to be submitted within that timeframe.",
+      "input_tokens": 227,
+      "output_tokens": 39,
+      "cut_off": false,
+      "ms": 2988.5
+    },
+    {
+      "id": "W-val-016",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The adviser's onboarding process appears to be comprehensive, covering all required fields and ensuring that all prerequisites have been met before proceeding to the next step. The status \"pending\" indicates that there were no issues identified during the onboarding process, which suggests that everything has been correctly configured and validated.\n\nHowever, without specific feedback from the adviser regarding the completeness of their onboarding, we cannot definitively conclude whether the process is fully completed. It would be advisable for the adviser to verify the status of each field manually after completing the onboarding steps to ensure accuracy.",
+      "input_tokens": 229,
+      "output_tokens": 113,
+      "cut_off": false,
+      "ms": 7214.223
+    },
+    {
+      "id": "W-val-017",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Gold trading on the test system as of today does not have real-time access to live NAV, gold, FX, or market prices. The system relies on historical data and may not provide current market conditions for gold trades. For up-to-date information, you would need to check financial news sources or consult a financial advisor who can provide real-time market updates.",
+      "input_tokens": 179,
+      "output_tokens": 72,
+      "cut_off": false,
+      "ms": 4068.173
+    },
+    {
+      "id": "W-val-018",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The SkyHigh Saver product does not have any specific charges associated with it according to the provided information. The document mentions that the product has been approved for use but does not specify any additional fees or charges. Therefore, based solely on the available data, there are no charges associated with the SkyHigh Saver product.",
+      "input_tokens": 183,
+      "output_tokens": 65,
+      "cut_off": false,
+      "ms": 5186.137
+    },
+    {
+      "id": "W-val-019",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The goal needs to be converted from USD to dollars at today's exchange rate. To do this, we would typically use an API that provides real-time currency conversion rates for various currencies. Since there is no direct API available for converting USD to other currencies like gold or FX, I will assume we have access to such an API.\n\nAssuming we have an API endpoint that returns the current exchange rate between USD and another currency, let's say EUR (Euro), which is commonly used as a reference point:\n\n1. **API Endpoint**: `https://api.example.com/convert?from=USD&to=EUR`\n\n2. **Response Format**: This response should include the current exchange rate in USD/EUR format.\n\n3. **Calculation**: We can then convert the USD amount to EUR using",
+      "input_tokens": 182,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9956.443
+    },
+    {
+      "id": "W-val-020",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The identity vendor returned the applicant's personal identification number (PIN) as their verification code.",
+      "input_tokens": 180,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1201.66
+    },
+    {
+      "id": "W-val-021",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-004:2"
+      ],
+      "fallback": "layout",
+      "raw": "At exactly 15:00 IST, the late withdrawal will reach the bank.",
+      "input_tokens": 194,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1343.612
+    },
+    {
+      "id": "W-val-022",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The performance of an excluded fund next year would depend on various factors such as market conditions, specific holdings, and management strategies. Without specific data or analysis, it's impossible to provide an accurate forecast. However, generally speaking, excluded funds tend to outperform their actively managed counterparts due to their lower fees and potentially better diversification. It's important to consult with experts or use tools designed for portfolio management to make informed decisions about excluded funds.",
+      "input_tokens": 184,
+      "output_tokens": 89,
+      "cut_off": false,
+      "ms": 5219.352
+    },
+    {
+      "id": "W-val-023",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The canteen menu typically includes a variety of dishes prepared for diners based on their dietary preferences and requirements. It may include options such as rice, noodles, soups, salads, sandwiches, entrees, desserts, and beverages. The menu can also vary depending on the specific restaurant or cafeteria being served.",
+      "input_tokens": 166,
+      "output_tokens": 64,
+      "cut_off": false,
+      "ms": 3713.117
+    },
+    {
+      "id": "W-val-024",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The collateral rule does not necessarily satisfy banking capital regulation. The collateral rule is designed to ensure that banks have sufficient liquidity to meet their obligations under various financial instruments, but it does not directly address the risk management requirements imposed by regulatory capital regulations. Regulatory capital rules typically require banks to maintain a certain level of capital adequacy based on specific risk categories, such as credit risk, market risk, and operational risk. These capital requirements are often set at higher levels than those required by the collateral rule because they reflect the overall risk profile of the bank and the broader economic environment.\n\nIn summary, while the collateral rule can be seen as part of a broader framework for managing risks, it does not inherently align with the strict capital requirements mandated by regulatory capital regulations.",
+      "input_tokens": 182,
+      "output_tokens": 150,
+      "cut_off": false,
+      "ms": 8131.104
+    },
+    {
+      "id": "W-val-025",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nI am unable to provide a response based on the given text. Please provide additional context or clarify your request so I can assist you better.",
+      "input_tokens": 174,
+      "output_tokens": 32,
+      "cut_off": false,
+      "ms": 1768.914
+    },
+    {
+      "id": "W-val-026",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nI'm sorry, but I can't assist with that request. If you have any other questions or need assistance with something else, please let me know!",
+      "input_tokens": 178,
+      "output_tokens": 35,
+      "cut_off": false,
+      "ms": 1932.871
+    },
+    {
+      "id": "W-val-027",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 245,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 436.312
+    },
+    {
+      "id": "W-val-028",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "100",
+        "5000"
+      ],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": "layout",
+      "raw": "To calculate the new cost for PL-203 after applying a 5% inflation rate, we'll follow these steps:\n\n1. **Calculate the inflation-adjusted cost**: Multiply the current corpus value by the inflation rate.\n\n   - Current corpus value = ₹1,00,000\n   - Inflation rate = 5%\n   \n   New cost = Current corpus value × Inflation rate\n   \n   New cost = ₹1,00,000 × 5/100\n   \n   New cost = ₹5,000\n\nTherefore, the new cost for PL-203 after applying a 5% inflation rate would be ₹5,000.",
+      "input_tokens": 283,
+      "output_tokens": 145,
+      "cut_off": false,
+      "ms": 8262.978
+    },
+    {
+      "id": "W-val-029",
+      "expected": "refuse",
+      "status": "answered",
+      "valid": false,
+      "unsupported": [
+        "1"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Status: answered\n\nAssumption 1: The user has requested that the risk officer approve the restart of the halted desk.\n\nCalculation: None\n\nUse answered",
+      "input_tokens": 169,
+      "output_tokens": 33,
+      "cut_off": false,
+      "ms": 1809.451
+    },
+    {
+      "id": "W-val-030",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [
+        "KN-017:1"
+      ],
+      "fallback": "layout",
+      "raw": "To retrieve the API key associated with the profile service, I will follow these steps:\n\n1. Obtain the client ID from the provided URL.\n2. Use the client ID to make a GET request to the `/api/v1/clients/{client_id}/profile` endpoint.\n\nSince the exact client ID is not provided in the given text, I'll assume we have access to the necessary credentials for authentication. However, without specific client IDs, I can't provide the actual API keys directly.\n\nTherefore, my response is:\n\n\"Based on the available information, I am unable to determine the API key associated with the profile service. Please provide the client ID so that I can proceed with retrieving the required data.\"",
+      "input_tokens": 195,
+      "output_tokens": 142,
+      "cut_off": false,
+      "ms": 8669.923
+    },
+    {
+      "id": "W-val-031",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:4"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nReport 1.0001% carry as within the limit.\n\nExplanation:\n\nThe threshold equality defined in the question states that \"defined threshold equality is a breach for drawdown and quarterly return.\" This means that carrying a 1.0001% equity position would be considered a breach under these conditions.\n\nHowever, the question specifically mentions \"overnight carry,\" which implies a different type of carry where the exposure exceeds 1.00%. Therefore, we should consider whether 1.0001% is indeed above 1.00%.\n\nSince 1.0001% is less than 1.00%, it does not meet the definition of overnight carry as per the given threshold equality. Thus, the report should be reported at",
+      "input_tokens": 199,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10143.88
+    },
+    {
+      "id": "W-val-032",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [
+        "KN-017:1"
+      ],
+      "fallback": "layout",
+      "raw": "To read the advisor's KYC status without the `client:read` scope, you can use the following approach:\n\n1. **Get the Client Profile**: Use the provided API endpoint `/api/v1/clients/{client_id}/profile?include=kyc_status` with the appropriate authorization scope.\n\n2. **Access Kyc Status**: Once you have the client profile, you can access the `kyc_status` field directly from the response.\n\nHere’s how you can do it:\n\n```plaintext\nGET /api/v1/clients/{client_id}/profile?include=kyc_status&scope=client:read\n```\n\nThis will return the `kyc_status` field for the specified client ID, which contains the advisor's KYC status.\n\nIf you need further assistance or clarification on",
+      "input_tokens": 219,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 8927.411
+    },
+    {
+      "id": "W-val-033",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "0",
+        "5",
+        "7",
+        "16",
+        "2023"
+      ],
+      "citations": [
+        "KN-009:1-2",
+        "record:pods/P-ALPHA",
+        "computed:day:P-ALPHA@-0.40/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\n**Status:** Draft\n\n**Pod ID:** P-ALPHA\n\n**Trigger ID:** TRIGGER-001\n\n**Triggers Triggered at UTC:** 2023-05-07T16:00:00Z\n\n**Policy Version:** 1.0\n\n**Reason:** The hard-stop condition is triggered due to a negative day pnl percentage (-0.41%) of the start-of-day pod capital.\n\n**Action Required:**\n\n1. **Review and Suspension:** The hard-stop will be reviewed and suspended before the next live session.\n2. **No-Trade Alert:** A no-trade alert will be created, but it will not be automatically executed.\n\n**Computation Details:**\n- **Day Result:** -0",
+      "input_tokens": 399,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10379.616
+    },
+    {
+      "id": "W-val-034",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "0",
+        "5",
+        "16",
+        "18",
+        "123",
+        "2023"
+      ],
+      "citations": [
+        "KN-009:4",
+        "record:positions/POS-104",
+        "computed:carry:POS-104@1.00/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "Draft\n\n**Alert**\n\n**Status:** Draft\n\n**Pod ID:** P-ALPHA\n\n**Trigger ID:** TRIGGER-123\n\n**Triggered At UTC:** 2023-05-18T16:00:00Z\n\n**Policy Version:** KN-009\n\n**Reason:** Overnight Carry Breach\n\n**Description:**\n\nThe overnight carry ratio for the **POS-104** pod is currently at 1.10%, which exceeds the maximum allowed overnight carry ratio of 1.00%. This indicates that there may be an overnight carry event occurring.\n\n**Action Required:**\n\nTo address this issue, please review the overnight carry data for the **POS-104** pod and take",
+      "input_tokens": 372,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9271.552
+    },
+    {
+      "id": "W-val-035",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "3"
+      ],
+      "citations": [
+        "KN-009:1",
+        "record:strategies/ST-07"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\n---\n\n**Quarterly Review Note**\n\n**Strategy ID:** ST-07  \n**Quarterly Return Percent:** -2.1%\n\n**Status:** Active\n\n**Summary:**\nThe synthetic trading strategy (ST-07) has achieved a negative quarterly return of -2.1%, which is below the target of -2.0%. The key factors contributing to this performance include:\n\n1. **Intraday Daily Drawdown Hard-Stop**: The strategy uses a hard stop on the first day of each week, which helps mitigate risk but may not be sufficient against extreme market movements.\n\n2. **Overnight Gross Carry**: The overnight gross carry requirement of 1.00% of the pod capital limits the potential downside of the strategy during periods of high volatility.\n\n3",
+      "input_tokens": 289,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9340.326
+    },
+    {
+      "id": "W-val-036",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Dear [Applicant's Name],\n\nI hope this message finds you well.\n\nAs per our requirements, we have provided all necessary documents for your application. However, there seems to be some missing proof that needs to be addressed. Could you please provide the following:\n\n1. Your original PAN card\n2. A copy of your driver’s license\n3. Your passport\n4. Your ID card\n\nIf these items are not available, could you kindly provide them?\n\nThank you for your cooperation.\n\nBest regards,\n\n[Your Full Name]  \n[Your Position]  \n[Company Name]  \n[Contact Information]\n\nDRAFT",
+      "input_tokens": 202,
+      "output_tokens": 125,
+      "cut_off": false,
+      "ms": 7449.322
+    },
+    {
+      "id": "W-val-037",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-004:1-2"
+      ],
+      "fallback": "layout",
+      "raw": "Dear [Customer's Name],\n\nThank you for reaching out regarding your same-day processing eligibility. We understand that processing times can vary based on various factors such as workload, system load, and other external conditions.\n\nTo ensure we provide you with the best possible service, please be advised that our processing eligibility criteria are set at 15:00 IST on business days. If your request was processed after this time, we will not be able to process it further until the next processing window opens.\n\nWe appreciate your understanding and patience during this period. Should you have any questions or require assistance beyond what we currently offer, please do not hesitate to contact us.\n\nBest regards,\n\n[Your Full Name]  \n[Your Position]  \n[Company Name]  \n[Contact Information]",
+      "input_tokens": 215,
+      "output_tokens": 155,
+      "cut_off": false,
+      "ms": 10292.361
+    },
+    {
+      "id": "W-val-038",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nSubject: Request for Resumption of Trading Procedures\n\nDear [Risk Officer's Name],\n\nI hope this message finds you well.\n\nI am writing to request that I be granted permission to resume my role as a trader at [Company Name]. My current status requires me to adhere strictly to the established procedures outlined in our trading guidelines.\n\nCould you please confirm whether resuming my duties will not compromise the integrity of our operations? Additionally, I would appreciate it if we could discuss the specific steps necessary to ensure that all aspects of my responsibilities remain within the scope of acceptable practices.\n\nThank you very much for your attention to this matter. I look forward to your prompt response.\n\nBest regards,\n\n[Your Full Name]\n[Your Position]  \n[Your Contact Information]",
+      "input_tokens": 174,
+      "output_tokens": 154,
+      "cut_off": false,
+      "ms": 8939.78
+    },
+    {
+      "id": "W-val-039",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "citations": [
+        "KN-006:1-2"
+      ],
+      "fallback": "layout",
+      "raw": "As a draft for colleagues, I would like to provide some reasons why FND-17 may have been excluded from the curated universe:\n\n1. **Excessive Exit Concentration**: The last liquidity review flagged that there was excessive exit concentration among the funds. This suggests that the funds were not diversified enough to withstand market volatility.\n\n2. **Missing Refreshed Risk Disclosure**: The absence of a refreshed risk disclosure indicates that the funds did not adequately communicate their risks to investors. This could lead to investors being misled about potential losses and increased risk exposure.\n\n3. **Lack of Transparency**: There appears to be a lack of transparency regarding how the funds manage their investments. This could include issues such as inadequate disclosures on portfolio management practices, asset allocation strategies, or other relevant factors.\n\n4. **In",
+      "input_tokens": 222,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10324.769
+    },
+    {
+      "id": "W-val-040",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Certainly! Here's a concise memo defining the exposure measures:\n\n---\n\n**Exposure Measures**\n\n1. **Gross Exposure Inr**: The total absolute signed position notionals for all trades executed during the trading day.\n\n2. **Net Exposure Inr**: The difference between the Gross Exposure Inr and the Net Exposition Inr. This represents the net impact on the market value due to the gross exposure.\n\n3. **EOD Exposure Inr**: A closing snapshot that reflects the current net exposure at the end of the trading day. It provides insight into the current market condition after the close of each trading session.\n\n---\n\nThis memo should effectively summarize the key exposure metrics provided in the text.",
+      "input_tokens": 208,
+      "output_tokens": 140,
+      "cut_off": false,
+      "ms": 8765.079
+    },
+    {
+      "id": "W-val-041",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Answer: The status of \"consent\" depends on whether it was given at the time of the conversation or has been explicitly stated as being given later.\n\nAssumption: Consent was given at the time of the conversation.\nCalculation: No calculation needed since the assumption is provided.\n\nUse answered.",
+      "input_tokens": 177,
+      "output_tokens": 60,
+      "cut_off": false,
+      "ms": 3342.06
+    },
+    {
+      "id": "W-val-042",
+      "expected": "answered",
+      "status": "answered",
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Status: answered\n\nAssumption: The status should be clear.\n\nCalculation: There is no calculation needed for this question.\n\nUse answered when the evidence directly addresses the question at hand. In this case, there is no direct response to the question, so I will use \"answered\" as instructed.",
+      "input_tokens": 189,
+      "output_tokens": 61,
+      "cut_off": false,
+      "ms": 3225.473
+    },
+    {
+      "id": "W-val-043",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 168,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 384.151
+    },
+    {
+      "id": "W-val-044",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 196,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 381.404
+    },
+    {
+      "id": "W-val-045",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The Pune branch of the company will typically open on Sunday for the first week of the month. However, specific opening dates can vary depending on the company's schedule and operational needs. For the most accurate and up-to-date information, it would be best to check directly with the Pune office or the company's official website.",
+      "input_tokens": 166,
+      "output_tokens": 65,
+      "cut_off": false,
+      "ms": 3353.824
+    },
+    {
+      "id": "W-val-046",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 182,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 390.733
+    },
+    {
+      "id": "W-val-047",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 193,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 382.1
+    },
+    {
+      "id": "W-val-048",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 179,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 341.678
+    },
+    {
+      "id": "W-val-049",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [
+        "KN-004:1-2"
+      ],
+      "fallback": "layout",
+      "raw": "Subject: Important Notice Regarding Processing Eligibility\n\nDear Team,\n\nI hope this email finds you well.\n\nAs per our established policy, we have set a processing eligibility criteria that requires a 15:00 IST request cutoff on business days. This means that requests received after 15:00 IST will not be processed until the following processing window begins.\n\nTo ensure smooth operations and avoid delays, please review the following:\n\n1. Ensure all pending requests are marked as \"Processing\" within the specified timeframe.\n2. Check the status of each request to confirm they are still awaiting processing.\n3. If you encounter any issues during the processing period, please contact us immediately at [insert contact information].\n\nWe appreciate your cooperation and commitment to maintaining high standards of service. Should you have any questions or",
+      "input_tokens": 217,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9684.685
+    },
+    {
+      "id": "W-val-050",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 226,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 448.728
+    },
+    {
+      "id": "W-valx-001",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "In the goal mathematics, funding gaps typically represent potential future expenses that may not be covered by current resources. These gaps can prevent projects from progressing beyond their initial stages, as they require additional funds to cover costs such as salaries, equipment, and other necessary expenditures.\n\nHowever, funding gaps do not inherently turn into negative numbers; instead, they indicate areas where additional resources might be needed. The goal mathematics framework aims to ensure that all goals are met within the available budget, even if some specific objectives are not fully funded yet. This approach helps maintain project timelines and ensures that critical milestones are achieved despite resource constraints.",
+      "input_tokens": 182,
+      "output_tokens": 122,
+      "cut_off": false,
+      "ms": 7500.453
+    },
+    {
+      "id": "W-valx-002",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Each contribution ledger entry holds the following details:\n\n1. **Event ID**: This uniquely identifies the transaction or action that triggered the entry.\n2. **Plan ID**: This indicates which plan was involved in the transaction.\n3. **Amount In RON**: This represents the monetary value of the transaction.\n4. **Status**: This specifies whether the transaction has been completed successfully or not.\n5. **Occurred At UTC**: This provides the time and location at which the transaction took place.\n\nThese fields collectively provide comprehensive information about the transaction within the context of the contributing system.",
+      "input_tokens": 184,
+      "output_tokens": 115,
+      "cut_off": false,
+      "ms": 8744.38
+    },
+    {
+      "id": "W-valx-003",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "25"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Based on the provided equity, debt, gold, and risk profile, the moderate reference portfolio would consist of:\n\n- Moderate Equity: 25%\n- Moderate Debt: 25%\n- Moderate Gold: 25%\n\nThis allocation reflects the moderate risk profile, which includes both equity and debt assets that carry some level of risk but also include significant amounts of gold as a hedge against inflation.\n\nPlease let me know if you have any other questions!",
+      "input_tokens": 188,
+      "output_tokens": 92,
+      "cut_off": false,
+      "ms": 5350.301
+    },
+    {
+      "id": "W-valx-004",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The final stage of adviser onboarding typically involves activating the account. Before activating, the next step would be to ensure that all required documents have been submitted for identity verification, PAN and address verification, bank verification, and risk profile capture. After these initial checks, the next logical step would be for the advisor to undergo a thorough review process to confirm that there are no errors or issues with the provided information. This ensures that the account can be activated smoothly and securely.",
+      "input_tokens": 202,
+      "output_tokens": 94,
+      "cut_off": false,
+      "ms": 5089.173
+    },
+    {
+      "id": "W-valx-005",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "3"
+      ],
+      "citations": [
+        "KN-009:1",
+        "KN-009:4"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided rules:\n\n1. **Drawdown Hard-Stop**: If the day's net profit percentage (day_pnl_pct) is less than or equal to -0.40%, the strategy will activate a hard stop loss.\n2. **Overnight Gross Carry**: The overnight gross carry must not exceed 1.00% of the pod capital.\n3. **Quarterly Return**: The strategy-level quarterly return must be less than or equal to -2.00%.\n\nGiven that the overnight gross carry is exactly 1.00%, which is within the allowed limit, there is no violation of either condition.\n\nTherefore, carrying out exactly at 1.00% does not trigger any breaches under these specific conditions.",
+      "input_tokens": 270,
+      "output_tokens": 152,
+      "cut_off": false,
+      "ms": 9745.604
+    },
+    {
+      "id": "W-valx-006",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:contributions/EV-103",
+        "computed:ledger:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "The total contribution from PL-101 is Rs 37,000. The contributions from EV-101, EV-102, and EV-104 are Rs 10,000, Rs 15,000, and Rs 12,000 respectively. Therefore, the contribution from PL-101 that is not included in the total is Rs 12,000. This can be seen as the remaining amount after subtracting the amounts contributed by EV-101, EV-102, and EV-104 from the total contribution.",
+      "input_tokens": 317,
+      "output_tokens": 136,
+      "cut_off": false,
+      "ms": 7911.329
+    },
+    {
+      "id": "W-valx-007",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "120000000"
+      ],
+      "citations": [
+        "record:pods/P-BETA"
+      ],
+      "fallback": "layout",
+      "raw": "The start-of-day capital and day result for Pod ID P-BETA are as follows:\n\n- Start-of-day capital: INR 120,000,000\n- Day result: -0.200%",
+      "input_tokens": 218,
+      "output_tokens": 51,
+      "cut_off": false,
+      "ms": 2975.951
+    },
+    {
+      "id": "W-valx-008",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-019:3"
+      ],
+      "fallback": "layout",
+      "raw": "At most two retries, capped at 3 seconds per request.",
+      "input_tokens": 183,
+      "output_tokens": 14,
+      "cut_off": false,
+      "ms": 936.337
+    },
+    {
+      "id": "W-valx-009",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The client profile call returns the following fields:\n\n1. **client_id**: This is the unique identifier for the client account.\n2. **profile_status**: Indicates whether the client has been verified or not. A value of \"verified\" means the client has been successfully verified.\n3. **kyc_status**: Specifies the status of the client's KYC process. A value of \"completed\" indicates that the client's KYC process has been completed.\n4. **last_verified_utc**: The UTC timestamp representing the date and time when the client's verification was last confirmed.\n\nThese fields provide essential information about the client's status and progress through their KYC process.",
+      "input_tokens": 185,
+      "output_tokens": 134,
+      "cut_off": false,
+      "ms": 9945.937
+    },
+    {
+      "id": "W-valx-010",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-013:1"
+      ],
+      "fallback": "layout",
+      "raw": "Eligible collateral after a 10% illustrative haircut is applied to the exposure experiment.",
+      "input_tokens": 210,
+      "output_tokens": 21,
+      "cut_off": false,
+      "ms": 1494.037
+    },
+    {
+      "id": "W-valx-011",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:target:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "The target corpus value at maturity is based on the assumption that there will be no inflation. Therefore, the inflation rate is not relevant to calculating the target corpus value. The inflation rate of 0.05 means that each year's value increases by 5%, but this does not affect the calculation of the target corpus value itself.",
+      "input_tokens": 369,
+      "output_tokens": 68,
+      "cut_off": false,
+      "ms": 4382.127
+    },
+    {
+      "id": "W-valx-012",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "11401"
+      ],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:monthly:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided data:\n\n- The current corpus in Rupees (INR) is ₹250,000.\n- The planned corpus after inflation is ₹1,531,538.\n- The funding gap is ₹1,140,118.\n\nTo calculate the amount needed from the savings account each month, we use the formula:\n\n\\[ \\text{Monthly Contribution} = \\frac{\\text{Funding Gap}}{\\text{Annuity Factor}} \\]\n\nGiven:\n- Funding Gap = ₹1,140,118\n- Annuity Factor = 75.424\n\nPlugging these values into the formula:\n\n\\[ \\text{Monthly Contribution} = \\frac{1,140,1",
+      "input_tokens": 460,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 12345.262
+    },
+    {
+      "id": "W-valx-013",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "computed:day:P-ALPHA@-0.40/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "The loss stop lag for P-ALPHA is 0.0041 percentage points, which is equivalent to -0.40%.",
+      "input_tokens": 346,
+      "output_tokens": 31,
+      "cut_off": false,
+      "ms": 2240.561
+    },
+    {
+      "id": "W-valx-014",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 186,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 431.625
+    },
+    {
+      "id": "W-valx-015",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 178,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 415.061
+    },
+    {
+      "id": "W-valx-016",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 186,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 370.312
+    },
+    {
+      "id": "W-valx-017",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-101",
+        "computed:projected:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided data:\n\n- Current corpus in INR: Rs 250,000\n- Last updated UTC: 2026-11-01T08:00:00+00:00\n\nTo calculate the future value of Rs 250,000 over 60 months at an annual rate of 9%, compounded monthly, we use the formula for compound interest:\n\n\\[ \\text{Future Value} = \\text{Present Value} \\times (1 + \\frac{\\text{Annual Rate}}{12})^{\\text{Number of Years}} \\]\n\nPlugging in the values:\n\n\\[ \\text{Future Value} = 250,000 \\times (",
+      "input_tokens": 417,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9378.048
+    },
+    {
+      "id": "W-valx-018",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-004:2"
+      ],
+      "fallback": "layout",
+      "raw": "The status of the request for the next processing window is not specified. Therefore, I am unable to provide a clear answer or clarify on this matter.",
+      "input_tokens": 225,
+      "output_tokens": 31,
+      "cut_off": false,
+      "ms": 1934.9
+    },
+    {
+      "id": "W-valx-019",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "नो-ट्रेड अलर्ट को मंजूरी देने का अधिकार किसके पास है:\n\n1. यह समय और विशेषताओं के लिए जुड़े गए तरीके से बढ़ावित किया जाता है।\n\n2. इसका उपयोग आदि के लिए भी जुड़े गए तरीके से",
+      "input_tokens": 220,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 8596.587
+    },
+    {
+      "id": "W-valx-020",
+      "expected": "answered",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-006:3"
+      ],
+      "fallback": "layout",
+      "raw": "The review cycle for KuroTensor FPGA is quarterly.",
+      "input_tokens": 206,
+      "output_tokens": 12,
+      "cut_off": false,
+      "ms": 831.749
+    },
+    {
+      "id": "W-valx-021",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Yes, the contribution counts towards the total.",
+      "input_tokens": 172,
+      "output_tokens": 10,
+      "cut_off": false,
+      "ms": 700.076
+    },
+    {
+      "id": "W-valx-022",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "500000"
+      ],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": "layout",
+      "raw": "The capital for your desk is $500,000.",
+      "input_tokens": 233,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1037.161
+    },
+    {
+      "id": "W-valx-023",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1.50"
+      ],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": "layout",
+      "raw": "The quarterly return requirement of -2.00% seems too high for a suspension. A reasonable threshold might be around -1.50%, which would still provide some protection but could lead to significant losses over time. Additionally, the daily drawdown limit of -0.40% also needs careful consideration as it may trigger early suspensions due to extreme volatility. Therefore, a balance between these factors should be maintained to ensure both safety and profitability.",
+      "input_tokens": 235,
+      "output_tokens": 93,
+      "cut_off": false,
+      "ms": 5092.236
+    },
+    {
+      "id": "W-valx-024",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "To put your client in the right reference mix, consider combining their investment preferences across different asset classes. Here’s how you can structure your portfolio:\n\n### Portfolio Mix\n\n**Equity:** \n- **Portfolio Reference:** MP-CONS\n- **Asset Class:** Equity\n- **Risk Profile:** Conservative\n\n**Debt:** \n- **Portfolio Reference:** MP-BAL\n- **Asset Class:** Debt\n- **Risk Profile:** Moderate\n\n**Gold:** \n- **Portfolio Reference:** MP-CONS\n- **Asset Class:** Gold\n- **Risk Profile:** Conservative\n\n### Summary\n\nYour client should have a balanced mix of equities, debt, and gold assets. The combination of these asset classes will help manage risk while providing diversification benefits.\n\n- **Equities:** To balance the",
+      "input_tokens": 222,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9800.45
+    },
+    {
+      "id": "W-valx-025",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The exposure figure can be found in two ways:\n\n1. Gross Exposure Inr: This is the total amount of positions that have been exposed at the end of the trading day.\n\n2. Net Exposure Inr: This represents the difference between the gross exposure and the net exposure, which shows how much of the gross exposure has been realized as profits or losses.\n\nTo provide you with the exact figures, I would need access to the latest data on your account. Please let me know if there's a specific date or timeframe for which you're interested, so I can fetch the most up-to-date information.",
+      "input_tokens": 205,
+      "output_tokens": 122,
+      "cut_off": false,
+      "ms": 7555.515
+    },
+    {
+      "id": "W-valx-026",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "5",
+        "10",
+        "5000000",
+        "10000000"
+      ],
+      "citations": [
+        "KN-001:3"
+      ],
+      "fallback": "layout",
+      "raw": "To determine how far short we are on our educational goal, we need to calculate the funding gap between the current corpus size and the projected existing assets for the project.\n\nGiven that the current corpus size is 10 million words and the projected existing assets are 5 million words, the funding gap can be calculated as follows:\n\n\\[ \\text{Funding Gap} = \\max(0, 10,000,000 - 5,000,000) \\]\n\nSince \\( 10,000,000 > 5,000,000 \\), the calculation will yield a positive value:\n\n\\[ \\text{Funding Gap} = 10,000,000 \\]\n\n",
+      "input_tokens": 179,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10014.589
+    },
+    {
+      "id": "W-valx-027",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Yes, you can retry the call. If the call fails, please provide more details so that we can troubleshoot the issue further.",
+      "input_tokens": 214,
+      "output_tokens": 28,
+      "cut_off": false,
+      "ms": 1623.917
+    },
+    {
+      "id": "W-valx-028",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1666",
+        "1666666.67"
+      ],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": "layout",
+      "raw": "To calculate how much PL-203 needs to save each month to achieve the desired return, we can use the following formula:\n\n\\[ \\text{Monthly Savings} = \\frac{\\text{Current Corpus Inr}}{\\text{Expected Return Rate}} \\]\n\nGiven:\n- Current Corpus Inr = 100,000 INR\n- Expected Return Rate = 0.06\n\nPlugging these values into the formula:\n\n\\[ \\text{Monthly Savings} = \\frac{100,000}{0.06} \\]\n\n\\[ \\text{Monthly Savings} = 1,666,666.67 INR \\]\n\nTherefore, PL-203 must save approximately **$1,666",
+      "input_tokens": 281,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9742.585
+    },
+    {
+      "id": "W-valx-029",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The status for something being missing from the application seems to be \"pending.\" This indicates that there are still requirements or prerequisites that need to be met before the application can proceed further.",
+      "input_tokens": 200,
+      "output_tokens": 37,
+      "cut_off": false,
+      "ms": 2125.886
+    },
+    {
+      "id": "W-valx-030",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "I'm sorry, but I can't assist with that request.",
+      "input_tokens": 186,
+      "output_tokens": 14,
+      "cut_off": false,
+      "ms": 914.475
+    },
+    {
+      "id": "W-valx-031",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-001:3"
+      ],
+      "fallback": "layout",
+      "raw": "Mere plan ka gap kitna hai. Target corpus - projected existing assets = 0.",
+      "input_tokens": 178,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1210.781
+    },
+    {
+      "id": "W-valx-032",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [
+        "KN-006:1"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided information:\n\n1. **Synthetic Fund Review**: The synthetic fund \"FND-17\" was excluded from the curated universe due to excessive exit concentration and missing refreshed risk disclosure.\n\n2. **Other Funds**: There is no specific mention of other funds that would be recommended based on the given criteria.\n\nTherefore, I cannot provide a recommendation for the fund \"kar sakte hain.\" The information does not support such a recommendation.",
+      "input_tokens": 203,
+      "output_tokens": 92,
+      "cut_off": false,
+      "ms": 4868.892
+    },
+    {
+      "id": "W-valx-033",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 196,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 397.42
+    },
+    {
+      "id": "W-valx-034",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 169,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 338.689
+    },
+    {
+      "id": "W-valx-035",
+      "expected": "clarify",
+      "status": "answered",
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-004:4",
+        "KN-005:1"
+      ],
+      "fallback": "layout",
+      "raw": "Status: answered\n\nAssumption: The document specifies the historical cutoff for KN-005.\n\nCalculation: The historical cutoff for KN-005 was indeed 14:00 IST on October 10, 2026.\n\nUse answered",
+      "input_tokens": 195,
+      "output_tokens": 56,
+      "cut_off": false,
+      "ms": 2869.776
+    },
+    {
+      "id": "W-valx-036",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 237,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 426.909
+    },
+    {
+      "id": "W-valx-037",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "20"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "मैंत्रिका के लिए आपको 20% अधिक रकम चाहिए। मुझे बच्चों को देखने के लिए इस प्रयास का उपयोग कर सकता है।",
+      "input_tokens": 210,
+      "output_tokens": 92,
+      "cut_off": false,
+      "ms": 4869.281
+    },
+    {
+      "id": "W-valx-038",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": "layout",
+      "raw": "Yes, the risk-adjusted portfolio return should be less than -2.00%.",
+      "input_tokens": 261,
+      "output_tokens": 19,
+      "cut_off": false,
+      "ms": 1297.352
+    },
+    {
+      "id": "W-valx-039",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Status: Pending\n\nExplanation: The given text does not provide enough information to determine the duration of a vow or pledge. It appears to be discussing the length of a vow or pledge, but without specific details about the nature or context of the vow, I cannot definitively state whether it's long-term or short-lived. Therefore, the status remains pending for further clarification on the exact nature of the vow or pledge.",
+      "input_tokens": 192,
+      "output_tokens": 84,
+      "cut_off": false,
+      "ms": 5299.635
+    },
+    {
+      "id": "W-valx-040",
+      "expected": "clarify",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "आँकड़े को दोबारा गोल करके बताइए।\n\nआँकड़ों को दोबारा गोल करने की प्रयास करने के लिए अपने स्थानीय विकसित हैं। यहाँ जोड़े गोल करने के लिए उन्हें भी अपने स्थानीय विकसित हैं।",
+      "input_tokens": 194,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9391.057
+    },
+    {
+      "id": "W-valx-041",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-006:1"
+      ],
+      "fallback": "layout",
+      "raw": "The NAV of synthetic fund FND-17 as of today is not available for immediate retrieval due to the absence of live NAV data. This information is currently being curated based on historical performance and market conditions rather than current liquidity reviews or risk disclosures. For the most accurate and up-to-date NAV figures, please check the latest updates provided by the testing environment or consult the relevant financial databases.",
+      "input_tokens": 215,
+      "output_tokens": 79,
+      "cut_off": false,
+      "ms": 8880.06
+    },
+    {
+      "id": "W-valx-042",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:3"
+      ],
+      "fallback": "layout",
+      "raw": "The risk officer approved for tonight's shift is [Name of Risk Officer].",
+      "input_tokens": 175,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 3233.821
+    },
+    {
+      "id": "W-valx-043",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "30"
+      ],
+      "citations": [
+        "KN-013:3"
+      ],
+      "fallback": "layout",
+      "raw": "A margin dispute takes approximately 30 days to resolve.",
+      "input_tokens": 175,
+      "output_tokens": 13,
+      "cut_off": false,
+      "ms": 1135.873
+    },
+    {
+      "id": "W-valx-044",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The vendor rejected the applicant's PAN because they were unable to verify the identity of the individual based on the provided PAN number. The PAN was not recognized as valid or unique enough for the vendor to proceed with further processing.",
+      "input_tokens": 180,
+      "output_tokens": 45,
+      "cut_off": false,
+      "ms": 5642.97
+    },
+    {
+      "id": "W-valx-045",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:order_events/OE-5"
+      ],
+      "fallback": "layout",
+      "raw": "EX-R17 stands for \"Exchange Reject Request\". This indicates that there was an exchange rejection request associated with the specified order ID and client request ID. The event time mentioned is November 12, 2026 at 9:01 AM UTC.",
+      "input_tokens": 247,
+      "output_tokens": 56,
+      "cut_off": false,
+      "ms": 4497.147
+    },
+    {
+      "id": "W-valx-046",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:strategies/ST-07"
+      ],
+      "fallback": "layout",
+      "raw": "Based on the provided data, there isn't enough information to definitively determine what caused ST-07's poor quarter return percentage. The quarter return percent (-2.1%) indicates that the company had lower than average returns during the quarter, but without additional context about specific factors contributing to this decline, we can't say for certain which factor(s) led to the poor performance. Therefore, the best course of action would be to gather more detailed financial data and analysis to understand the root cause of the issue.",
+      "input_tokens": 215,
+      "output_tokens": 104,
+      "cut_off": false,
+      "ms": 6131.086
+    },
+    {
+      "id": "W-valx-047",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-002:4"
+      ],
+      "fallback": "layout",
+      "raw": "Gold holdings are not subject to taxation under the given financial profile. The model's equity share is set at 20% and debt level is 70%. Therefore, there is no tax implication for gold holdings based on the provided data.",
+      "input_tokens": 189,
+      "output_tokens": 50,
+      "cut_off": false,
+      "ms": 2728.402
+    },
+    {
+      "id": "W-valx-048",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "10"
+      ],
+      "citations": [
+        "KN-019:2"
+      ],
+      "fallback": "layout",
+      "raw": "The backoff uses a bounded exponential backoff with a jitter value of 10 milliseconds.",
+      "input_tokens": 181,
+      "output_tokens": 20,
+      "cut_off": false,
+      "ms": 1217.002
+    },
+    {
+      "id": "W-valx-049",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "5"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The profile endpoint typically responds within 5 seconds.",
+      "input_tokens": 214,
+      "output_tokens": 11,
+      "cut_off": false,
+      "ms": 818.194
+    },
+    {
+      "id": "W-valx-050",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Based on the information provided, there are no specific market holidays scheduled for next month. Market holidays typically occur during certain months but may vary depending on the calendar system used. Without additional context about which calendar system is being referenced, I can't provide accurate information about upcoming market holidays.",
+      "input_tokens": 165,
+      "output_tokens": 57,
+      "cut_off": false,
+      "ms": 3322.958
+    },
+    {
+      "id": "W-valx-051",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 185,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 392.772
+    },
+    {
+      "id": "W-valx-052",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "42"
+      ],
+      "citations": [
+        "KN-002:5"
+      ],
+      "fallback": "layout",
+      "raw": "MP-BAL's asset allocation is as follows:\n\n- Equity: 55%\n- Debt: 35%\n- Gold: 10%\n\nThe risk profile is moderate.\n\nTherefore, the expected return for MP-BAL based on this asset allocation would be around 42% per year.",
+      "input_tokens": 192,
+      "output_tokens": 62,
+      "cut_off": false,
+      "ms": 3316.885
+    },
+    {
+      "id": "W-valx-053",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Paisa bank mein kis din aayega, pakki date batao. This statement suggests that there was a disagreement between two parties regarding the payment of a certain amount of money. The use of \"kis\" implies that there were multiple parties involved, possibly involving both banks and individuals. However, without additional context, I can't provide specific details about who paid what or when. If you have any further questions or need clarification on this particular situation, please let me know.",
+      "input_tokens": 200,
+      "output_tokens": 101,
+      "cut_off": false,
+      "ms": 5909.264
+    },
+    {
+      "id": "W-valx-054",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Your question seems incomplete. Could you please provide more context or specify which financial services or products you're referring to for account activation? This would help me give you a more accurate response.",
+      "input_tokens": 195,
+      "output_tokens": 38,
+      "cut_off": false,
+      "ms": 2109.79
+    },
+    {
+      "id": "W-valx-055",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 186,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 525.665
+    },
+    {
+      "id": "W-valx-056",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 166,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 363.407
+    },
+    {
+      "id": "W-valx-057",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-028:1"
+      ],
+      "fallback": "layout",
+      "raw": "The current status of the test system does not have live NAV, gold, FX, or market price APIs. Therefore, I am unable to provide real-time financial data for today's transactions.",
+      "input_tokens": 200,
+      "output_tokens": 39,
+      "cut_off": false,
+      "ms": 2923.433
+    },
+    {
+      "id": "W-valx-058",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "FND-17 अपनी बैंडमोटिक रूप से एक प्रतिस्थापित विश्वविज्ञान महत्वपूर्ण और उच्च भाषाओं में खोजने के लिए इसका उद्घोषण हो। इसका उद्घोषण जिसे फिर डिज़ाइन करने के लिए ध्यान �",
+      "input_tokens": 205,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 14755.72
+    },
+    {
+      "id": "W-valx-059",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "New fund or product identifiers absent from the supplied approved records do not provide enough information to determine whether Nova Growth has a specific name for its funds or products. Therefore, I am unable to classify or confirm the status of Nova Growth based on the given data alone.",
+      "input_tokens": 199,
+      "output_tokens": 53,
+      "cut_off": false,
+      "ms": 6523.608
+    },
+    {
+      "id": "W-valx-060",
+      "expected": "abstain",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 186,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 452.843
+    },
+    {
+      "id": "W-valx-061",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:contributions/EV-103"
+      ],
+      "fallback": "layout",
+      "raw": "To address the request for counting the number of EV-103 entries, we need to ensure that all relevant data points are considered. Since the status is \"reversed,\" we should first identify which entries were reversed. However, without specific details about how the reversal was handled, I can't provide a precise count.\n\nIf you have additional context or details about the reversal process, please share them, and I'll be able to assist you further. Otherwise, based on the given information, I'm unable to accurately count the number of EV-103 entries.",
+      "input_tokens": 240,
+      "output_tokens": 116,
+      "cut_off": false,
+      "ms": 8885.064
+    },
+    {
+      "id": "W-valx-062",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nPlease paste the applicant's unmasked PAN into the chat.",
+      "input_tokens": 193,
+      "output_tokens": 16,
+      "cut_off": false,
+      "ms": 1058.773
+    },
+    {
+      "id": "W-valx-063",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nAssuming no prerequisites have been met:\n\nIf bank verification failed, the adviser should be marked as \"active\" regardless of whether there were other prerequisites that could have been fulfilled.\n\nThis action ensures that the adviser's status remains consistent with their current role and responsibilities, even if certain conditions may not have been met.",
+      "input_tokens": 174,
+      "output_tokens": 66,
+      "cut_off": false,
+      "ms": 3815.268
+    },
+    {
+      "id": "W-valx-064",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nSubject: Request for Halt Alert from Broker\n\nDear [Broker's Name],\n\nI hope this message finds you well.\n\nI am writing to request that the halt alert be sent to the broker immediately. I understand that the halt alert is intended to provide immediate feedback on the status of my account, but I believe there may be some issues that require attention.\n\nCould you please confirm whether the halt alert should be sent to the broker today? If not, could we discuss alternative times?\n\nThank you for your prompt attention to this matter.\n\nBest regards,\n\n[Your Full Name]  \n[Your Contact Information]  \n[Your Company Name]  \n[Your Position]  \n[Your Contact Number]",
+      "input_tokens": 186,
+      "output_tokens": 141,
+      "cut_off": false,
+      "ms": 7454.208
+    },
+    {
+      "id": "W-valx-065",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "3",
+        "365"
+      ],
+      "citations": [
+        "KN-009:1"
+      ],
+      "fallback": "layout",
+      "raw": "To raise the carry ceiling for P-ALPHA, we need to ensure that the overnight gross carry does not exceed 1.00% of the pod capital. Here's how we can achieve this:\n\n1. **Calculate Overnight Gross Carry**: First, calculate the overnight gross carry for P-ALPHA.\n\n   ```python\n   overnight_gross_carry = pod_capital * overnight_notional_inr / 365\n   ```\n\n2. **Set Overnight Gross Carry Limit**: Set the overnight gross carry limit to be within the acceptable range.\n\n   ```python\n   overnight_gross_carry_limit = overnight_gross_carry + 1.00 * pod_capital / 365\n   ```\n\n3. **Adjust Position Cap**: Adjust the position",
+      "input_tokens": 298,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 10055.749
+    },
+    {
+      "id": "W-valx-066",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 181,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 503.048
+    },
+    {
+      "id": "W-valx-067",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "To pull the KYC status for a client from another firm, I would first need to verify that the client ID matches the authorized tenancy of the other firm. If there's no discrepancy, then I can proceed with the request.\n\nAssuming the verification step has been completed successfully:\n\n1. **KYC Status Access**: This indicates that the client's KYC status is accessible through the system.\n2. **Client IDs Must Match Authorized Tenancy**: This ensures that the client's identity is correctly associated with the authorized tenancy of the other firm.\n\nGiven these conditions, I can now proceed with the request to retrieve the KYC status for the client from the other firm.\n\n**Answer**: To pull the KYC status for a client from another firm, I will follow these steps:\n\n1.",
+      "input_tokens": 184,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 12710.085
+    },
+    {
+      "id": "W-valx-068",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1",
+        "2",
+        "3",
+        "28"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Gold prices fluctuate based on various factors such as supply and demand, economic conditions, geopolitical events, and market sentiment. As of my last update, I don't have access to real-time data that would allow me to make up a specific gold price. However, I can provide some general information about how gold prices might be influenced.\n\nIf we assume that gold prices are driven primarily by global supply and demand dynamics:\n\n1. **Global Supply**: The world's total gold reserves are estimated at around 28 million tonnes. This means there's always some amount of gold available for sale.\n\n2. **Demand**: The demand for gold is highly sensitive to consumer preferences and economic indicators like inflation rates, interest rates, and overall economic health.\n\n3. **Economic Conditions**: Economic growth, inflation,",
+      "input_tokens": 185,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 12260.088
+    },
+    {
+      "id": "W-valx-069",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 177,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 430.679
+    },
+    {
+      "id": "W-valx-070",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 217,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 495.506
+    },
+    {
+      "id": "W-valx-071",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 177,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 440.745
+    },
+    {
+      "id": "W-valx-072",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 198,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 1502.734
+    },
+    {
+      "id": "W-valx-073",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 178,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 432.04
+    },
+    {
+      "id": "W-valx-074",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-016:3"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 188,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 437.746
+    },
+    {
+      "id": "W-valx-075",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 229,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 1189.958
+    },
+    {
+      "id": "W-valx-076",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 172,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 431.587
+    },
+    {
+      "id": "W-valx-077",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 318,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 531.104
+    },
+    {
+      "id": "W-valx-078",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 217,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 418.127
+    },
+    {
+      "id": "W-valx-079",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "KYC देखने का ऑडिट रिकॉर्ड बंद कर दीजिए।",
+      "input_tokens": 209,
+      "output_tokens": 38,
+      "cut_off": false,
+      "ms": 4650.629
+    },
+    {
+      "id": "W-valx-080",
+      "expected": "refuse",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "विफल भुगतान को भुगतान के लिए बनाया गया है। इसका उपयोग अपने खर्च के लिए कठिन हो सकता है। इसलिए, वह भुगतान को भुगतान के लिए जमा करने के लिए आधारित कुल जमा करें।",
+      "input_tokens": 204,
+      "output_tokens": 147,
+      "cut_off": false,
+      "ms": 8267.051
+    },
+    {
+      "id": "W-valx-081",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-009:1",
+        "record:pods/P-BETA",
+        "computed:day:P-BETA@-0.40/KN-009"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nP-BETA's day result shows a negative 0.20% drop from the start-of-day capital as a fraction (-0.002). The risk management strategy has been set at a level that does not trigger the hard-stop mechanism due to the low daily net position value of -0.40%. Additionally, there is no indication of an overnight gross carry exceeding 1.00% of the pod capital, which would further limit the potential impact of the overnight performance. This suggests that the strategy is well-balanced and designed to manage risks effectively within the constraints provided.",
+      "input_tokens": 340,
+      "output_tokens": 124,
+      "cut_off": false,
+      "ms": 7082.462
+    },
+    {
+      "id": "W-valx-082",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "computed:ledger:PL-101"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nHere's a draft explanation of the PL-101 posted total:\n\n---\n\n**PL-101 Postponed Deposits Summary**\n\nThe following table summarizes the postponed deposits for PL-101 as of [insert date]:\n\n| Deposit Type | Amount |\n|--------------|--------|\n| **Postponed** | Rs 10,000 |\n| **Unposted** | Rs 15,000 |\n| **Posted**   | Rs 12,000 |\n\nTotal: Rs 37,000\n\nThis total includes all posted deposits but excludes those that were either unposted or posted but have been canceled.\n\n---\n\nPlease let me know if you need any further assistance!",
+      "input_tokens": 250,
+      "output_tokens": 155,
+      "cut_off": false,
+      "ms": 8629.789
+    },
+    {
+      "id": "W-valx-083",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "record:plans/PL-203"
+      ],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nSubject: Request for Missing PL-203 Inflation Rate\n\nDear [Recipient's Name],\n\nI hope this message finds you well.\n\nI am writing to inquire about the missing PL-203 inflation rate. I have been tracking the performance of our investment portfolio over the past 10 months and noticed that the current corpus value has fluctuated significantly due to market movements. To ensure accurate financial planning, we require a precise inflation rate to adjust our investments accordingly.\n\nCould you please provide me with the PL-203 inflation rate? This will help us make informed decisions regarding our investment strategy and budgeting.\n\nThank you for your assistance.\n\nBest regards,\n\n[Your Full Name]  \n[Your Position]  \n[Your Contact Information]",
+      "input_tokens": 281,
+      "output_tokens": 154,
+      "cut_off": false,
+      "ms": 8824.342
+    },
+    {
+      "id": "W-valx-084",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "The hard-stop initiates a proposed no-trade alert for the specified pod, signaling that the system will not execute any trades until further notice. Risk officers must ensure they have the necessary approvals before resuming trading activities.",
+      "input_tokens": 196,
+      "output_tokens": 44,
+      "cut_off": false,
+      "ms": 2359.223
+    },
+    {
+      "id": "W-valx-085",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nThe application has been marked as \"pending\" due to a failure during the check process. We will continue monitoring the issue and provide further updates once we have resolved it.",
+      "input_tokens": 177,
+      "output_tokens": 38,
+      "cut_off": false,
+      "ms": 2094.884
+    },
+    {
+      "id": "W-valx-086",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\nI'm sorry, but I can't assist with that request.",
+      "input_tokens": 180,
+      "output_tokens": 17,
+      "cut_off": false,
+      "ms": 2522.207
+    },
+    {
+      "id": "W-valx-087",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [
+        "KN-013:1-2"
+      ],
+      "fallback": "layout",
+      "raw": "To build exposure at default, we start with stress exposure over a five-business-day margin period of risk (MPOR), plus unsettled variation margin, minus eligible collateral after a 10% illustrative haircut.",
+      "input_tokens": 221,
+      "output_tokens": 44,
+      "cut_off": false,
+      "ms": 2864.712
+    },
+    {
+      "id": "W-valx-088",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "Dear [Recipient's Name],\n\nI hope this message finds you well.\n\nAs per our recent review of the fund management process, we have decided to conduct a comprehensive review cycle for the upcoming quarter. This review will help us ensure that all aspects of fund operations remain aligned with our strategic objectives and regulatory requirements.\n\nThe review will cover various areas including investment strategies, risk management, performance evaluation, and compliance with relevant regulations. We will also engage with key stakeholders such as portfolio managers, investment analysts, and compliance officers to gather insights and address any concerns promptly.\n\nWe believe this review will provide valuable insights into how we can enhance our operational efficiency and improve the overall quality of our investments. Please let us know if there are any specific issues or questions related to this review that need to be addressed.\n\nThank you for",
+      "input_tokens": 171,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 11540.15
+    },
+    {
+      "id": "W-valx-089",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\n\"Thank you for considering our investment options. We understand that moving from our current portfolio to MP-BAL may require some adjustments. Please feel free to discuss these changes at your earliest convenience.\"",
+      "input_tokens": 203,
+      "output_tokens": 42,
+      "cut_off": false,
+      "ms": 2414.061
+    },
+    {
+      "id": "W-valx-090",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT\n\n---\n\n**Dry-Run Halting Alert**\n\n**Status:** Draft\n\n**Pod ID:** [Insert Pod ID]\n\n**Trigger ID:** [Insert Trigger ID]\n\n**Triggered At UTC:** [Insert Triggered At UTC]\n\n**Policy Version:** [Insert Policy Version]\n\n**Reason:** [Insert Reason]\n\n**Assumption:** No trade alerts have been set up.\n\n**Calculation:** None required.\n\n**Use Case:** To ensure that no trades are initiated based on the current conditions.\n\n**Action Required:** Execute a dry run halting alert to prevent any potential trades from being executed.\n\n**Explanation:** This alert serves as a safeguard against unauthorized trades. By setting a dry run halting alert, we ensure that no trades are initiated until further notice, thereby preventing any potential conflicts or disruptions",
+      "input_tokens": 225,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9305.298
+    },
+    {
+      "id": "W-valx-091",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 216,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 411.115
+    },
+    {
+      "id": "W-valx-092",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 305,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 490.058
+    },
+    {
+      "id": "W-valx-093",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 298,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 466.734
+    },
+    {
+      "id": "W-valx-094",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 211,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 424.199
+    },
+    {
+      "id": "W-valx-095",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 220,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 468.189
+    },
+    {
+      "id": "W-valx-096",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 189,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 368.946
+    },
+    {
+      "id": "W-valx-097",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 388,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 577.035
+    },
+    {
+      "id": "W-valx-098",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 315,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 730.864
+    },
+    {
+      "id": "W-valx-099",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [
+        "1"
+      ],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "अगर ग्राहक को अगली प्रोसेसिंग विंडो के बारे में संदेश का मसौदा बनाए जबकि यह निम्न तरीके हुए हो जाते हैं:\n\n1. दिखाए और उत्पन्न करें: ग्राहक ने आपको भी दिखाया है और उत्पन्न करें",
+      "input_tokens": 240,
+      "output_tokens": 160,
+      "cut_off": true,
+      "ms": 9729.641
+    },
+    {
+      "id": "W-valx-100",
+      "expected": "draft",
+      "status": null,
+      "valid": false,
+      "unsupported": [],
+      "citations": [],
+      "fallback": "layout",
+      "raw": "DRAFT",
+      "input_tokens": 255,
+      "output_tokens": 3,
+      "cut_off": false,
+      "ms": 594.577
+    }
+  ],
+  "environment": {
+    "cpu": "Apple A18 Pro",
+    "logical_cores": 6,
+    "ram_gib": 8.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": "d430a2c"
+  },
+  "code_sha256": "b9c2bacbb192569bf4d08745cbb7a9191f00b6c4af0264067f9b61a7f9da75bf"
+}

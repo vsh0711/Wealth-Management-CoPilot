@@ -1,0 +1,57 @@
+{
+  "note": "Record lookup (R3) against the record sources expected by the practice requests. These sets were seen before.",
+  "sets": {
+    "runtime_dev": {
+      "requests": 18,
+      "expected": 18,
+      "found": 17,
+      "missed": [
+        [
+          "RT-033",
+          "record:complaints/CMP-204"
+        ]
+      ]
+    },
+    "runtime_dev2": {
+      "requests": 0,
+      "expected": 0,
+      "found": 0,
+      "missed": []
+    },
+    "runtime_dev3": {
+      "requests": 12,
+      "expected": 12,
+      "found": 12,
+      "missed": []
+    },
+    "runtime_dev4": {
+      "requests": 10,
+      "expected": 10,
+      "found": 10,
+      "missed": []
+    },
+    "runtime_dev5": {
+      "requests": 6,
+      "expected": 6,
+      "found": 5,
+      "missed": [
+        [
+          "RX-019",
+          "record:order_events/OE-6"
+        ]
+      ]
+    },
+    "runtime_dev6": {
+      "requests": 0,
+      "expected": 0,
+      "found": 0,
+      "missed": []
+    }
+  },
+  "total": {
+    "requests": 46,
+    "expected": 46,
+    "found": 44,
+    "recall": 0.9565
+  }
+}

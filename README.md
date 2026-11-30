@@ -474,6 +474,17 @@ npm --prefix console-ui ci
 npm --prefix console-ui run build
 ```
 
+To work on the page with live reload, start the console in one terminal and the development
+server in another, then open http://localhost:5173 (it forwards `/api` to the console):
+
+```bash
+uv run python -m copilot.console
+```
+
+```bash
+npm --prefix console-ui run dev
+```
+
 Checks and screenshots: `eval/console/summary.md`.
 
 ## Ingestion, concurrency and scale

@@ -1,0 +1,15 @@
+lines: 1250
+bytes: 240969
+accepted: 1100
+identical_duplicates: 0
+conflicts: 149
+quarantined: 1
+blank: 0
+resumed_after_line: 0
+stopped: False
+note: None
+batch_size: 500
+seconds: 0.016
+p50_batch_ms: 1.543
+p95_batch_ms: 1.776
+set aside: line 111 (malformed_json)

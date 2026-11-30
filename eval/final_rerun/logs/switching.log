@@ -1,0 +1,20 @@
+W1130 19:28:17.132000 4414 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19502.01it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16734.32it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 51/290 [00:00<00:00, 417.19it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:00, 548.86it/s]Loading weights:  95%|█████████▍| 275/290 [00:00<00:00, 930.38it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 848.43it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18606.86it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18913.11it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 1519.62it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1237.67it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19299.54it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19852.64it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:47,  6.06it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1103.89it/s]
+{'round': 1, 'role': 'router', 'load_ms': 3069.4, 'first_call_ms': 12.9, 'release_ms': 152.9}
+{'round': 1, 'role': 'judge', 'load_ms': 90.9, 'first_call_ms': 6.1, 'release_ms': 51.3}
+{'round': 1, 'role': 'writer', 'load_ms': 1640.7, 'first_call_ms': 1586.0, 'release_ms': 169.8}
+{'round': 2, 'role': 'router', 'load_ms': 1205.7, 'first_call_ms': 19.4, 'release_ms': 202.9}
+{'round': 2, 'role': 'judge', 'load_ms': 100.0, 'first_call_ms': 11.9, 'release_ms': 97.6}
+{'round': 2, 'role': 'writer', 'load_ms': 1038.8, 'first_call_ms': 1482.1, 'release_ms': 137.9}
+{'round': 3, 'role': 'router', 'load_ms': 1187.8, 'first_call_ms': 14.9, 'release_ms': 193.6}
+{'round': 3, 'role': 'judge', 'load_ms': 93.7, 'first_call_ms': 7.6, 'release_ms': 78.3}
+{'round': 3, 'role': 'writer', 'load_ms': 1026.2, 'first_call_ms': 1410.7, 'release_ms': 137.0}
+peak memory 3.27 GiB; written to <clone>/eval/runtime/model_switch.json

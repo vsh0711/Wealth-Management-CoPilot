@@ -1,0 +1,12 @@
+W1130 19:46:05.995000 6509 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14157.87it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16203.66it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16965.46it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 20884.33it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:13,  1.50it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 389.77it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 245.01it/s]
+concurrency 1: 42.627 s, 9/10 ok
+concurrency 2: 41.186 s, 9/10 ok
+concurrency 4: 41.123 s, 9/10 ok
+concurrency 8: 45.003 s, 9/10 ok
+median seconds by concurrency: {'1': 42.627, '2': 41.186, '4': 41.123, '8': 45.003}
+written to eval/io/batch_partial_failure.json

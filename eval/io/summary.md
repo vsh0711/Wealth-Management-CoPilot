@@ -45,18 +45,23 @@ were retried; five malformed documents failed on their own.
 
 ## The ten supplied batch queries (`batch.json`)
 
+Measured again on 30 November with the writer in use (Qwen2.5-0.5B), commit `d430a2c`. The
+earlier figures, made with SmolLM2, are in `batch_earlier_writer.json`.
+
 | At once | 1 | 2 | 4 | 8 |
 |---|---|---|---|---|
-| Median of 3 runs | 39.8 s | 39.6 s | 39.2 s | 42.4 s |
+| Median of 3 runs | 43.2 s | 38.3 s | 51.0 s | 54.4 s |
 
-- **No useful gain.** Models take about 35 to 41 s of each run and work one at a time; only the
-  simulated 0.5 s waits can overlap. Eight at once was slower in all three rounds.
+- **No reliable gain.** Models take about 36 to 54 s of each run and work one at a time; only the
+  simulated 0.5 s waits can overlap. Runs vary widely (one at a time: 40.7 to 51.0 s; four: 36.5 to 69.8 s;
+  eight at once: 48.2 to 88.0 s), so the lower median at two is not evidence of a gain.
 - Every reply matched its request, with the same reply states at every level.
 - With B-04's source broken (`batch_partial_failure.json`), nine finished and B-04 was reported
-  as failed. Peak memory 2.2 to 2.5 GiB.
-- **Answer quality is poor:** 5 of 10 replies failed the writer checks; the replies to B-05 and
-  B-09 answer something else; B-08 is right; B-04 is refused, correctly, because the complaint
-  belongs to another tenant. Nothing was tuned on these queries.
+  as failed. Peak memory 2.2 to 2.4 GiB.
+- **Answer quality is poor:** 4 of 10 replies failed the writer checks; B-03 and B-07 state
+  something false, B-05 leaves out the limit and B-09 answers something else; B-08 is right;
+  B-04 is refused, correctly, because the complaint belongs to another tenant. Nothing was tuned
+  on these queries.
 
 ## Time and memory complexity
 

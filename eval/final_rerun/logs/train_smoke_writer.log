@@ -1,0 +1,7 @@
+W1130 21:02:43.353000 10307 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 1756.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1391.83it/s]
+epoch 1/1: train 3.6560 val 2.5819 in 12s, peak 3.86 GiB
+qwen2.5-0.5b: complete, 1 epoch(s), 0.193 training minutes, peak 3.865 GiB
+weights changed: 2,162,688 of 2,162,688 trainable
+full run estimate: about 65.1 minutes for 8 epochs
+log: <clone>/artifacts/runs/qwen2.5-0.5b/smoke-final/run.json

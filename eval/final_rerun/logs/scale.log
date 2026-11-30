@@ -1,0 +1,24 @@
+run_id=index-1000-b1, num_docs=1000, num_bytes=537411, batch_size=1, concurrency=1, index_seconds=13.94, throughput_docs_sec=71.7, p50_ms=3.426, p95_ms=4.261, peak_ram_mb=434.5, failed_records=5
+run_id=index-1000-b16, num_docs=1000, num_bytes=537411, batch_size=16, concurrency=1, index_seconds=5.968, throughput_docs_sec=167.6, p50_ms=24.035, p95_ms=26.361, peak_ram_mb=450.2, failed_records=5
+run_id=update-1000-b16, num_docs=1000, num_bytes=536985, batch_size=16, concurrency=1, index_seconds=0.208, throughput_docs_sec=4800.6, p50_ms=19.12, p95_ms=21.845, peak_ram_mb=460.7, failed_records=5
+run_id=search-keyword-1000, num_docs=1000, num_bytes=7438646, batch_size=1, concurrency=1, index_seconds=0.243, throughput_docs_sec=411.7, p50_ms=2.326, p95_ms=2.661, peak_ram_mb=469.1, failed_records=0
+run_id=search-vector-1000, num_docs=1000, num_bytes=7438646, batch_size=1, concurrency=1, index_seconds=0.524, throughput_docs_sec=191.0, p50_ms=5.137, p95_ms=5.555, peak_ram_mb=469.1, failed_records=0
+run_id=index-1000-b64, num_docs=1000, num_bytes=537411, batch_size=64, concurrency=1, index_seconds=5.427, throughput_docs_sec=184.3, p50_ms=88.524, p95_ms=93.903, peak_ram_mb=518.3, failed_records=5
+run_id=index-5000-b1, num_docs=5000, num_bytes=2684552, batch_size=1, concurrency=1, index_seconds=72.063, throughput_docs_sec=69.4, p50_ms=3.4, p95_ms=4.545, peak_ram_mb=466.3, failed_records=5
+run_id=index-5000-b16, num_docs=5000, num_bytes=2684552, batch_size=16, concurrency=1, index_seconds=32.113, throughput_docs_sec=155.7, p50_ms=25.834, p95_ms=29.277, peak_ram_mb=496.0, failed_records=5
+run_id=update-5000-b16, num_docs=5000, num_bytes=2683536, batch_size=16, concurrency=1, index_seconds=1.338, throughput_docs_sec=3736.6, p50_ms=24.344, p95_ms=26.697, peak_ram_mb=535.6, failed_records=5
+run_id=search-keyword-5000, num_docs=5000, num_bytes=36960862, batch_size=1, concurrency=1, index_seconds=1.278, throughput_docs_sec=78.3, p50_ms=12.319, p95_ms=14.322, peak_ram_mb=543.0, failed_records=0
+run_id=search-vector-5000, num_docs=5000, num_bytes=36960862, batch_size=1, concurrency=1, index_seconds=1.735, throughput_docs_sec=57.6, p50_ms=17.168, p95_ms=17.994, peak_ram_mb=543.0, failed_records=0
+run_id=index-5000-b64, num_docs=5000, num_bytes=2684552, batch_size=64, concurrency=1, index_seconds=35.318, throughput_docs_sec=141.6, p50_ms=106.987, p95_ms=167.022, peak_ram_mb=592.2, failed_records=5
+run_id=stream-10000-b1, num_docs=10210, num_bytes=1997362, batch_size=1, concurrency=1, index_seconds=4.392, throughput_docs_sec=2324.7, p50_ms=0.368, p95_ms=0.511, peak_ram_mb=225.8, failed_records=10
+run_id=stream-10000-b100, num_docs=10210, num_bytes=1997362, batch_size=100, concurrency=1, index_seconds=0.199, throughput_docs_sec=51306.5, p50_ms=0.806, p95_ms=0.905, peak_ram_mb=224.0, failed_records=10
+run_id=stream-10000-b1000, num_docs=10210, num_bytes=1997362, batch_size=1000, concurrency=1, index_seconds=0.144, throughput_docs_sec=70902.8, p50_ms=3.434, p95_ms=3.993, peak_ram_mb=224.8, failed_records=10
+run_id=stream-100000-b1, num_docs=102100, num_bytes=20073634, batch_size=1, concurrency=1, index_seconds=43.947, throughput_docs_sec=2323.3, p50_ms=0.355, p95_ms=0.527, peak_ram_mb=219.1, failed_records=100
+run_id=stream-100000-b100, num_docs=102100, num_bytes=20073634, batch_size=100, concurrency=1, index_seconds=2.038, throughput_docs_sec=50098.1, p50_ms=0.86, p95_ms=1.042, peak_ram_mb=224.3, failed_records=100
+run_id=stream-100000-b1000, num_docs=102100, num_bytes=20073634, batch_size=1000, concurrency=1, index_seconds=1.424, throughput_docs_sec=71699.4, p50_ms=3.584, p95_ms=4.033, peak_ram_mb=224.5, failed_records=100
+run_id=fetch-1000-c1, num_docs=1005, num_bytes=537411, batch_size=1, concurrency=1, index_seconds=23.52, throughput_docs_sec=42.7, p50_ms=22.168, p95_ms=32.132, peak_ram_mb=219.5, failed_records=5
+run_id=fetch-1000-c2, num_docs=1005, num_bytes=537411, batch_size=1, concurrency=2, index_seconds=11.514, throughput_docs_sec=87.3, p50_ms=21.794, p95_ms=31.6, peak_ram_mb=219.7, failed_records=5
+run_id=fetch-1000-c4, num_docs=1005, num_bytes=537411, batch_size=1, concurrency=4, index_seconds=5.658, throughput_docs_sec=177.6, p50_ms=21.187, p95_ms=31.234, peak_ram_mb=218.8, failed_records=5
+run_id=fetch-1000-c8, num_docs=1005, num_bytes=537411, batch_size=1, concurrency=8, index_seconds=2.824, throughput_docs_sec=355.9, p50_ms=21.125, p95_ms=31.404, peak_ram_mb=220.1, failed_records=5
+W1130 19:55:24.131000 6557 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+22 rows written to <clone>/eval/io/06_system_io.csv

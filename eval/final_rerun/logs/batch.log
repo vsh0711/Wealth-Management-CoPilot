@@ -1,0 +1,20 @@
+W1130 19:35:15.248000 4542 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11570.34it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20252.01it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16637.10it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19716.73it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:15,  3.84it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 914.85it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 778.59it/s]
+concurrency 1: 40.676 s, 10/10 ok
+concurrency 2: 38.294 s, 10/10 ok
+concurrency 4: 36.518 s, 10/10 ok
+concurrency 8: 87.96 s, 10/10 ok
+concurrency 1: 50.972 s, 10/10 ok
+concurrency 2: 38.372 s, 10/10 ok
+concurrency 4: 69.816 s, 10/10 ok
+concurrency 8: 54.374 s, 10/10 ok
+concurrency 1: 43.184 s, 10/10 ok
+concurrency 2: 37.8 s, 10/10 ok
+concurrency 4: 50.966 s, 10/10 ok
+concurrency 8: 48.248 s, 10/10 ok
+median seconds by concurrency: {'1': 43.184, '2': 38.294, '4': 50.966, '8': 54.374}
+written to <clone>/eval/io/batch.json

@@ -1,0 +1,12 @@
+W1130 19:14:44.413000 4225 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14492.71it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16622.19it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22081.71it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 18304.10it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 65/290 [00:00<00:00, 603.95it/s]Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 987.62it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1034.63it/s]
+limit None: fully good 24/60, over budget 0, evidence 174/174, p95 2974.4 ms
+limit 1024: fully good 24/60, over budget 0, evidence 174/174, p95 3022.5 ms
+limit 768: fully good 24/60, over budget 0, evidence 174/174, p95 3005.9 ms
+limit 512: fully good 24/60, over budget 0, evidence 174/174, p95 3279.7 ms
+limit 384: fully good 25/60, over budget 0, evidence 167/174, p95 3715.4 ms
+limit 256: fully good 27/60, over budget 0, evidence 107/174, p95 2443.3 ms

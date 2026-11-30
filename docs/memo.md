@@ -104,7 +104,7 @@ A written reply costs about 180 times a fixed one and passes least often, so eve
 
 **Fallbacks.** Unsure router label: data need falls back to searching both. Weak evidence: one more round, then decline. Writer asks or declines: code words it. Reply fails a check: apology plus computed figures. Writer too slow or failing: 2 retries within 3 s, 30 s limit, "nothing changed". Over budget: decline. Any unexpected fault: safe reply and trace.
 
-**Unclear requests.** Ask, never guess: a draft with no or several records asks which; the router's *ambiguous* label asks when no record is named; a needed record that is not named asks for its ID; an absent input is requested; an unknown acronym is queried. Weakness: in the first practice comparison only 25% of requests needing a question got one, and in run 2 the writer's own question was passed on in cases such as C02 although the plan was named.
+**Unclear requests.** Ask, never guess: a draft with no or several records asks which; the router's *ambiguous* label asks when no record is named; a needed record that is not named asks for its ID; an absent input is requested; an unknown acronym is queried. Weakness: in the first practice comparison (earlier writer) only 25% of requests needing a question got one, and in run 2 the writer's own question was passed on in cases such as C02 although the plan was named.
 
 **Against the baselines** (second run; baselines cannot run six system cases):
 
@@ -115,7 +115,9 @@ A written reply costs about 180 times a fixed one and passes least often, so eve
 | Single retriever + writer | 5 of 34 | 3 of 10 | 8 | 3.2 / 6.1 s | 12,694 |
 | Keyword rules + writer | 5 of 34 | 3 of 10 | 8 | 3.5 / 7.7 s | 14,531 |
 
-"Pass" means all automatic checks passed. Some passes are wrong on reading (C15, H37, and C27 in that run). Of V2's 10 newly passing cases since run 1, 6 come from hold-back rules written after run 1, so the rise from 20 to 28 is **not** independent evidence. On 50 unseen practice requests earlier, the engine gave the right reply type 74% of the time against 38% and 50% (`eval/runtime/summary.md`). **Where it loses:** in run 1, H36, H37, H38, H39 and H45 passed on a baseline and failed on V2. Route regret in run 2 is 5 of 50 (C01, C28, H38, H46, H47, all passed by V1).
+**Checked again on the final code** (30 November, commit `d430a2c`, `eval/final_rerun/`): the same 28 (V2), 31 (V1), 8 and 8 cases pass; model scores and search results are identical. The tables and judgements here remain those of the second run.
+
+"Pass" means all automatic checks passed. Some passes are wrong on reading (C15, H37, and C27 in that run). Of V2's 10 newly passing cases since run 1, 6 come from hold-back rules written after run 1, so the rise from 20 to 28 is **not** independent evidence. On 50 unseen practice requests earlier (earlier writer and V1 models), the engine gave the right reply type 74% of the time against 38% and 50% (`eval/runtime/summary.md`). **Where it loses:** in run 1, H36, H37, H38, H39 and H45 passed on a baseline and failed on V2. Route regret in run 2 is 5 of 50 (C01, C28, H38, H46, H47, all passed by V1).
 
 **Route and reason, C01 to C35** (detail, signals and paths not taken: appendix A1; the ten C35 items are logged in full in `batch_full_traces.json`, run again alone).
 
@@ -167,7 +169,7 @@ A written reply costs about 180 times a fixed one and passes least often, so eve
 | Code words refusals, questions, drafts and calculations | No generation, no invented fields; drafts in under 5 ms | Stiff wording; action planner misses unusual phrasing |
 | Reject replies with bad layout, unknown figures or names, repetition, invented addresses | In run 2 none of 26 writer replies needed rejection for a figure or ID absent from its evidence (V1: 2 of 27) | 5 of 31 cases due an answer ended without one |
 | Hold-back rules before the writer | Practice fully good 19 to 23 of 40 and 21 to 23 of 40 | Wrongly held C16; written after run 1 |
-| Cache keyed on user, scopes, documents, records and models | 60 of 60 repeats identical, 1.8 s to under 1 ms, none shared across sign-ins | Only exact repeats |
+| Cache keyed on user, scopes, documents, records and models | 60 of 60 repeats identical, 1.7 s to under 1 ms, none shared across sign-ins | Only exact repeats |
 | 600 writer input and 160 output tokens | Fits the trained length; p95 6.6 s | Least needed evidence dropped |
 | Writer timeout 30 s, router and judge 10 s, 2 retries in 3 s, 2 search rounds, 6 agent steps | Bounded worst case | A slow answer is abandoned |
 
@@ -182,7 +184,7 @@ No request was refused for budget and no reply was unsafe. Down to 512 nothing c
 
 **Read for truth.** The assistant read all 18 writer replies that run 2 showed as answers: **14 hold a false or unsupported statement** (`answer_reading.json`). The check that rejects unknown figures found none of them.
 
-**Resources.** Peak app memory 2.39 GiB with all three models loaded (limit 6); one-at-a-time loading was measured instead of used (switch cost: router 1.1 to 2.1 s, judge 0.1 s, writer 0.8 to 1.1 s). No paid API, so cost is left empty, not zero; token counts are actual local counts, with the writer-prompt estimate beside them. Ten concurrent batch queries gain nothing from concurrency (39.8 s at 1, 42.4 s at 8) because models run one at a time; batched indexing halves time (13.9 to 7.1 s), batched event writes are 20 times faster (40.3 to 2.1 s for 102,100 events), at flat memory.
+**Resources.** Peak app memory 2.39 GiB with all three models loaded (limit 6); one-at-a-time loading was measured but not used: load time router 1.2 to 3.1 s, judge 0.1 s, writer 1.0 to 1.6 s, and its peak was higher, 3.27 GiB (cause not investigated), so it saves no memory here. No paid API, so cost is left empty, not zero; token counts are actual local counts, with the writer-prompt estimate beside them. Ten concurrent batch queries gain nothing reliable from concurrency (median 43.2, 38.3, 51.0 and 54.4 s at 1, 2, 4 and 8 at once, with single runs from 36.5 to 88.0 s) because models run one at a time; batched indexing halves time (13.9 to 7.1 s), batched event writes are 20 times faster (40.3 to 2.1 s for 102,100 events), at flat memory.
 
 **Is the computation worth it?** Against the baselines, yes: 22 against 8 passes with a faster median (2.1 against 3.2 and 3.5 s) and a similar p95, at 21 to 39% more tokens (mostly router and judge). **V2 against V1: not shown.** Same sizes, V2 faster in run 2 but slower in run 1, and fewer passes in both runs.
 

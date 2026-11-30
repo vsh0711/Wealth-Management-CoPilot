@@ -44,7 +44,7 @@ Counts treat every item equally; they are not a score.
 | 14 | ✅ Met | Smaller reproducible smoke configuration | `--smoke` |  |
 | 15 | ✅ Met | Peak app RAM within 6 GB | 2.39 GiB; writer training 5.0 GiB |  |
 | 16 | ✅ Met | Disk within about 10 GB | models 3.2, artifacts 2.0, environment 0.9, weights zip 1.1 GB |  |
-| 17 | ✅ Met | Model-switch overhead recorded | `runtime/model_switch.json` | The app keeps all three loaded |
+| 17 | ✅ Met | Model-switch overhead recorded | `runtime/model_switch.json` | The app keeps all three loaded; one at a time peaked higher (3.27 GiB), measured 30 November |
 | 18 | ✅ Met | Local-only run mode; actual and estimated tokens disclosed | traces, tables |  |
 | 19 | ✅ Met | README commands: setup, smoke, training, 35-case evaluation | README; `eval/fresh_install/`: steps 1 to 3 from empty caches with real downloads | Step 4 not repeated there; Linux and Windows not tried |
 

@@ -1,0 +1,16 @@
+W1130 21:02:34.715000 10297 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11388.85it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: <clone>/models/msmarco-minilm
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/1: train 1.4001 val 1.3802 in 1s, peak 1.29 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 27.33it/s]
+msmarco-minilm: complete, 1 epoch(s), 0.014 training minutes, peak 1.289 GiB
+weights changed: 22,566,498 of 22,566,916 trainable
+full run estimate: about 2.7 minutes for 8 epochs
+log: <clone>/artifacts/runs/msmarco-minilm/smoke-final/run.json

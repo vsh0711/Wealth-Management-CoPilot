@@ -1,0 +1,14 @@
+W1130 18:47:35.597000 3039 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+CPU: Apple A18 Pro
+Platform: macOS-27.2.1-arm64-arm-64bit
+[PASS] python        3.12.15
+[PASS] config        reference_date=2026-11-27 threads=4 seed=42
+[PASS] registry      router=e5-small, judge=msmarco-minilm, writer=qwen2.5-0.5b
+[PASS] starter_pack  30 corpus files
+[PASS] sqlite_fts5   SQLite 3.53.1
+[PASS] cpu           6 logical cores
+[PASS] ram           8.0 GiB total
+[PASS] disk          282.0 GiB free
+[PASS] torch         torch 2.15.0, 4 threads
+[PASS] libraries     transformers 5.22.2, peft 0.21.2
+Smoke test passed.

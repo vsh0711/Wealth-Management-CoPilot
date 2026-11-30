@@ -176,8 +176,7 @@ def training() -> None:
     d = Drawing("B. Data, training, evaluation and V1 to V2", 1200, 700)
     d.frame(15, 45, 1170, 190, "Data: every row has an ID, a split and a source; sets are "
             "frozen by hash")
-    d.box("draft", 35, 75, 200, 70, "Drafted rows", "by the coding assistant;",
-          "starter seeds rewritten", kind="note")
+    d.box("draft", 35, 75, 200, 70, "Drafted rows", kind="note")
     d.box("valid", 275, 75, 200, 70, "Validate", "schema, labels,", "figures shown in evidence")
     d.box("leak", 515, 75, 220, 70, "Leakage and duplicates", "exact, 5-word run, 60% overlap,",
           "meaning similarity; case prompts")
@@ -208,8 +207,7 @@ def training() -> None:
     d.frame(15, 430, 1170, 255, "Choose, register, expand")
     d.box("score", 925, 460, 245, 70, "Score checkpoints", "validation only; rules fixed",
           "before training (config/*.toml)")
-    d.box("choose", 625, 460, 240, 70, "Choose V1", "router and judge V1 chosen by",
-          "the user outside the rule")
+    d.box("choose", 625, 460, 240, 70, "Choose V1")
     d.box("errors", 315, 460, 250, 70, "Error study", "V1 validation errors only",
           "(eval/s9_error_study.md)")
     d.box("v2", 35, 460, 220, 70, "V2 data and retrain", "rows: 1,228 / 1,492 / 611",

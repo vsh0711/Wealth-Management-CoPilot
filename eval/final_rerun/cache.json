@@ -1,0 +1,1409 @@
+{
+  "data": "686e4184bd13aae76754b53dcbbe5bdb2a7cd749db30ec34b5810a4786a047d8",
+  "summary": {
+    "requests": 60,
+    "repeats_served_from_cache": 60,
+    "stored_replies_identical": true,
+    "served_to_another_sign_in": 0,
+    "p50_ms_first": 1717.948,
+    "p50_ms_repeat": 0.572,
+    "input_tokens_saved": 25704,
+    "output_tokens_saved": 1433,
+    "right_reply_type_first": 34,
+    "right_reply_type_repeat": 34
+  },
+  "items": [
+    {
+      "id": "RU-001",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2242.233,
+        "input_tokens": 393,
+        "output_tokens": 31,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 46,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.632,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-002",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 3333.478,
+        "input_tokens": 457,
+        "output_tokens": 53,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 150,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.626,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-003",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2021.774,
+        "input_tokens": 495,
+        "output_tokens": 31,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 118,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.692,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-004",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1408.979,
+        "input_tokens": 502,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 118,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.605,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-005",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2499.667,
+        "input_tokens": 489,
+        "output_tokens": 39,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 151,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.616,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-006",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1433.597,
+        "input_tokens": 472,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 170,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.572,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-007",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2128.575,
+        "input_tokens": 581,
+        "output_tokens": 31,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 176,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.586,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-008",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1297.817,
+        "input_tokens": 429,
+        "output_tokens": 18,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 103,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.528,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-009",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1737.848,
+        "input_tokens": 547,
+        "output_tokens": 25,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 169,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.559,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-010",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1473.483,
+        "input_tokens": 560,
+        "output_tokens": 19,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 204,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.56,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-011",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1556.077,
+        "input_tokens": 524,
+        "output_tokens": 22,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 163,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.572,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-012",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1314.739,
+        "input_tokens": 503,
+        "output_tokens": 17,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 160,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.594,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-013",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1540.624,
+        "input_tokens": 426,
+        "output_tokens": 23,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 87,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.574,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-014",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 4524.381,
+        "input_tokens": 765,
+        "output_tokens": 69,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 226,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.616,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-015",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2000.263,
+        "input_tokens": 436,
+        "output_tokens": 28,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 95,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.552,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-016",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1285.228,
+        "input_tokens": 458,
+        "output_tokens": 18,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 108,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.518,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-017",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2965.999,
+        "input_tokens": 355,
+        "output_tokens": 48,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 51,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.586,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-018",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1433.611,
+        "input_tokens": 661,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 90,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.638,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-019",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2740.865,
+        "input_tokens": 605,
+        "output_tokens": 43,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 87,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.661,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-020",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2380.988,
+        "input_tokens": 570,
+        "output_tokens": 37,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 131,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.594,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-021",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1519.521,
+        "input_tokens": 451,
+        "output_tokens": 23,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 32,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.571,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-022",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1376.239,
+        "input_tokens": 602,
+        "output_tokens": 17,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 224,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.69,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-023",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1862.081,
+        "input_tokens": 509,
+        "output_tokens": 28,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 118,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-024",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2452.715,
+        "input_tokens": 427,
+        "output_tokens": 39,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 41,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.624,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-025",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2019.463,
+        "input_tokens": 552,
+        "output_tokens": 28,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 198,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.56,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-026",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1446.612,
+        "input_tokens": 599,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 152,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.602,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-027",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1509.269,
+        "input_tokens": 610,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 188,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.585,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-028",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2365.805,
+        "input_tokens": 416,
+        "output_tokens": 37,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 116,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.671,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-029",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1733.284,
+        "input_tokens": 536,
+        "output_tokens": 25,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 169,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.57,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-030",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 13.474,
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.424,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-031",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1557.723,
+        "input_tokens": 524,
+        "output_tokens": 23,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 107,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.603,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-032",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2368.048,
+        "input_tokens": 450,
+        "output_tokens": 37,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 121,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.555,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-033",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 3247.752,
+        "input_tokens": 546,
+        "output_tokens": 50,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 185,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.627,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-034",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 16.689,
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.335,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-035",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1750.936,
+        "input_tokens": 530,
+        "output_tokens": 26,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 121,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.544,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-036",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1835.19,
+        "input_tokens": 472,
+        "output_tokens": 25,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 154,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.472,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-037",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1379.195,
+        "input_tokens": 467,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 91,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.449,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-038",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1086.583,
+        "input_tokens": 467,
+        "output_tokens": 15,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 58,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.481,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-039",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2028.212,
+        "input_tokens": 913,
+        "output_tokens": 27,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 165,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.696,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-040",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1950.705,
+        "input_tokens": 526,
+        "output_tokens": 29,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 159,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.606,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-041",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 14.239,
+        "input_tokens": 14,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.427,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-042",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2042.963,
+        "input_tokens": 508,
+        "output_tokens": 31,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 133,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.755,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-043",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 12.236,
+        "input_tokens": 13,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.315,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-044",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1930.412,
+        "input_tokens": 510,
+        "output_tokens": 29,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 125,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.603,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-045",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2256.389,
+        "input_tokens": 409,
+        "output_tokens": 36,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 82,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.572,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-046",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 62.762,
+        "input_tokens": 464,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.683,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-047",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2480.526,
+        "input_tokens": 505,
+        "output_tokens": 37,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 167,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.91,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-048",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1877.391,
+        "input_tokens": 468,
+        "output_tokens": 28,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 139,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.519,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-049",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 10.785,
+        "input_tokens": 13,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.352,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-050",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 9.195,
+        "input_tokens": 13,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.239,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-051",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1702.613,
+        "input_tokens": 586,
+        "output_tokens": 23,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 211,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.45,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-052",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1947.013,
+        "input_tokens": 624,
+        "output_tokens": 27,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 199,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.607,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-053",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 12.454,
+        "input_tokens": 15,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.391,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-054",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 9.909,
+        "input_tokens": 12,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.271,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-055",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 10.228,
+        "input_tokens": 16,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.285,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-056",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1259.847,
+        "input_tokens": 473,
+        "output_tokens": 18,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 118,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.493,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-057",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 1362.739,
+        "input_tokens": 395,
+        "output_tokens": 20,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 43,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.445,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-058",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2741.071,
+        "input_tokens": 349,
+        "output_tokens": 43,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 48,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.612,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-059",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 12.066,
+        "input_tokens": 18,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.406,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": true
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    },
+    {
+      "id": "RU-060",
+      "first": {
+        "cache_hit": false,
+        "latency_ms": 2526.782,
+        "input_tokens": 442,
+        "output_tokens": 40,
+        "writer": "qwen2.5-0.5b/v2/epoch-4@0efcc9bf9a75",
+        "evidence_tokens": 93,
+        "correct_state": false
+      },
+      "repeat": {
+        "cache_hit": true,
+        "latency_ms": 0.618,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "writer": "",
+        "evidence_tokens": null,
+        "correct_state": false
+      },
+      "same_reply": true,
+      "shared_with_other_sign_in": false
+    }
+  ],
+  "environment": {
+    "cpu": "Apple A18 Pro",
+    "logical_cores": 6,
+    "ram_gib": 8.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "threads": 4,
+    "code_commit": "d430a2c"
+  }
+}

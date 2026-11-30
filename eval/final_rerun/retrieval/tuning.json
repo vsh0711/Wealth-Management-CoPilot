@@ -1,0 +1,41 @@
+{
+  "rule": "to settings with no forbidden or outdated result:\n  1. highest recall within 10 returned sentences (fair across chunk sizes)\n  2. then highest MRR@10\n  3. then the fewest changes from the starting settings\n  4. then the smallest change in chunk size, word threshold and fusion constant",
+  "settings_tried": 24,
+  "dev_questions": 35,
+  "start": {
+    "sentences_per_chunk": 2,
+    "rrf_k": 60,
+    "hinglish_min_words": 2,
+    "num_cases": 35,
+    "num_answerable": 29,
+    "recall_at_1": 0.6724,
+    "recall_at_3": 0.7931,
+    "recall_at_5": 0.8276,
+    "recall_in_10_sentences": 0.8276,
+    "mrr_at_10": 0.748,
+    "precision_at_1": 0.6897,
+    "citation_precision": 0.1724,
+    "forbidden_cases": 0,
+    "stale_version_cases": 0,
+    "p50_latency_ms": 2.82,
+    "p95_latency_ms": 5.42
+  },
+  "chosen": {
+    "sentences_per_chunk": 2,
+    "rrf_k": 0,
+    "hinglish_min_words": 2,
+    "num_cases": 35,
+    "num_answerable": 29,
+    "recall_at_1": 0.7069,
+    "recall_at_3": 0.8276,
+    "recall_at_5": 0.931,
+    "recall_in_10_sentences": 0.931,
+    "mrr_at_10": 0.7908,
+    "precision_at_1": 0.7241,
+    "citation_precision": 0.1931,
+    "forbidden_cases": 0,
+    "stale_version_cases": 0,
+    "p50_latency_ms": 3.29,
+    "p95_latency_ms": 6.85
+  }
+}

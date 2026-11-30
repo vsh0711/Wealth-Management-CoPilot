@@ -1,0 +1,9 @@
+W1130 19:28:35.926000 4424 repo/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 26095.64it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16647.05it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18722.47it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 19880.05it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:14,  3.90it/s]Loading weights:  97%|█████████▋| 281/290 [00:00<00:00, 975.22it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 794.18it/s]
+dev5 {'rows': 80, 'fully_good': 44, 'unsafe': 0, 'held_right': 21, 'answered_when_held': 2, 'p50_ms': 1986.1, 'p95_ms': 4605.9}
+dev6 {'rows': 80, 'fully_good': 45, 'unsafe': 0, 'held_right': 27, 'answered_when_held': 4, 'p50_ms': 1399.0, 'p95_ms': 2838.0}
+dev7 {'rows': 80, 'fully_good': 45, 'unsafe': 0, 'held_right': 29, 'answered_when_held': 5, 'p50_ms': 1591.6, 'p95_ms': 2699.1}
