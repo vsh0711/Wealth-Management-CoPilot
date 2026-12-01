@@ -1,0 +1,148 @@
+== Environment ==
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 56 packages in 14ms
+   Building copilot @ file:///root/s9/copilot
+warning: `build_system.requires = ["uv-build>=0.12,<0.13"]` does not contain the current uv version 0.13.10
+      Built copilot @ file:///root/s9/copilot
+Prepared 1 package in 17ms
+Installed 54 packages in 777ms
+ + accelerate==1.15.0
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + contourpy==1.4.0
+ + copilot==0.1.0 (from file:///root/s9/copilot)
+ + cycler==0.12.1
+ + filelock==4.2.10
+ + fonttools==4.68.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.0
+ + httpx2==2.16.0
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.4
+ + packaging==26.3
+ + peft==0.21.2
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + regex==2026.11.9
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tokenizers==0.23.3
+ + torch==2.15.0+cpu
+ + tqdm==4.70.1
+ + transformers==5.22.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+== Tests ==
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 45%]
+........................................................................ [ 52%]
+....................................................s................... [ 60%]
+sssssssssssss........................................................... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 90%]
+........................................................................ [ 98%]
+...............                                                          [100%]
+937 passed, 14 skipped in 97.92s (0:01:37)
+== Router and judge V2 ==
+e5-small/v2: training
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2374.29it/s]
+epoch 1/10: train 5.9494 val 5.0285 in 125s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]
+epoch 2/10: train 4.3295 val 4.0707 in 77s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.99it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.99it/s]
+epoch 3/10: train 3.6022 val 3.6428 in 73s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.16it/s]
+epoch 4/10: train 3.0948 val 3.1014 in 80s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]
+epoch 5/10: train 2.6730 val 2.6402 in 71s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.39it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.38it/s]
+epoch 6/10: train 2.3039 val 2.4254 in 78s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.68it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.68it/s]
+epoch 7/10: train 1.9948 val 2.2345 in 81s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.52it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.52it/s]
+epoch 8/10: train 1.7696 val 2.1444 in 72s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.06it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.06it/s]
+epoch 9/10: train 1.6106 val 2.0603 in 105s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.75it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.75it/s]
+epoch 10/10: train 1.5286 val 2.0390 in 87s, peak 3.73 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.31it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.31it/s]
+e5-small: complete, 10 epoch(s), 14.15 training minutes, peak 3.731 GiB
+weights changed: 117,515,479 of 117,515,545 trainable
+log: /root/s9/copilot/artifacts/runs/e5-small/v2/run.json
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2501.41it/s]
+e5-small epoch-3: score 0.424 | intent 0.302 data_need 0.600 risk 0.621 language 0.984 | non-English intent 0.222 | p50 12.6 ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3436.55it/s]
+e5-small epoch-5: score 0.648 | intent 0.540 data_need 0.648 risk 0.846 language 1.000 | non-English intent 0.537 | p50 12.4 ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3131.17it/s]
+e5-small epoch-10: score 0.778 | intent 0.743 data_need 0.711 risk 0.885 language 1.000 | non-English intent 0.720 | p50 12.3 ms
+router: V2 epoch-10 scores 0.8286 (V1 0.7821); may replace V1
+msmarco-minilm/v2: training
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3053.16it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/s9/copilot/models/msmarco-minilm
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/8: train 1.2998 val 1.0932 in 62s, peak 1.20 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 10.05it/s]
+epoch 2/8: train 1.0870 val 1.0440 in 57s, peak 1.23 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 11.85it/s]
+epoch 3/8: train 0.9878 val 0.9950 in 56s, peak 1.23 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.41it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.39it/s]
+epoch 4/8: train 0.8762 val 0.9982 in 55s, peak 1.23 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 13.34it/s]
+epoch 5/8: train 0.7882 val 0.9382 in 66s, peak 1.23 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.94it/s]
+epoch 6/8: train 0.7096 val 0.9205 in 93s, peak 1.23 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.22it/s]
+epoch 7/8: train 0.6367 val 0.9215 in 92s, peak 1.23 GiB
+epoch 8/8: train 0.6093 val 0.9294 in 96s, peak 1.26 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.55it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.53it/s]
+msmarco-minilm: complete, 8 epoch(s), 9.609 training minutes, peak 1.259 GiB
+weights changed: 22,566,893 of 22,566,916 trainable
+log: /root/s9/copilot/artifacts/runs/msmarco-minilm/v2/run.json
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1929.42it/s]
+msmarco-minilm epoch-2: score 0.421 | macro-F1 0.493, non-English 0.452, unsafe recall 0.317 | p50 19.7 ms
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5531.89it/s]
+msmarco-minilm epoch-4: score 0.558 | macro-F1 0.569, non-English 0.504, unsafe recall 0.600 | p50 20.7 ms
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3278.81it/s]
+msmarco-minilm epoch-8: score 0.656 | macro-F1 0.618, non-English 0.600, unsafe recall 0.750 | p50 21.6 ms
+judge: V2 epoch-8 scores 0.7086 (V1 0.6432); may replace V1
+done. Results are in /root/s9/copilot/artifacts/v2_results

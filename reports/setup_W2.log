@@ -1,0 +1,183 @@
+== Installing the locked environment (needs internet the first time) ==
+Downloading cpython-3.12.16-linux-x86_64-gnu (download) (33.1MiB)
+ Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 56 packages in 2ms
+   Building copilot @ file:///root/copilot
+warning: `build_system.requires = ["uv-build>=0.12,<0.13"]` does not contain the current uv version 0.13.10
+      Built copilot @ file:///root/copilot
+Downloading torch (199.8MiB)
+Downloading hf-xet (4.1MiB)
+Downloading fonttools (5.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading sympy (6.0MiB)
+Downloading pillow (6.8MiB)
+Downloading matplotlib (9.4MiB)
+Downloading numpy (16.0MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading transformers (12.4MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pygments (1.2MiB)
+Downloading networkx (2.0MiB)
+ Downloaded torch
+ Downloaded pygments
+ Downloaded kiwisolver
+ Downloaded networkx
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded fonttools
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded transformers
+ Downloaded numpy
+Prepared 54 packages in 35.71s
+Installed 54 packages in 228ms
+ + accelerate==1.15.0
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + contourpy==1.4.0
+ + copilot==0.1.0 (from file:///root/copilot)
+ + cycler==0.12.1
+ + filelock==4.2.10
+ + fonttools==4.68.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.0
+ + httpx2==2.16.0
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.4
+ + packaging==26.3
+ + peft==0.21.2
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + regex==2026.11.9
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tokenizers==0.23.3
+ + torch==2.15.0+cpu
+ + tqdm==4.70.1
+ + transformers==5.22.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+== Checking the machine ==
+CPU: unknown
+RAM: 10.7 GiB, free disk: 931.4 GiB
+Speed: 166.7 GFLOPs at 4 threads
+Smoke test: passed
+Tests: 710 passed, 14 skipped in 48.61s
+Report written to reports/machine_W2.json. Send this file back.
+== Smoke run: router active model ==
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2987.35it/s]
+epoch 1/1: train 6.5138 val 6.2824 in 8s, peak 3.68 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.05it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.04it/s]
+e5-small: complete, 1 epoch(s), 0.142 training minutes, peak 3.681 GiB
+weights changed: 117,515,001 of 117,515,545 trainable
+full run estimate: about 21.4 minutes for 10 epochs
+log: /root/copilot/artifacts/runs/e5-small/smoke-W2-175117/run.json
+== Smoke run: router hing-bert ==
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2418.15it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/copilot/models/hing-bert
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/1: train 6.2961 val 5.9882 in 12s, peak 2.76 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.50it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.50it/s]
+hing-bert: complete, 1 epoch(s), 0.193 training minutes, peak 2.765 GiB
+weights changed: 108,909,510 of 108,910,873 trainable
+full run estimate: about 29.7 minutes for 10 epochs
+log: /root/copilot/artifacts/runs/hing-bert/smoke-W2-175117/run.json
+== Smoke run: router bge-small ==
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2262.42it/s]
+epoch 1/1: train 6.6416 val 6.3195 in 3s, peak 1.19 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.64it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.61it/s]
+bge-small: complete, 1 epoch(s), 0.047 training minutes, peak 1.189 GiB
+weights changed: 33,221,305 of 33,221,785 trainable
+full run estimate: about 7.4 minutes for 10 epochs
+log: /root/copilot/artifacts/runs/bge-small/smoke-W2-175117/run.json
+== Smoke run: judge active model ==
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2456.41it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: /root/copilot/models/mmarco-minilm
+Key                        | Status     | 
+---------------------------+------------+-
+classifier.out_proj.weight | UNEXPECTED | 
+classifier.dense.weight    | UNEXPECTED | 
+classifier.dense.bias      | UNEXPECTED | 
+classifier.out_proj.bias   | UNEXPECTED | 
+pooler.dense.bias          | MISSING    | 
+pooler.dense.weight        | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/1: train 1.3865 val 1.3857 in 11s, peak 4.03 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.08it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.08it/s]
+mmarco-minilm: complete, 1 epoch(s), 0.186 training minutes, peak 4.03 GiB
+weights changed: 117,493,224 of 117,494,404 trainable
+full run estimate: about 10.7 minutes for 4 epochs
+log: /root/copilot/artifacts/runs/mmarco-minilm/smoke-W2-175117/run.json
+== Smoke run: judge msmarco-minilm ==
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2468.89it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/copilot/models/msmarco-minilm
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/1: train 1.4222 val 1.4239 in 3s, peak 1.06 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 17.52it/s]
+msmarco-minilm: complete, 1 epoch(s), 0.057 training minutes, peak 1.062 GiB
+weights changed: 22,566,575 of 22,566,916 trainable
+full run estimate: about 3.3 minutes for 4 epochs
+log: /root/copilot/artifacts/runs/msmarco-minilm/smoke-W2-175117/run.json
+== Smoke run: writer active model ==
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:31,  9.16it/s]Loading weights:  51%|█████     | 147/290 [00:00<00:00, 774.12it/s]Loading weights:  77%|███████▋  | 224/290 [00:00<00:00, 616.60it/s]Loading weights:  99%|█████████▉| 288/290 [00:00<00:00, 588.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 579.63it/s]
+epoch 1/1: train 3.3203 val 3.2536 in 40s, peak 3.85 GiB
+smollm2-360m: complete, 1 epoch(s), 0.669 training minutes, peak 3.85 GiB
+weights changed: 3,276,800 of 3,276,800 trainable
+full run estimate: about 65.3 minutes for 4 epochs
+log: /root/copilot/artifacts/runs/smollm2-360m/smoke-W2-175117/run.json
+
+All steps passed.
+Send back: reports/results_W2.zip

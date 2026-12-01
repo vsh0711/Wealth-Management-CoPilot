@@ -1,0 +1,255 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261128185919
+Username: PADFOOT\abish
+RunAs User: PADFOOT\abish
+Configuration Name: 
+Machine: PADFOOT (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command $__claudeCodeScript = $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT; $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT = $null; Invoke-Expression -Command $__claudeCodeScript
+Process ID: 18424
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Environment ==
+uv.exe : Using CPython 3.12.4 interpreter at: C:\Users\abish\AppData\Local\Programs\Python\Python312\python.exe
+At C:\work\s9\copilot\windows\s9_w1.ps1:23 char:5
++     & uv @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using CPython 3...n312\python.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Creating virtual environment at: .venv
+Resolved 56 packages in 5ms
+   Building copilot @ file:///C:/work/s9/copilot
+warning: `build_system.requires = ["uv-build>=0.12,<0.13"]` does not contain the current uv version 0.13.10
+      Built copilot @ file:///C:/work/s9/copilot
+Prepared 1 package in 68ms
+Installed 55 packages in 12.06s
+ + accelerate==1.15.0
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + colorama==0.4.6
+ + contourpy==1.4.0
+ + copilot==0.1.0 (from file:///C:/work/s9/copilot)
+ + cycler==0.12.1
+ + filelock==4.2.10
+ + fonttools==4.68.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.0
+ + httpx2==2.16.0
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.4
+ + packaging==26.3
+ + peft==0.21.2
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + regex==2026.11.9
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tokenizers==0.23.3
+ + torch==2.15.0
+ + tqdm==4.70.1
+ + transformers==5.22.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+== Tests ==
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 45%]
+........................................................................ [ 52%]
+....................................................s................... [ 60%]
+sssssssssssss........................................................... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 90%]
+......................................F................................. [ 98%]
+...............                                                          [100%]
+================================== FAILURES ===================================
+____________________ test_the_v1_copy_is_never_overwritten ____________________
+
+tmp_path = WindowsPath('C:/Users/abish/AppData/Local/Temp/pytest-of-abish/pytest-5/test_the_v1_copy_is_never_over0')
+
+    def test_the_v1_copy_is_never_overwritten(tmp_path):
+        for model in v2.ORDER:
+            for suffix in v2.KEPT:
+                shutil.copy(train.TRAIN_DIR / f"{model}{suffix}", tmp_path / f"{model}{suffix}")
+        shutil.copy(train.TRAIN_DIR / "01_data_audit.csv", tmp_path / "01_data_audit.csv")
+        v2.snapshot(tmp_path)
+        (tmp_path / "router_train.jsonl").write_text("changed")
+        v2.snapshot(tmp_path)
+>       assert (tmp_path / "v1" / "router_train.jsonl").read_text() != "changed"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_v2.py:84:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\abish\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1028: in read_text
+    return f.read()
+           ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <encodings.cp1252.IncrementalDecoder object at 0x00000229CCDC86E0>
+input = b'{"data_need": "policy", "family": "seed/goal calculations", "id": "R-train-0001", "intent": "goals", "language": "en...xac \xe0\xa4\xae\xe0\xa4\xbe\xe0\xa4\xa8\xe0\xa5\x80 \xe0\xa4\x9c\xe0\xa4\xbe\xe0\xa4\x8f\xe0\xa4\x97\xe0\xa5\x80?"}\n'
+final = True
+
+    def decode(self, input, final=False):
+>       return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 17471: character maps to <undefined>
+
+C:\Users\abish\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py:23: UnicodeDecodeError
+=========================== short test summary info ===========================
+FAILED tests/test_v2.py::test_the_v1_copy_is_never_overwritten - UnicodeDecod...
+1 failed, 936 passed, 14 skipped in 185.63s (0:03:05)
+Tests failed. Do not fix it; send the message above.
+**********************
+Windows PowerShell transcript end
+End time: 20261128190249
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261128190403
+Username: PADFOOT\abish
+RunAs User: PADFOOT\abish
+Configuration Name: 
+Machine: PADFOOT (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command $__claudeCodeScript = $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT; $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT = $null; Invoke-Expression -Command $__claudeCodeScript
+Process ID: 23848
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== Environment ==
+uv.exe : Resolved 56 packages in 1ms
+At C:\work\s9\copilot\windows\s9_w1.ps1:23 char:5
++     & uv @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Resolved 56 packages in 1ms:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Checked 55 packages in 3ms
+== Tests ==
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 45%]
+........................................................................ [ 52%]
+....................................................s................... [ 60%]
+sssssssssssss........................................................... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 90%]
+........................................................................ [ 98%]
+...............                                                          [100%]
+937 passed, 14 skipped in 124.74s (0:02:04)
+== Writer V2 ==
+smollm2-360m/v2: training
+uv.exe :
+At C:\work\s9\copilot\windows\s9_w1.ps1:23 char:5
++     & uv @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  19%|█▉        | 55/290 [00:00<00:00, 520.88it/s]
+Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 517.22it/s]
+Loading weights:  55%|█████▌    | 160/290 [00:00<00:00, 495.64it/s]
+Loading weights:  72%|███████▏  | 210/290 [00:00<00:00, 467.08it/s]
+Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 412.50it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 460.37it/s]
+epoch 1/8: train 2.5552 val 1.6101 in 605s, peak 3.98 GiB
+epoch 2/8: train 1.2843 val 1.4179 in 616s, peak 3.98 GiB
+epoch 3/8: train 1.0565 val 1.3704 in 626s, peak 4.00 GiB
+epoch 4/8: train 0.9183 val 1.3620 in 624s, peak 4.01 GiB
+epoch 5/8: train 0.8266 val 1.3745 in 629s, peak 4.01 GiB
+epoch 6/8: train 0.7557 val 1.4003 in 626s, peak 4.01 GiB
+smollm2-360m: complete, 6 epoch(s), 62.121 training minutes, peak 4.012 GiB
+weights changed: 3,276,800 of 3,276,800 trainable
+log: C:\work\s9\copilot\artifacts\runs\smollm2-360m\v2\run.json
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  17%|█▋        | 50/290 [00:00<00:00, 494.88it/s]
+Loading weights:  34%|███▍      | 100/290 [00:00<00:00, 490.64it/s]
+Loading weights:  52%|█████▏    | 152/290 [00:00<00:00, 499.33it/s]
+Loading weights:  70%|██████▉   | 202/290 [00:00<00:00, 493.58it/s]
+Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 477.12it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 493.39it/s]
+smollm2-360m epoch-2: score 0.673 | status F1 0.352, layout 0.893, facts 0.474, supported 0.973 | p50 1543 ms
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  16%|█▌        | 47/290 [00:00<00:00, 443.40it/s]
+Loading weights:  34%|███▍      | 98/290 [00:00<00:00, 476.16it/s]
+Loading weights:  54%|█████▍    | 156/290 [00:00<00:00, 520.33it/s]
+Loading weights:  72%|███████▏  | 209/290 [00:00<00:00, 523.60it/s]
+Loading weights:  90%|█████████ | 262/290 [00:00<00:00, 514.79it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 518.52it/s]
+smollm2-360m epoch-4: score 0.817 | status F1 0.674, layout 0.987, facts 0.635, supported 0.973 | p50 1759 ms
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 53/290 [00:00<00:00, 485.47it/s]
+Loading weights:  37%|███▋      | 108/290 [00:00<00:00, 499.61it/s]
+Loading weights:  54%|█████▍    | 158/290 [00:00<00:00, 498.24it/s]
+Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 475.64it/s]
+Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 469.44it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 487.93it/s]
+smollm2-360m epoch-6: score 0.813 | status F1 0.693, layout 0.960, facts 0.632, supported 0.967 | p50 1988 ms
+writer: V2 epoch-4 scores 0.8173 (V1 0.7804); may replace V1
+done. Results are in C:\work\s9\copilot\artifacts\v2_results
+**********************
+Windows PowerShell transcript end
+End time: 20261128203407
+**********************
+
+==================== NOTE (added after the run) ====================
+Tests first ran with 1 failed, 936 passed, 14 skipped (run ended 2026-11-28 19:02:49).
+Failure: tests/test_v2.py::test_the_v1_copy_is_never_overwritten, UnicodeDecodeError
+(line 84 read_text() with no encoding, so Windows used cp1252).
+The same script was then rerun with PYTHONUTF8=1 for that run only (started 19:04:02):
+937 passed, 14 skipped. Training and scoring completed in that rerun, exit code 0.
+No code, config or data changes. Main system confirmed option A: keep the early-stopped
+run (stopped after epoch 6, best loss epoch 4); no new run.
+====================================================================

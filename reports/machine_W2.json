@@ -1,0 +1,94 @@
+{
+  "label": "W2",
+  "machine": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26200",
+    "architecture": "AMD64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "physical_cores": 10,
+    "logical_cores": 16,
+    "ram_total_gib": 15.7,
+    "ram_free_gib": 5.3,
+    "disk_free_gib": 135.4,
+    "plugged_in": true,
+    "power_plan": "Balanced",
+    "long_paths_enabled": false
+  },
+  "tools": {
+    "python": "3.12.10",
+    "uv": "uv 0.13.7 (316c827e0 2026-11-03 x86_64-pc-windows-msvc)",
+    "git": "git version 2.55.0.windows.5"
+  },
+  "folder": {
+    "inside_onedrive": false,
+    "path_length": 33,
+    "path_is_ascii": true
+  },
+  "smoke": [
+    {
+      "check": "python",
+      "ok": true,
+      "detail": "3.12.10"
+    },
+    {
+      "check": "config",
+      "ok": true,
+      "detail": "reference_date=2026-11-27 threads=4 seed=42"
+    },
+    {
+      "check": "registry",
+      "ok": true,
+      "detail": "router=e5-small, judge=msmarco-minilm, writer=smollm2-360m"
+    },
+    {
+      "check": "starter_pack",
+      "ok": true,
+      "detail": "30 corpus files"
+    },
+    {
+      "check": "sqlite_fts5",
+      "ok": true,
+      "detail": "SQLite 3.49.1"
+    },
+    {
+      "check": "cpu",
+      "ok": true,
+      "detail": "16 logical cores"
+    },
+    {
+      "check": "ram",
+      "ok": true,
+      "detail": "15.7 GiB total"
+    },
+    {
+      "check": "disk",
+      "ok": true,
+      "detail": "135.4 GiB free"
+    },
+    {
+      "check": "torch",
+      "ok": true,
+      "detail": "torch 2.15.0+cpu, 4 threads"
+    },
+    {
+      "check": "libraries",
+      "ok": true,
+      "detail": "transformers 5.22.2, peft 0.21.2"
+    }
+  ],
+  "speed": {
+    "torch": "2.15.0+cpu",
+    "threads": 4,
+    "gflops": 77.6
+  },
+  "models": {
+    "minilm-embed": "present and verified",
+    "e5-embed": "present and verified"
+  },
+  "tests": {
+    "passed": true,
+    "summary": "494 passed, 14 skipped in 157.16s (0:02:37)",
+    "failed": []
+  }
+}

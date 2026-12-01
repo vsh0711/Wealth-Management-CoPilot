@@ -1,0 +1,51 @@
+[
+  {
+    "setup": "default-only",
+    "baseline_rss_mb": 245,
+    "models": [
+      {
+        "key": "minilm-embed",
+        "load_s": 3.27,
+        "query_p50_ms": 2.92,
+        "query_p95_ms": 3.61,
+        "passages_per_s": 241.6
+      }
+    ],
+    "sampled_peak_rss_mb": 507
+  },
+  {
+    "setup": "hinglish-only",
+    "baseline_rss_mb": 245,
+    "models": [
+      {
+        "key": "e5-embed",
+        "load_s": 4.09,
+        "query_p50_ms": 5.63,
+        "query_p95_ms": 6.4,
+        "passages_per_s": 146.9
+      }
+    ],
+    "sampled_peak_rss_mb": 866
+  },
+  {
+    "setup": "both-loaded",
+    "baseline_rss_mb": 247,
+    "models": [
+      {
+        "key": "minilm-embed",
+        "load_s": 2.87,
+        "query_p50_ms": 2.75,
+        "query_p95_ms": 3.16,
+        "passages_per_s": 325.0
+      },
+      {
+        "key": "e5-embed",
+        "load_s": 1.21,
+        "query_p50_ms": 5.75,
+        "query_p95_ms": 6.68,
+        "passages_per_s": 139.2
+      }
+    ],
+    "sampled_peak_rss_mb": 976
+  }
+]
