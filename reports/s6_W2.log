@@ -1,0 +1,198 @@
+== Environment ==
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 56 packages in 18ms
+   Building copilot @ file:///root/s6/copilot
+warning: `build_system.requires = ["uv-build>=0.12,<0.13"]` does not contain the current uv version 0.13.10
+      Built copilot @ file:///root/s6/copilot
+Prepared 1 package in 20ms
+Installed 54 packages in 819ms
+ + accelerate==1.15.0
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + contourpy==1.4.0
+ + copilot==0.1.0 (from file:///root/s6/copilot)
+ + cycler==0.12.1
+ + filelock==4.2.10
+ + fonttools==4.68.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.0
+ + httpx2==2.16.0
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.4
+ + packaging==26.3
+ + peft==0.21.2
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.3
+ + regex==2026.11.9
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + tokenizers==0.23.3
+ + torch==2.15.0+cpu
+ + tqdm==4.70.1
+ + transformers==5.22.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+== Tests ==
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 28%]
+........................................................................ [ 37%]
+........................................................................ [ 46%]
+........................................................................ [ 56%]
+..........................s...................sssssssssssss............. [ 65%]
+........................................................................ [ 74%]
+........................................................................ [ 84%]
+........................................................................ [ 93%]
+.................................................                        [100%]
+755 passed, 14 skipped in 86.18s (0:01:26)
+== Router comparison and training ==
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2418.33it/s]
+e5-small V0: score 0.407 | intent 0.458 data_need 0.176 risk 0.330 language 0.380 | non-English intent 0.478 | p50 22.4 ms
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2704.02it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/s6/copilot/models/hing-bert
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+hing-bert V0: score 0.075 | intent 0.099 data_need 0.158 risk 0.116 language 0.000 | non-English intent 0.057 | p50 59.8 ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2793.86it/s]
+bge-small V0: score 0.345 | intent 0.412 data_need 0.250 risk 0.390 language 0.508 | non-English intent 0.301 | p50 16.8 ms
+e5-small/s6-compare: training
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2535.99it/s]
+epoch 1/3: train 5.5562 val 4.8975 in 73s, peak 3.70 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.72it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.72it/s]
+epoch 2/3: train 4.1967 val 4.2635 in 63s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.82it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.82it/s]
+epoch 3/3: train 3.7531 val 4.0732 in 60s, peak 3.72 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.64it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.64it/s]
+e5-small: complete, 3 epoch(s), 3.283 training minutes, peak 3.72 GiB
+weights changed: 117,515,418 of 117,515,545 trainable
+log: /root/s6/copilot/artifacts/runs/e5-small/s6-compare/run.json
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2538.24it/s]
+e5-small epoch-3: score 0.410 | intent 0.272 data_need 0.563 risk 0.373 language 1.000 | non-English intent 0.269 | p50 15.4 ms
+hing-bert/s6-compare: training
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2712.32it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/s6/copilot/models/hing-bert
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+pooler.dense.weight                        | MISSING    | 
+pooler.dense.bias                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/3: train 4.8376 val 3.8712 in 118s, peak 2.90 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.52it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.52it/s]
+epoch 2/3: train 3.0088 val 2.9853 in 152s, peak 2.93 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.96it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.96it/s]
+epoch 3/3: train 2.2499 val 2.5639 in 162s, peak 2.94 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.57it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.57it/s]
+hing-bert: complete, 3 epoch(s), 7.215 training minutes, peak 2.939 GiB
+weights changed: 108,910,612 of 108,910,873 trainable
+log: /root/s6/copilot/artifacts/runs/hing-bert/s6-compare/run.json
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2096.64it/s]
+hing-bert epoch-3: score 0.595 | intent 0.540 data_need 0.726 risk 0.709 language 1.000 | non-English intent 0.446 | p50 39.6 ms
+bge-small/s6-compare: training
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2835.74it/s]
+epoch 1/3: train 5.1416 val 4.2837 in 35s, peak 1.33 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.96it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.94it/s]
+epoch 2/3: train 3.4707 val 3.3164 in 37s, peak 1.33 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.47it/s]
+epoch 3/3: train 2.9037 val 3.1474 in 43s, peak 1.36 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.70it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.69it/s]
+bge-small: complete, 3 epoch(s), 1.914 training minutes, peak 1.356 GiB
+weights changed: 33,221,685 of 33,221,785 trainable
+log: /root/s6/copilot/artifacts/runs/bge-small/s6-compare/run.json
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 153/199 [00:00<00:00, 1529.17it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1892.93it/s]
+bge-small epoch-3: score 0.529 | intent 0.529 data_need 0.618 risk 0.635 language 0.980 | non-English intent 0.367 | p50 20.8 ms
+winner: hing-bert (highest score, more than 0.02 ahead of the next)
+e5-small: weights removed (log and hashes kept)
+bge-small: weights removed (log and hashes kept)
+hing-bert/v1: training
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2714.50it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: /root/s6/copilot/models/hing-bert
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+pooler.dense.bias                          | MISSING    | 
+pooler.dense.weight                        | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1/10: train 5.3518 val 4.3064 in 149s, peak 2.86 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.54it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.53it/s]
+epoch 2/10: train 3.2932 val 2.8184 in 122s, peak 2.90 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.88it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.88it/s]
+epoch 3/10: train 2.1043 val 2.2914 in 125s, peak 2.91 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.59it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.59it/s]
+epoch 4/10: train 1.2808 val 2.1973 in 123s, peak 2.92 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.35it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.34it/s]
+epoch 5/10: train 0.8193 val 2.0788 in 122s, peak 2.92 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.45it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.44it/s]
+epoch 6/10: train 0.6119 val 2.0328 in 122s, peak 2.95 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.63it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.63it/s]
+epoch 7/10: train 0.4673 val 2.1052 in 112s, peak 2.95 GiB
+epoch 8/10: train 0.3521 val 2.0803 in 107s, peak 2.95 GiB
+epoch 9/10: train 0.2869 val 2.1362 in 104s, peak 2.95 GiB
+epoch 10/10: train 0.2401 val 2.0960 in 116s, peak 2.95 GiB
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.18it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.18it/s]
+hing-bert: complete, 10 epoch(s), 20.051 training minutes, peak 2.949 GiB
+weights changed: 108,910,721 of 108,910,873 trainable
+log: /root/s6/copilot/artifacts/runs/hing-bert/v1/run.json
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2432.75it/s]
+hing-bert epoch-3: score 0.636 | intent 0.593 data_need 0.752 risk 0.763 language 1.000 | non-English intent 0.494 | p50 30.8 ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3100.12it/s]
+hing-bert epoch-5: score 0.669 | intent 0.662 data_need 0.786 risk 0.777 language 1.000 | non-English intent 0.531 | p50 35.3 ms
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3385.30it/s]
+hing-bert epoch-10: score 0.698 | intent 0.695 data_need 0.803 risk 0.810 language 1.000 | non-English intent 0.569 | p50 31.5 ms
+V1: hing-bert epoch-10 (highest score, more than 0.02 ahead of the next)
+done. Results: /root/s6/copilot/artifacts/router_results/s6_results.zip
+      Chosen model: /root/s6/copilot/artifacts/router_results/s6_v1_checkpoint.zip

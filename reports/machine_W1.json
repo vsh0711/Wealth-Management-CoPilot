@@ -1,0 +1,94 @@
+{
+  "label": "W1",
+  "machine": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26200",
+    "architecture": "AMD64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700HX",
+    "physical_cores": 16,
+    "logical_cores": 24,
+    "ram_total_gib": 15.7,
+    "ram_free_gib": 3.1,
+    "disk_free_gib": 597.2,
+    "plugged_in": true,
+    "power_plan": "Acer",
+    "long_paths_enabled": true
+  },
+  "tools": {
+    "python": "3.12.4",
+    "uv": null,
+    "git": "git version 2.45.2.windows.1"
+  },
+  "folder": {
+    "inside_onedrive": true,
+    "path_length": 39,
+    "path_is_ascii": true
+  },
+  "smoke": [
+    {
+      "check": "python",
+      "ok": true,
+      "detail": "3.12.4"
+    },
+    {
+      "check": "config",
+      "ok": true,
+      "detail": "reference_date=2026-11-27 threads=4 seed=42"
+    },
+    {
+      "check": "registry",
+      "ok": true,
+      "detail": "router=e5-small, judge=msmarco-minilm, writer=smollm2-360m"
+    },
+    {
+      "check": "starter_pack",
+      "ok": true,
+      "detail": "30 corpus files"
+    },
+    {
+      "check": "sqlite_fts5",
+      "ok": true,
+      "detail": "SQLite 3.45.3"
+    },
+    {
+      "check": "cpu",
+      "ok": true,
+      "detail": "24 logical cores"
+    },
+    {
+      "check": "ram",
+      "ok": true,
+      "detail": "15.7 GiB total"
+    },
+    {
+      "check": "disk",
+      "ok": true,
+      "detail": "597.3 GiB free"
+    },
+    {
+      "check": "torch",
+      "ok": true,
+      "detail": "torch 2.15.0+cpu, 4 threads"
+    },
+    {
+      "check": "libraries",
+      "ok": true,
+      "detail": "transformers 5.22.2, peft 0.21.2"
+    }
+  ],
+  "speed": {
+    "torch": "2.15.0+cpu",
+    "threads": 4,
+    "gflops": 363.1
+  },
+  "models": {
+    "minilm-embed": "present and verified",
+    "e5-embed": "present and verified"
+  },
+  "tests": {
+    "passed": true,
+    "summary": "494 passed, 14 skipped in 47.56s",
+    "failed": []
+  }
+}
